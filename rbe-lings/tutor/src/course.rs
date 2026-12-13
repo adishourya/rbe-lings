@@ -1,4 +1,5 @@
-//! Loading the course (course.toml + info.toml + the book's SUMMARY.md) and the learner's progress.
+//! Loading the course (course.toml, info.toml, capstone milestones, the book's SUMMARY.md and our
+//! own lessons) and the learner's progress.
 
 use anyhow::{Context, Result, bail};
 use serde::{Deserialize, Serialize};
@@ -8,6 +9,8 @@ use std::path::{Path, PathBuf};
 
 const COURSE_FILE: &str = "course.toml";
 const INFO_FILE: &str = "info.toml";
+const LESSONS_DIR: &str = "lessons";
+const CAPSTONE_DIR: &str = "capstone";
 pub const PROGRESS_FILE: &str = ".rbe-progress.toml";
 
 #[derive(Deserialize)]
@@ -22,11 +25,18 @@ struct ChapterFile {
     steps: Vec<StepFile>,
 }
 
+/// One step: exactly one of these keys.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct StepFile {
+    /// A page of the book, relative to `book`.
     read: Option<String>,
+    /// One of our own pages, relative to `lessons/`.
+    lesson: Option<String>,
+    /// An exercise from info.toml.
     exercise: Option<String>,
+    /// A capstone milestone from capstone/milestones/*.toml.
+    milestone: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -47,19 +57,55 @@ fn yes() -> bool {
     true
 }
 
+#[derive(Deserialize)]
+struct MilestoneFile {
+    #[serde(default)]
+    milestone: Vec<MilestoneDef>,
+}
+
+#[derive(Deserialize)]
+struct MilestoneDef {
+    name: String,
+    title: String,
+    #[serde(rename = "crate")]
+    crate_name: String,
+    test: String,
+    files: Vec<String>,
+    hint: String,
+}
+
+/// How a task is checked.
 #[derive(Clone)]
-pub struct Exercise {
+pub enum Check {
+    /// A single-file exercise: a bin of the exercises package.
+    Exercise { test: bool },
+    /// A capstone milestone: a test file of a crate in the capstone workspace.
+    Milestone { crate_name: String, test: String },
+}
+
+/// Something the learner solves: an exercise (one file) or a capstone milestone (one or more files).
+#[derive(Clone)]
+pub struct Task {
     pub name: String,
-    /// Relative to the course root.
-    pub path: PathBuf,
-    pub solution: PathBuf,
-    pub test: bool,
+    pub title: String,
+    /// Files the learner edits, relative to the course root.
+    pub files: Vec<PathBuf>,
+    /// The reference solution of each file in `files`, same order.
+    pub solutions: Vec<PathBuf>,
     pub hint: String,
+    pub check: Check,
+}
+
+impl Task {
+    pub fn is_milestone(&self) -> bool {
+        matches!(self.check, Check::Milestone { .. })
+    }
 }
 
 pub enum StepKind {
-    Read { path: String, title: String },
-    Exercise(Exercise),
+    /// A page to read: a book page or one of our lessons.
+    Read { key: String, file: PathBuf, title: String },
+    Task(Task),
 }
 
 pub struct Step {
@@ -71,15 +117,17 @@ impl Step {
     /// Stable id used in the progress file.
     pub fn key(&self) -> String {
         match &self.kind {
-            StepKind::Read { path, .. } => format!("read:{path}"),
-            StepKind::Exercise(ex) => format!("exercise:{}", ex.name),
+            StepKind::Read { key, .. } => key.clone(),
+            StepKind::Task(t) if t.is_milestone() => format!("milestone:{}", t.name),
+            StepKind::Task(t) => format!("exercise:{}", t.name),
         }
     }
 
     pub fn title(&self) -> String {
         match &self.kind {
             StepKind::Read { title, .. } => title.clone(),
-            StepKind::Exercise(ex) => format!("Exercise: {}", ex.name),
+            StepKind::Task(t) if t.is_milestone() => format!("Milestone: {}", t.title),
+            StepKind::Task(t) => format!("Exercise: {}", t.name),
         }
     }
 }
@@ -134,35 +182,83 @@ pub fn summary_pages(book: &Path) -> Result<Vec<(String, String)>> {
     Ok(pages)
 }
 
+/// A lesson's title: its first `# ` heading.
+fn lesson_title(file: &Path) -> String {
+    fs::read_to_string(file)
+        .ok()
+        .and_then(|s| s.lines().find_map(|l| l.strip_prefix("# ").map(str::to_string)))
+        .unwrap_or_else(|| file.display().to_string())
+}
+
+fn load_milestones(root: &Path) -> Result<BTreeMap<String, Task>> {
+    let mut tasks = BTreeMap::new();
+    let dir = root.join(CAPSTONE_DIR).join("milestones");
+    let Ok(entries) = fs::read_dir(&dir) else {
+        return Ok(tasks);
+    };
+    for entry in entries {
+        let path = entry?.path();
+        if path.extension().is_none_or(|e| e != "toml") {
+            continue;
+        }
+        let file: MilestoneFile = toml::from_str(&fs::read_to_string(&path)?)
+            .with_context(|| format!("parsing {}", path.display()))?;
+        for m in file.milestone {
+            let cap = Path::new(CAPSTONE_DIR);
+            let task = Task {
+                files: m.files.iter().map(|f| cap.join(f)).collect(),
+                solutions: m.files.iter().map(|f| cap.join("solutions").join(f)).collect(),
+                hint: m.hint.trim().to_string(),
+                check: Check::Milestone { crate_name: m.crate_name, test: m.test },
+                title: m.title,
+                name: m.name.clone(),
+            };
+            if task.files.is_empty() {
+                bail!("milestone {} lists no files", m.name);
+            }
+            tasks.insert(m.name, task);
+        }
+    }
+    Ok(tasks)
+}
+
 impl Course {
     pub fn load(root: &Path) -> Result<Course> {
         let course: CourseFile = toml::from_str(
             &fs::read_to_string(root.join(COURSE_FILE)).context("reading course.toml")?,
         )
         .context("parsing course.toml")?;
-        let info: InfoFile =
-            toml::from_str(&fs::read_to_string(root.join(INFO_FILE)).context("reading info.toml")?)
-                .context("parsing info.toml")?;
+        let info: InfoFile = toml::from_str(
+            &fs::read_to_string(root.join(INFO_FILE)).context("reading info.toml")?,
+        )
+        .context("parsing info.toml")?;
 
         let book = root.join(&course.book);
         let titles: BTreeMap<String, String> = summary_pages(&book)?.into_iter().collect();
-        let exercises: BTreeMap<&str, &InfoExercise> = info
-            .exercises
-            .iter()
-            .map(|e| (e.name.as_str(), e))
-            .collect();
+        let exercises: BTreeMap<&str, &InfoExercise> =
+            info.exercises.iter().map(|e| (e.name.as_str(), e)).collect();
+        let milestones = load_milestones(root)?;
 
         let mut chapters = Vec::new();
         let mut steps = Vec::new();
         for (ci, chapter) in course.chapter.iter().enumerate() {
             chapters.push(chapter.title.clone());
             for step in &chapter.steps {
-                let kind = match (&step.read, &step.exercise) {
-                    (Some(path), None) => StepKind::Read {
+                let kind = match (&step.read, &step.lesson, &step.exercise, &step.milestone) {
+                    (Some(path), None, None, None) => StepKind::Read {
+                        key: format!("read:{path}"),
+                        file: book.join(path),
                         title: titles.get(path).cloned().unwrap_or_else(|| path.clone()),
-                        path: path.clone(),
                     },
-                    (None, Some(name)) => {
+                    (None, Some(path), None, None) => {
+                        let file = root.join(LESSONS_DIR).join(path);
+                        StepKind::Read {
+                            key: format!("lesson:{path}"),
+                            title: lesson_title(&file),
+                            file,
+                        }
+                    }
+                    (None, None, Some(name), None) => {
                         let ex = exercises.get(name.as_str()).with_context(|| {
                             format!("course.toml names exercise `{name}`, which info.toml lacks")
                         })?;
@@ -170,16 +266,22 @@ impl Course {
                             Some(dir) => PathBuf::from(dir).join(format!("{name}.rs")),
                             None => PathBuf::from(format!("{name}.rs")),
                         };
-                        StepKind::Exercise(Exercise {
+                        StepKind::Task(Task {
                             name: name.clone(),
-                            path: Path::new("exercises").join(&rel),
-                            solution: Path::new("solutions").join(&rel),
-                            test: ex.test,
+                            title: name.clone(),
+                            files: vec![Path::new("exercises").join(&rel)],
+                            solutions: vec![Path::new("solutions").join(&rel)],
                             hint: ex.hint.trim().to_string(),
+                            check: Check::Exercise { test: ex.test },
                         })
                     }
+                    (None, None, None, Some(name)) => {
+                        StepKind::Task(milestones.get(name).cloned().with_context(|| {
+                            format!("course.toml names milestone `{name}`, which no capstone/milestones/*.toml defines")
+                        })?)
+                    }
                     _ => bail!(
-                        "a step in chapter `{}` must have exactly one of `read` or `exercise`",
+                        "a step in chapter `{}` must have exactly one of read, lesson, exercise, milestone",
                         chapter.title
                     ),
                 };
@@ -198,22 +300,23 @@ impl Course {
         })
     }
 
-    /// Problems with the course definition: pages or exercises missing, duplicated or dangling.
+    /// Problems with the course definition: pages, lessons, exercises or milestones missing,
+    /// duplicated or dangling.
     pub fn verify(&self) -> Result<Vec<String>> {
         let mut problems = Vec::new();
         let mut seen: BTreeMap<String, usize> = BTreeMap::new();
         for step in &self.steps {
             *seen.entry(step.key()).or_default() += 1;
             match &step.kind {
-                StepKind::Read { path, .. } => {
-                    if !self.book.join(path).is_file() {
-                        problems.push(format!("page {path} doesn't exist in the book"));
+                StepKind::Read { file, key, .. } => {
+                    if !file.is_file() {
+                        problems.push(format!("{key}: {} doesn't exist", file.display()));
                     }
                 }
-                StepKind::Exercise(ex) => {
-                    for p in [&ex.path, &ex.solution] {
+                StepKind::Task(t) => {
+                    for p in t.files.iter().chain(&t.solutions) {
                         if !self.root.join(p).is_file() {
-                            problems.push(format!("{} doesn't exist", p.display()));
+                            problems.push(format!("{}: {} doesn't exist", t.name, p.display()));
                         }
                     }
                 }
@@ -229,17 +332,42 @@ impl Course {
                 problems.push(format!("book page {path} is not in course.toml"));
             }
         }
+        let lessons = self.root.join(LESSONS_DIR);
+        for file in md_files(&lessons) {
+            let rel = file.strip_prefix(&lessons).unwrap_or(&file).to_string_lossy().to_string();
+            if !seen.contains_key(&format!("lesson:{rel}")) {
+                problems.push(format!("lesson {rel} is not in course.toml"));
+            }
+        }
         let info: InfoFile = toml::from_str(&fs::read_to_string(self.root.join(INFO_FILE))?)?;
         for ex in info.exercises {
             if !seen.contains_key(&format!("exercise:{}", ex.name)) {
-                problems.push(format!(
-                    "exercise {} (info.toml) is not in course.toml",
-                    ex.name
-                ));
+                problems.push(format!("exercise {} (info.toml) is not in course.toml", ex.name));
+            }
+        }
+        for name in load_milestones(&self.root)?.keys() {
+            if !seen.contains_key(&format!("milestone:{name}")) {
+                problems.push(format!("milestone {name} is not in course.toml"));
             }
         }
         Ok(problems)
     }
+}
+
+fn md_files(dir: &Path) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    if let Ok(entries) = fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                out.extend(md_files(&path));
+            } else if path.extension().is_some_and(|e| e == "md") {
+                out.push(path);
+            }
+        }
+    }
+    out.sort();
+    out
 }
 
 #[derive(Serialize, Deserialize, Default)]

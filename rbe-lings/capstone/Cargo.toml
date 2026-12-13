@@ -1,0 +1,10 @@
+# The capstone: build an allocator, then a tensor library (with autograd and a GPU backend) on it.
+# Each milestone is a test file, e.g. `cargo test -p rbe-alloc --test m1_bump`; `rbe` runs it when
+# you submit. Milestone definitions: milestones/*.toml. Reference solutions: solutions/.
+[workspace]
+resolver = "3"
+members = ["alloc", "tensor", "tensor-derive", "autograd", "gpu"]
+
+[workspace.package]
+edition = "2024"
+publish = false

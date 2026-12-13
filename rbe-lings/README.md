@@ -2,7 +2,8 @@
 
 A terminal course through [Rust by Example](https://doc.rust-lang.org/rust-by-example/) (RBE):
 read every page of the book in the terminal, and after each one, solve a small exercise on it
-before moving on. Exercises use the [rustlings](https://github.com/rust-lang/rustlings) format,
+before moving on. Then four chapters beyond the book, and a capstone where you build an allocator,
+a tensor library, autograd and CUDA kernels from scratch. Exercises use the [rustlings](https://github.com/rust-lang/rustlings) format,
 so `rustlings dev check` can validate them.
 
 ## Setup
@@ -13,13 +14,18 @@ cargo install --path rbe-lings/tutor # installs the `rbe` tutor
 rbe                                  # start (or resume) the course
 ```
 
-`rbe` walks you through the whole book in order:
+`rbe` walks you through the course in order:
 
-1. **Read**: the RBE page is rendered in the terminal. Scroll to the end, then `n` moves on.
+1. **Read**: the RBE page (or, from chapter 21 on, a lesson of this course) is rendered in the
+   terminal. Scroll to the end, then `n` moves on.
 2. **Try the exercise** that practises that page: `e` opens it in `$VISUAL`/`$EDITOR` (or edit it
    in another window; `rbe` notices the change).
 3. **Submit** with `s`: `rbe` builds the exercise, runs its tests, runs clippy and runs the
    program, then shows the result. `n` unlocks only after it passes.
+
+Capstone milestones work the same way, except that a milestone spans one or more source files
+of a crate in `capstone/` (`o` cycles through them) and submitting runs the milestone's test
+file.
 
 Other keys: `h` hint, `tab` switch between source and output, `r r` reset the exercise to its
 original to retry it (your version is backed up to `.rbe-backup/`), `v` the reference solution
@@ -35,23 +41,33 @@ starts over.
 | II · Beyond the book | 21 smart pointers & concurrency · 22 unsafe & raw memory · 23 advanced traits & types · 24 async & proc macros |
 | III · Capstone (`capstone/`) | `alloc` (arena and free-list allocators, `GlobalAlloc`) → `tensor` (strided tensors on that allocator) → `autograd` → `gpu` (CUDA backend via cudarc) |
 
-Written so far: chapters 00–20 (the whole book: 197 pages, 166 exercises).
+All of it is written: 197 book pages and 62 lessons, 231 exercises and 22 capstone milestones.
+
+The GPU part needs an NVIDIA GPU, its driver, and NVRTC (CUDA's runtime compiler) on
+`LD_LIBRARY_PATH` when `rbe` runs; see [capstone/gpu/README.md](capstone/gpu/README.md).
 
 ## Layout
 
 ```
-course.toml         the course: every book page in order, each exercise after the page it practises
+course.toml         the course: every book page and lesson in order, each exercise or milestone
+                    after the page it practises
 info.toml           exercise metadata and hints (rustlings format)
-exercises/NN_topic  what the learner edits; README.md in each dir links the RBE pages
+lessons/NN_topic    our own reading pages for chapters 21-28 (markdown)
+exercises/NN_topic  what the learner edits; README.md in each dir links the pages
 solutions/NN_topic  reference solutions, same file names
-Cargo.toml          bin list, generated: don't edit by hand
+Cargo.toml          bin list, generated: don't edit by hand (its [dependencies] are kept)
+capstone/           cargo workspace: alloc, tensor, tensor-derive, autograd, gpu
+  milestones/*.toml one file per part: each milestone's crate, test file, files, lessons, hint
+  solutions/        reference versions of every file a milestone edits
+tools/              validate and merge new exercises, lessons and milestones
 tutor/              the `rbe` terminal tutor (ratatui)
 ```
 
 ## Adding exercises
 
 For a batch (a new chapter): write the files as below, list them in `fragments/<dir>.toml`
-(info.toml entries plus `after = "<book page>.md"`), check them with
+(info.toml entries plus `after = "<book page>.md"` or `after = "lessons/<dir>/NN_x.md"`; a
+fragment with a top-level `title` becomes a new chapter of lessons and exercises), check them with
 `python3 tools/validate.py fragments/<dir>.toml` (works without touching the shared Cargo.toml),
 then fold them in with `python3 tools/merge_fragments.py fragments/<dir>.toml` and delete the fragment.
 
@@ -67,3 +83,20 @@ For a single exercise:
    `rustlings dev update` (regenerates `Cargo.toml`) and `rustlings dev check`. It checks
    that every exercise fails before it's solved and every solution passes
    `cargo clippy --profile test -- -D warnings`.
+
+## Adding capstone milestones
+
+Write the crate's starting files (compiling, with `todo!()` where the learner works), a test file
+`capstone/<crate>/tests/mN_x.rs`, the finished files under `capstone/solutions/`, lessons, and an
+entry in `capstone/milestones/<part>.toml`. Then:
+
+```sh
+python3 tools/validate_capstone.py capstone/milestones/<part>.toml   # start fails, solutions pass
+python3 tools/add_capstone.py capstone/milestones/{alloc,tensor,autograd,gpu}.toml
+rbe verify
+```
+
+## Screenshots
+
+`cargo test -- --ignored screenshots` in `tutor/` renders `docs/screenshots/*.svg` from the
+tutor's real drawing buffer; the PNGs are made from those with headless Chromium.

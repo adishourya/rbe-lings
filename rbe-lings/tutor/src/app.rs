@@ -95,6 +95,8 @@ pub struct App {
     checking: Option<Receiver<CheckResult>>,
     /// `r` was pressed once; a second `r` resets the exercise.
     confirm_reset: bool,
+    /// Which of the task's files is shown (milestones can have several).
+    file_idx: usize,
     tick: usize,
     // contents
     contents: ListState,
@@ -124,6 +126,7 @@ impl App {
             fails: 0,
             checking: None,
             confirm_reset: false,
+            file_idx: 0,
             tick: 0,
             contents: ListState::default(),
             contents_items: Vec::new(),
@@ -173,10 +176,10 @@ impl App {
         self.fails = 0;
         self.checking = None;
         self.confirm_reset = false;
+        self.file_idx = 0;
         match &self.course.steps[idx].kind {
-            StepKind::Read { path, .. } => {
-                let file = self.course.book.join(path);
-                self.page = match std::fs::read_to_string(&file) {
+            StepKind::Read { file, .. } => {
+                self.page = match std::fs::read_to_string(file) {
                     Ok(md) => markdown::render(&md),
                     Err(e) => vec![Line::from(format!(
                         "⚠ rbe couldn't read {}: {e}",
@@ -184,17 +187,17 @@ impl App {
                     ))],
                 };
             }
-            StepKind::Exercise(_) => self.load_source(),
+            StepKind::Task(_) => self.load_source(),
         }
     }
 
     fn exercise_file(&self) -> Option<PathBuf> {
         match &self.course.steps[self.idx].kind {
-            StepKind::Exercise(ex) => {
+            StepKind::Task(t) => {
                 let rel = if self.show_solution {
-                    &ex.solution
+                    &t.solutions[self.file_idx]
                 } else {
-                    &ex.path
+                    &t.files[self.file_idx]
                 };
                 Some(self.course.root.join(rel))
             }
@@ -206,8 +209,8 @@ impl App {
         let Some(file) = self.exercise_file() else {
             return;
         };
-        if let StepKind::Exercise(ex) = &self.course.steps[self.idx].kind {
-            reset::snapshot(&self.course.root, &ex.path);
+        if let StepKind::Task(t) = &self.course.steps[self.idx].kind {
+            reset::snapshot(&self.course.root, &t.files[self.file_idx]);
         }
         self.source_mtime = std::fs::metadata(&file).and_then(|m| m.modified()).ok();
         self.source = match std::fs::read_to_string(&file) {
@@ -234,10 +237,10 @@ impl App {
                 let key = self.course.steps[self.idx].key();
                 self.progress.done.insert(key);
             }
-            StepKind::Exercise(_) => {
+            StepKind::Task(_) => {
                 if !self.is_done(self.idx) {
                     self.message = Some((
-                        "Submit a passing solution first: press s to check your exercise.".into(),
+                        "Submit a passing solution first: press s to check your work.".into(),
                         Color::Yellow,
                     ));
                     return;
@@ -258,11 +261,11 @@ impl App {
         if self.checking.is_some() {
             return;
         }
-        let StepKind::Exercise(ex) = &self.course.steps[self.idx].kind else {
+        let StepKind::Task(task) = &self.course.steps[self.idx].kind else {
             return;
         };
         let (tx, rx) = mpsc::channel();
-        let (root, ex) = (self.course.root.clone(), ex.clone());
+        let (root, ex) = (self.course.root.clone(), task.clone());
         std::thread::spawn(move || {
             let _ = tx.send(check::check(&root, &ex));
         });
@@ -330,7 +333,7 @@ impl App {
         if self.screen == Screen::Contents {
             return self.contents_key(key);
         }
-        let is_exercise = matches!(self.course.steps[self.idx].kind, StepKind::Exercise(_));
+        let is_exercise = matches!(self.course.steps[self.idx].kind, StepKind::Task(_));
         if !matches!(key.code, KeyCode::Char('n') | KeyCode::Right) {
             self.message = None;
         }
@@ -370,6 +373,7 @@ impl App {
                 }
             }
             KeyCode::Char('r') => self.reset_key(confirming),
+            KeyCode::Char('o') => self.next_file(),
             KeyCode::Char('v') => {
                 if self.is_done(self.idx) || self.fails >= SOLUTION_AFTER || self.show_solution {
                     self.show_solution = !self.show_solution;
@@ -391,10 +395,24 @@ impl App {
         Action::None
     }
 
-    fn reset_key(&mut self, confirming: bool) {
-        let StepKind::Exercise(ex) = &self.course.steps[self.idx].kind else {
+    fn next_file(&mut self) {
+        let StepKind::Task(t) = &self.course.steps[self.idx].kind else {
             return;
         };
+        if t.files.len() < 2 {
+            return;
+        }
+        self.file_idx = (self.file_idx + 1) % t.files.len();
+        self.source_scroll = Scroll::default();
+        self.focus_output = false;
+        self.load_source();
+    }
+
+    fn reset_key(&mut self, confirming: bool) {
+        let StepKind::Task(t) = &self.course.steps[self.idx].kind else {
+            return;
+        };
+        let rel = t.files[self.file_idx].clone();
         if self.checking.is_some() {
             return;
         }
@@ -403,13 +421,12 @@ impl App {
             self.message = Some((
                 format!(
                     "Press r again to reset {} to its original (your version gets backed up).",
-                    ex.path.display()
+                    rel.display()
                 ),
                 Color::Yellow,
             ));
             return;
         }
-        let rel = ex.path.clone();
         match reset::reset(&self.course.root, &rel) {
             Ok(backup) => {
                 self.show_solution = false;
@@ -529,7 +546,7 @@ impl App {
             Screen::Contents => self.draw_contents(f, body),
             Screen::Step => match self.course.steps[self.idx].kind {
                 StepKind::Read { .. } => self.draw_read(f, body),
-                StepKind::Exercise(_) => self.draw_exercise(f, body),
+                StepKind::Task(_) => self.draw_exercise(f, body),
             },
         }
 
@@ -574,9 +591,12 @@ impl App {
                 spans.extend(key("p", "prev", self.idx > 0));
                 spans.extend(key("t", "contents", true));
             }
-            (Screen::Step, StepKind::Exercise(_)) => {
+            (Screen::Step, StepKind::Task(t)) => {
                 let solvable = self.is_done(self.idx) || self.fails >= SOLUTION_AFTER;
                 spans.extend(key("e", "edit", true));
+                if t.files.len() > 1 {
+                    spans.extend(key("o", "other file", true));
+                }
                 spans.extend(key("s", "submit", self.checking.is_none()));
                 spans.extend(key("h", "hint", true));
                 spans.extend(key("tab", "switch pane", self.output.is_some()));
@@ -633,7 +653,7 @@ impl App {
     }
 
     fn draw_exercise(&mut self, f: &mut Frame, area: Rect) {
-        let StepKind::Exercise(ex) = &self.course.steps[self.idx].kind else {
+        let StepKind::Task(ex) = &self.course.steps[self.idx].kind else {
             return;
         };
         let hint_lines: Vec<Line> = ex.hint.lines().map(|l| Line::from(l.to_string())).collect();
@@ -663,18 +683,24 @@ impl App {
             Span::styled("not submitted ", Style::new().fg(Color::DarkGray))
         };
         let focus = |on: bool| Style::new().fg(if on { Color::Cyan } else { Color::DarkGray });
+        let kind = if ex.is_milestone() { "◆ Milestone" } else { "✎ Exercise" };
         let (label, path) = if self.show_solution {
-            ("Solution", &ex.solution)
+            ("Solution".to_string(), &ex.solutions[self.file_idx])
         } else {
-            ("Exercise", &ex.path)
+            (kind.to_string(), &ex.files[self.file_idx])
+        };
+        let which = if ex.files.len() > 1 {
+            format!("[{}/{}] ", self.file_idx + 1, ex.files.len())
+        } else {
+            String::new()
         };
         let source_block = Block::bordered()
             .border_type(BorderType::Rounded)
             .border_style(focus(!self.focus_output || !has_output))
             .title(Line::from(vec![
-                Span::styled(format!(" ✎ {label} {} ", ex.name), Style::new().bold()),
+                Span::styled(format!(" {label} {} ", ex.title), Style::new().bold()),
                 Span::styled(
-                    format!("{} ", path.display()),
+                    format!("{which}{} ", path.display()),
                     Style::new().fg(Color::DarkGray),
                 ),
                 status,
@@ -755,9 +781,10 @@ impl App {
                     } else {
                         ("·", Color::DarkGray)
                     };
-                    let icon = match step.kind {
+                    let icon = match &step.kind {
                         StepKind::Read { .. } => "≡",
-                        StepKind::Exercise(_) => "✎",
+                        StepKind::Task(t) if t.is_milestone() => "◆",
+                        StepKind::Task(_) => "✎",
                     };
                     let text_style = if i <= frontier {
                         Style::new()
@@ -914,12 +941,11 @@ mod tests {
     #[test]
     fn solutions_pass_the_check() {
         let app = app("solution");
-        let StepKind::Exercise(ex) = &app.course.steps[step_of(&app, "print1")].kind else {
+        let StepKind::Task(ex) = &app.course.steps[step_of(&app, "print1")].kind else {
             unreachable!()
         };
         let mut ex = ex.clone();
         ex.name = "print1_sol".into();
-        ex.path = ex.solution.clone();
         let result = check::check(&app.course.root, &ex);
         assert!(result.ok, "{}", result.output);
     }
@@ -1129,12 +1155,11 @@ mod screenshots {
         // 4. A passing submit: the real check output of the reference solution.
         let i = step(&app, "exercise:structs1");
         app.enter(i);
-        let StepKind::Exercise(ex) = &app.course.steps[i].kind else {
+        let StepKind::Task(ex) = &app.course.steps[i].kind else {
             unreachable!()
         };
         let mut sol = ex.clone();
         sol.name = "structs1_sol".into();
-        sol.path = sol.solution.clone();
         let result = check::check(&app.course.root, &sol);
         assert!(result.ok);
         app.progress.done.insert(app.course.steps[i].key());
@@ -1151,6 +1176,23 @@ mod screenshots {
         app.enter(step(&app, "read:primitives/tuples.md"));
         key(&mut app, KeyCode::Char('t'));
         shot(&mut app, "5-contents");
+        key(&mut app, KeyCode::Esc);
+        app.screen = Screen::Step;
+
+        // 6. A lesson of our own (chapters 21-28), on a code example.
+        app.enter(step(&app, "lesson:22_unsafe_memory/06_myvec.md"));
+        render(&mut app, 110, 34);
+        app.page_scroll.pos = 20.min(app.page_scroll.max);
+        shot(&mut app, "6-lesson");
+
+        // 7. A capstone milestone: the tiled matmul kernel, scrolled to the learner's TODO.
+        app.enter(step(&app, "milestone:gpu_m5"));
+        key(&mut app, KeyCode::Char('h'));
+        render(&mut app, 110, 34);
+        let src = std::fs::read_to_string(app.exercise_file().unwrap()).unwrap();
+        let line = src.lines().position(|l| l.contains("matmul_tiled")).unwrap_or(0);
+        app.source_scroll.pos = line.saturating_sub(2).min(app.source_scroll.max);
+        shot(&mut app, "7-milestone");
     }
 }
 

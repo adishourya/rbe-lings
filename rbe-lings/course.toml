@@ -472,3 +472,192 @@ steps = [
   { exercise = "docs1" },
   { read = "meta/playground.md" },  # Playground
 ]
+
+[[chapter]]
+title = "21 · Smart Pointers & Concurrency"
+steps = [
+  { lesson = "21_smart_pointers/01_deref.md" },
+  { exercise = "sp_deref1" },
+  { exercise = "sp_deref2" },
+  { lesson = "21_smart_pointers/02_cell_refcell.md" },
+  { exercise = "sp_cell1" },
+  { exercise = "sp_refcell1" },
+  { lesson = "21_smart_pointers/03_once.md" },
+  { exercise = "sp_once1" },
+  { lesson = "21_smart_pointers/04_rc_weak.md" },
+  { exercise = "sp_weak1" },
+  { exercise = "sp_weak2" },
+  { lesson = "21_smart_pointers/05_cow.md" },
+  { exercise = "sp_cow1" },
+  { lesson = "21_smart_pointers/06_send_sync.md" },
+  { exercise = "sp_send1" },
+  { lesson = "21_smart_pointers/07_locks.md" },
+  { exercise = "sp_mutex1" },
+  { exercise = "sp_condvar1" },
+  { lesson = "21_smart_pointers/08_atomics.md" },
+  { exercise = "sp_atomic1" },
+  { exercise = "sp_spinlock1" },
+  { lesson = "21_smart_pointers/09_scoped_threads.md" },
+  { exercise = "sp_scope1" },
+  { exercise = "sp_scope2" },
+]
+
+[[chapter]]
+title = "22 · Unsafe & Raw Memory"
+steps = [
+  { lesson = "22_unsafe_memory/01_unsafe_contract.md" },
+  { exercise = "raw_sound1" },
+  { lesson = "22_unsafe_memory/02_raw_pointers.md" },
+  { exercise = "raw_ptr1" },
+  { exercise = "raw_ptr2" },
+  { lesson = "22_unsafe_memory/03_nonnull_maybeuninit.md" },
+  { exercise = "raw_nonnull1" },
+  { exercise = "raw_uninit1" },
+  { lesson = "22_unsafe_memory/04_alloc_layout.md" },
+  { exercise = "raw_layout1" },
+  { exercise = "raw_alloc1" },
+  { lesson = "22_unsafe_memory/05_variance_phantom.md" },
+  { exercise = "raw_phantom1" },
+  { exercise = "raw_phantom2" },
+  { lesson = "22_unsafe_memory/06_myvec.md" },
+  { exercise = "raw_vec1" },
+  { exercise = "raw_vec2" },
+  { lesson = "22_unsafe_memory/07_myvec_slice_iter.md" },
+  { exercise = "raw_vec3" },
+  { exercise = "raw_vec4" },
+  { lesson = "22_unsafe_memory/08_zst.md" },
+  { exercise = "raw_vec5" },
+  { lesson = "22_unsafe_memory/09_miri.md" },
+  { exercise = "raw_miri1" },
+]
+
+[[chapter]]
+title = "23 · Advanced Traits & Types"
+steps = [
+  { lesson = "23_advanced_traits/01_const_generics.md" },
+  { exercise = "adv_const1" },
+  { exercise = "adv_const2" },
+  { lesson = "23_advanced_traits/02_associated_consts.md" },
+  { exercise = "adv_assoc_const1" },
+  { lesson = "23_advanced_traits/03_gats.md" },
+  { exercise = "adv_gat1" },
+  { exercise = "adv_gat2" },
+  { lesson = "23_advanced_traits/04_trait_objects.md" },
+  { exercise = "adv_dyn1" },
+  { exercise = "adv_any1" },
+  { lesson = "23_advanced_traits/05_dyn_compatibility.md" },
+  { exercise = "adv_dyncompat1" },
+  { exercise = "adv_dyncompat2" },
+  { lesson = "23_advanced_traits/06_blanket_coherence.md" },
+  { exercise = "adv_blanket1" },
+  { exercise = "adv_orphan1" },
+  { lesson = "23_advanced_traits/07_iterator_adapters.md" },
+  { exercise = "adv_adapter1" },
+  { exercise = "adv_adapter2" },
+  { lesson = "23_advanced_traits/08_pin.md" },
+  { exercise = "adv_pin1" },
+  { exercise = "adv_pin2" },
+  { lesson = "23_advanced_traits/09_sealed_marker.md" },
+  { exercise = "adv_sealed1" },
+  { exercise = "adv_marker1" },
+]
+
+[[chapter]]
+title = "24 · Async & Procedural Macros"
+steps = [
+  { lesson = "24_async_macros/01_future_trait.md" },
+  { exercise = "async_future1" },
+  { exercise = "async_future2" },
+  { lesson = "24_async_macros/02_block_on.md" },
+  { exercise = "async_block_on1" },
+  { exercise = "async_block_on2" },
+  { lesson = "24_async_macros/03_async_desugared.md" },
+  { exercise = "async_desugar1" },
+  { exercise = "async_desugar2" },
+  { lesson = "24_async_macros/04_executor.md" },
+  { exercise = "async_executor1" },
+  { exercise = "async_executor2" },
+  { lesson = "24_async_macros/05_tokio_basics.md" },
+  { exercise = "async_tokio1" },
+  { exercise = "async_tokio2" },
+  { lesson = "24_async_macros/06_tokio_concurrency.md" },
+  { exercise = "async_tokio3" },
+  { exercise = "async_tokio4" },
+  { exercise = "async_tokio5" },
+  { lesson = "24_async_macros/07_proc_macros.md" },
+  { exercise = "pm_quote1" },
+  { exercise = "pm_derive1" },
+  { lesson = "24_async_macros/08_derive_fields.md" },
+  { exercise = "pm_builder1" },
+  { exercise = "pm_attrs1" },
+  { lesson = "24_async_macros/09_macro_errors.md" },
+  { exercise = "pm_errors1" },
+]
+
+[[chapter]]
+title = "25 · Capstone: Memory Allocators"
+steps = [
+  { lesson = "25_alloc/01_intro.md" },
+  { lesson = "25_alloc/02_bump.md" },
+  { milestone = "alloc_m1" },
+  { lesson = "25_alloc/03_typed_arena.md" },
+  { milestone = "alloc_m2" },
+  { lesson = "25_alloc/04_free_lists.md" },
+  { milestone = "alloc_m3" },
+  { lesson = "25_alloc/05_first_fit.md" },
+  { milestone = "alloc_m4" },
+  { lesson = "25_alloc/06_global_alloc.md" },
+  { milestone = "alloc_m5" },
+]
+
+[[chapter]]
+title = "26 · Capstone: Tensors"
+steps = [
+  { lesson = "26_tensor/01_intro.md" },
+  { lesson = "26_tensor/02_storage.md" },
+  { milestone = "tensor_m1" },
+  { lesson = "26_tensor/03_views.md" },
+  { milestone = "tensor_m2" },
+  { lesson = "26_tensor/04_broadcasting.md" },
+  { milestone = "tensor_m3" },
+  { lesson = "26_tensor/05_reductions.md" },
+  { milestone = "tensor_m4" },
+  { lesson = "26_tensor/06_matmul.md" },
+  { milestone = "tensor_m5" },
+  { lesson = "26_tensor/07_derive_macros.md" },
+  { milestone = "tensor_m6" },
+]
+
+[[chapter]]
+title = "27 · Capstone: Autograd"
+steps = [
+  { lesson = "27_autograd/01_intro.md" },
+  { lesson = "27_autograd/02_value_graph.md" },
+  { milestone = "autograd_m1" },
+  { lesson = "27_autograd/03_backward.md" },
+  { milestone = "autograd_m2" },
+  { lesson = "27_autograd/04_tensor_grads.md" },
+  { milestone = "autograd_m3" },
+  { lesson = "27_autograd/05_training.md" },
+  { milestone = "autograd_m4" },
+]
+
+[[chapter]]
+title = "28 · Capstone: GPU Kernels with CUDA"
+steps = [
+  { lesson = "28_gpu/01_gpu_model.md" },
+  { lesson = "28_gpu/02_context_memory.md" },
+  { milestone = "gpu_m1" },
+  { lesson = "28_gpu/03_kernels.md" },
+  { milestone = "gpu_m2" },
+  { lesson = "28_gpu/04_reduction.md" },
+  { milestone = "gpu_m3" },
+  { lesson = "28_gpu/05_matmul.md" },
+  { milestone = "gpu_m4" },
+  { lesson = "28_gpu/06_tiling.md" },
+  { milestone = "gpu_m5" },
+  { lesson = "28_gpu/07_backends.md" },
+  { milestone = "gpu_m6" },
+  { lesson = "28_gpu/08_interop.md" },
+  { milestone = "gpu_m7" },
+]

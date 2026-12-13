@@ -4,9 +4,16 @@ An unofficial, hands-on course built on [Rust by Example](https://doc.rust-lang.
 `rbe` is a terminal tutor that walks you through **every page of the book** in order, and after
 each page gives you a small exercise on what you just read. You edit the file, submit it, and
 `rbe` builds it, runs its tests, runs clippy and runs the program. You move on when it passes.
+After the book come four chapters that go further, and a capstone where you build a small
+deep-learning stack from scratch.
 
 - **197 book pages** rendered in the terminal, with syntax-highlighted examples
-- **166 exercises**: fill in the code, fix the compile error, predict the value
+- **4 chapters beyond the book**, 36 lessons: smart pointers and concurrency, unsafe and raw
+  memory (a `Vec` from scratch), advanced traits and types, async and procedural macros
+- **A capstone in 22 milestones** and 26 lessons: allocators → a strided tensor library (views,
+  broadcasting, a parallel matmul, a derive macro) → autograd that trains an MLP → CUDA kernels
+  for your tensors
+- **231 exercises**: fill in the code, fix the compile error, predict the value
 - Hints that link to the page they're about; the reference solution unlocks after you pass (or get stuck)
 - Your progress is saved; `r` resets an exercise so you can try it again
 
@@ -15,6 +22,8 @@ each page gives you a small exercise on what you just read. You edit the file, s
 ![A failed submit: the borrow checker explains](rbe-lings/docs/screenshots/3-submit-failed.png)
 ![A passing submit](rbe-lings/docs/screenshots/4-submit-passed.png)
 ![The contents](rbe-lings/docs/screenshots/5-contents.png)
+![A lesson beyond the book: building a Vec](rbe-lings/docs/screenshots/6-lesson.png)
+![A capstone milestone: a tiled CUDA matmul](rbe-lings/docs/screenshots/7-milestone.png)
 
 ## Getting started
 
@@ -32,16 +41,19 @@ cd rbe-lings && rbe                    # start, or pick up where you left off
 | `↑↓` `jk` `space` `b` `g` `G` | scroll |
 | `n` / `p` | next / previous step (`n` needs the page read to the end, or the exercise passed) |
 | `e` | open the exercise in `$EDITOR` (or edit it in any editor; `rbe` notices) |
+| `o` | next file of a multi-file milestone |
 | `s` | submit: build, test, clippy, run |
 | `h` | hint |
 | `r` `r` | reset the exercise (your version is backed up to `.rbe-backup/`) |
 | `v` | the reference solution (after passing, or after 3 failed submits) |
 | `t` | contents: jump to any step you've reached |
 
-More, including how the course is laid out and how to add exercises:
-[rbe-lings/README.md](rbe-lings/README.md). Chapters that go beyond the book (smart pointers,
-unsafe and raw memory, advanced traits, async, proc macros) and a capstone project (an allocator,
-then a tensor library with autograd and a GPU backend) are planned.
+The last capstone part (CUDA kernels) needs an NVIDIA GPU, its driver, and NVRTC; see
+[rbe-lings/capstone/gpu/README.md](rbe-lings/capstone/gpu/README.md). Everything else only
+needs Rust.
+
+More, including how the course is laid out and how to add exercises and milestones:
+[rbe-lings/README.md](rbe-lings/README.md).
 
 The book itself is unchanged and lives in `src/`; this repository is a fork of
 [rust-lang/rust-by-example](https://github.com/rust-lang/rust-by-example) and is not affiliated

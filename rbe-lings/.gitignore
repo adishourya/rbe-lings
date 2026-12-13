@@ -1,4 +1,3 @@
-Cargo.lock
 target/
 .vscode/
 !.vscode/extensions.json
@@ -6,4 +5,3 @@ target/
 .rbe-progress.toml
 .rbe-originals/
 .rbe-backup/
-!tutor/Cargo.lock

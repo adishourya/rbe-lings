@@ -1,0 +1,57 @@
+title = "27 · Capstone: Autograd"
+
+[[milestone]]
+name = "autograd_m1"
+title = "A scalar Value graph"
+crate = "rbe-autograd"
+dir = "autograd"
+test = "m1_value"
+files = ["autograd/src/value.rs"]
+lessons = ["lessons/27_autograd/01_intro.md", "lessons/27_autograd/02_value_graph.md"]
+hint = """`from_op` wraps a `Node` in `Rc::new(RefCell::new(..))`; the getters `borrow()` and copy a field
+out. Each operation computes its result and its local derivatives right away, e.g. for `*`:
+`Value::from_op(a * b, "*", vec![(self.clone(), b), (rhs.clone(), a)])`. The op labels are
+checked: "+", "-", "*", "/", "neg", "powf", "exp", "tanh", "relu", and "" for a leaf.
+https://doc.rust-lang.org/book/ch15-05-interior-mutability.html"""
+
+[[milestone]]
+name = "autograd_m2"
+title = "backward(): topological order and accumulation"
+crate = "rbe-autograd"
+dir = "autograd"
+test = "m2_backward"
+files = ["autograd/src/backward.rs"]
+lessons = ["lessons/27_autograd/03_backward.md"]
+hint = """`topo_order`: depth-first, emit a node after its parents, skip nodes already seen; key the
+`HashSet` by `node.0.as_ptr()`. `backward`: zero the grads of nodes with parents, set your own
+to 1.0, then for each node of `topo_order().iter().rev()` do `parent.grad += grad * local`.
+Copy `grad` and `parents` out of the `borrow()` before the `borrow_mut()`s.
+https://en.wikipedia.org/wiki/Topological_sorting#Depth-first_search"""
+
+[[milestone]]
+name = "autograd_m3"
+title = "Tensor-valued variables"
+crate = "rbe-autograd"
+dir = "autograd"
+test = "m3_tensor_grad"
+files = ["autograd/src/var.rs"]
+lessons = ["lessons/27_autograd/04_tensor_grads.md"]
+hint = """Start with `unbroadcast` and `+`, then `backward` (`Value::backward` with tensors and `Option`
+grads), then the remaining ops. Each op: compute the output, clone what the gradient needs
+(data, shapes) into a `move` closure, and `Var::from_op(out, "op", parents, Box::new(closure))`.
+matmul: `vec![g.matmul(&b.t()), a.t().matmul(g)]`.
+https://doc.rust-lang.org/book/ch13-01-closures.html"""
+
+[[milestone]]
+name = "autograd_m4"
+title = "SGD and an MLP that learns XOR"
+crate = "rbe-autograd"
+dir = "autograd"
+test = "m4_mlp"
+files = ["autograd/src/nn.rs"]
+lessons = ["lessons/27_autograd/05_training.md"]
+hint = """Draw the weights in row-major order with `rng.uniform(-a, a)`, a = sqrt(6 / (inputs + outputs)),
+bias zeros of shape [outputs]. `Mlp::forward` folds over all layers but the last, with `tanh`
+after each. `Sgd::step`: `p.set_data(&p.data() - &(&g * lr))` for each parameter with a grad.
+Run the test with `-- --nocapture` to watch the loss fall.
+https://cs231n.github.io/neural-networks-2/#init"""

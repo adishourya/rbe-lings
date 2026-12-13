@@ -4,7 +4,9 @@
 usage: python3 tools/validate.py <fragment.toml> [<fragment.toml> ...]
 
 A fragment is an info.toml-style file with [[exercises]] entries (name, dir, test, hint) plus an
-`after = "<book page>.md"` key saying which page the exercise follows. For every exercise it checks
+`after` key saying which page the exercise follows: a book page (`hello/print.md`, relative to
+src/) or a lesson (`lessons/21_smart_pointers/01_deref.md`). A top-level `dependencies` string
+(Cargo.toml syntax) adds crates the exercises need. For every exercise it checks
 what `rustlings dev check` would: the exercise has a `// TODO`, it does NOT pass (build, test, run),
 and its solution passes `cargo clippy --profile test -- -D warnings`, its tests, a run, and
 `rustfmt --check`. It builds in a private cargo project under target/validate/<fragment name>, so
@@ -53,8 +55,14 @@ def main():
             if not ex.get("hint", "").strip():
                 problems.append(f"{tag}: empty hint")
             after = ex.get("after")
-            if not after or not (BOOK / after).is_file():
-                problems.append(f"{tag}: `after` must name an existing book page, got {after!r}")
+            is_page = bool(after) and (BOOK / after).is_file()
+            is_lesson = bool(after) and after.startswith("lessons/") and (ROOT / after).is_file()
+            if not (is_page or is_lesson):
+                problems.append(
+                    f"{tag}: `after` must name a book page (src/...) or a lesson (lessons/...), got {after!r}"
+                )
+            elif is_lesson and not (ROOT / after).read_text().startswith("# "):
+                problems.append(f"{tag}: lesson {after} must start with a `# Title` line")
             if "// TODO" not in ex_file.read_text():
                 problems.append(f"{tag}: exercise has no `// TODO` comment")
 

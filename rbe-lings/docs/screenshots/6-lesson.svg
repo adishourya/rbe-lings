@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="660" viewBox="0 0 948 660" font-family="ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14">
+<rect width="100%" height="100%" rx="10" fill="#18181b"/>
+<circle cx="20" cy="16" r="6" fill="#f87171"/><circle cx="40" cy="16" r="6" fill="#facc15"/><circle cx="60" cy="16" r="6" fill="#4ade80"/>
+<g transform="translate(12 34)">
+<rect x="0" y="0" width="92.4" height="18" fill="#c084fc"/>
+<text x="0" y="13.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#18181b" font-weight="bold"> rbe-lings </text>
+<text x="92.4" y="13.5" textLength="218.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> 22 · Unsafe &amp; Raw Memory </text>
+<text x="310.8" y="13.5" textLength="243.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· step 402/512 · 41 done (8%)</text>
+<text x="42" y="31.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╭</text>
+<text x="50.400000000000006" y="31.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee"> ≡ </text>
+<text x="75.60000000000001" y="31.5" textLength="344.40000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-weight="bold">Building MyVec: allocation, push and pop </text>
+<text x="420" y="31.5" textLength="462" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">──────────────────────────────────────────────────────▲</text>
+<text x="42" y="49.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="50.400000000000006" y="49.5" textLength="562.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> Write the invariant down before writing any method, because every </text>
+<text x="613.2" y="49.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">unsafe</text>
+<text x="663.6" y="49.5" textLength="210" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> block will lean on it:  </text>
+<text x="873.6" y="49.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="67.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="873.6" y="67.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="85.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="85.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">• </text>
+<text x="75.60000000000001" y="85.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">if </text>
+<text x="100.80000000000001" y="85.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">cap == 0</text>
+<text x="168" y="85.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="184.8" y="85.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">ptr</text>
+<text x="210" y="85.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> is </text>
+<text x="243.60000000000002" y="85.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">NonNull::dangling()</text>
+<text x="403.20000000000005" y="85.5" textLength="470.40000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> and nothing is allocated;                              </text>
+<text x="873.6" y="85.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="103.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="103.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">• </text>
+<text x="75.60000000000001" y="103.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">otherwise </text>
+<text x="159.6" y="103.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">ptr</text>
+<text x="184.8" y="103.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> was allocated with </text>
+<text x="352.8" y="103.5" textLength="193.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Layout::array::&lt;T&gt;(cap)</text>
+<text x="546" y="103.5" textLength="327.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">;                                      </text>
+<text x="873.6" y="103.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="121.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="121.5" textLength="100.80000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">• len &lt;= cap</text>
+<text x="159.6" y="121.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, slots </text>
+<text x="226.8" y="121.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">0..len</text>
+<text x="277.2" y="121.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> are initialised, slots </text>
+<text x="478.8" y="121.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">len..cap</text>
+<text x="546" y="121.5" textLength="327.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> are not.                              </text>
+<text x="873.6" y="121.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="139.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="873.6" y="139.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="157.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="50.400000000000006" y="157.5" textLength="100.80000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> Because of </text>
+<text x="151.20000000000002" y="157.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">NonNull</text>
+<text x="210" y="157.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="226.8" y="157.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">MyVec</text>
+<text x="268.8" y="157.5" textLength="184.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> is not automatically </text>
+<text x="453.6" y="157.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Send</text>
+<text x="487.20000000000005" y="157.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">/</text>
+<text x="495.6" y="157.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Sync</text>
+<text x="529.2" y="157.5" textLength="344.40000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">. It owns its elements outright, so it   </text>
+<text x="873.6" y="157.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="175.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="50.400000000000006" y="175.5" textLength="184.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> may be, exactly when </text>
+<text x="235.20000000000002" y="175.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">T</text>
+<text x="243.60000000000002" y="175.5" textLength="630" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> is:                                                                       </text>
+<text x="873.6" y="175.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="193.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="873.6" y="193.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="211.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="211.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╭─ rust</text>
+<text x="873.6" y="211.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="229.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="229.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">unsafe</text>
+<text x="134.4" y="229.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">impl</text>
+<text x="168" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&lt;</text>
+<text x="176.4" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">T</text>
+<text x="184.8" y="229.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">: </text>
+<text x="201.60000000000002" y="229.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Send</text>
+<text x="235.20000000000002" y="229.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&gt; </text>
+<text x="252" y="229.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Send</text>
+<text x="294" y="229.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">for</text>
+<text x="327.6" y="229.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">MyVec</text>
+<text x="369.6" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&lt;</text>
+<text x="378" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">T</text>
+<text x="386.40000000000003" y="229.5" textLength="487.20000000000005" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&gt; {}                                                      </text>
+<text x="873.6" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="247.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="247.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">unsafe</text>
+<text x="134.4" y="247.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">impl</text>
+<text x="168" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&lt;</text>
+<text x="176.4" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">T</text>
+<text x="184.8" y="247.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">: </text>
+<text x="201.60000000000002" y="247.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Sync</text>
+<text x="235.20000000000002" y="247.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&gt; </text>
+<text x="252" y="247.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Sync</text>
+<text x="294" y="247.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">for</text>
+<text x="327.6" y="247.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">MyVec</text>
+<text x="369.6" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&lt;</text>
+<text x="378" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">T</text>
+<text x="386.40000000000003" y="247.5" textLength="487.20000000000005" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&gt; {}                                                      </text>
+<text x="873.6" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="265.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="265.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╰─</text>
+<text x="873.6" y="265.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="283.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="873.6" y="283.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="301.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="301.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold">Growing</text>
+<text x="873.6" y="301.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="319.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="873.6" y="319.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="337.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="50.400000000000006" y="337.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> An empty </text>
+<text x="134.4" y="337.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">MyVec</text>
+<text x="176.4" y="337.5" textLength="697.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> allocates nothing. The first push allocates room for a few elements; after that,  </text>
+<text x="873.6" y="337.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="355.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="50.400000000000006" y="355.5" textLength="478.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> each time the buffer is full, double it. Doubling makes </text>
+<text x="529.2" y="355.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">push</text>
+<text x="571.2" y="355.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-style="italic">amortised</text>
+<text x="646.8000000000001" y="355.5" textLength="226.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> O(1): n pushes copy at    </text>
+<text x="873.6" y="355.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="373.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="50.400000000000006" y="373.5" textLength="823.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> most about 2n elements in total.                                                                 </text>
+<text x="873.6" y="373.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="391.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="873.6" y="391.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="409.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="409.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╭─ rust</text>
+<text x="873.6" y="409.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="427.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="427.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="427.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">fn</text>
+<text x="100.80000000000001" y="427.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">grow</text>
+<text x="134.4" y="427.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(&amp;</text>
+<text x="151.20000000000002" y="427.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">mut</text>
+<text x="184.8" y="427.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">self</text>
+<text x="218.4" y="427.5" textLength="655.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">) {                                                                           </text>
+<text x="873.6" y="427.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="445.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="445.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">let</text>
+<text x="134.4" y="445.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> new_cap = </text>
+<text x="226.8" y="445.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">if</text>
+<text x="252" y="445.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">self</text>
+<text x="285.6" y="445.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">.cap == </text>
+<text x="352.8" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">0</text>
+<text x="361.2" y="445.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> { </text>
+<text x="386.40000000000003" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">4</text>
+<text x="394.8" y="445.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> } </text>
+<text x="420" y="445.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">else</text>
+<text x="453.6" y="445.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> { </text>
+<text x="478.8" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">2</text>
+<text x="487.20000000000005" y="445.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> * </text>
+<text x="512.4" y="445.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">self</text>
+<text x="546" y="445.5" textLength="327.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">.cap };                                </text>
+<text x="873.6" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="463.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="463.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">let</text>
+<text x="134.4" y="463.5" textLength="117.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> new_layout = </text>
+<text x="252" y="463.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Layout</text>
+<text x="302.40000000000003" y="463.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">::array::&lt;</text>
+<text x="386.40000000000003" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">T</text>
+<text x="394.8" y="463.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&gt;(new_cap).</text>
+<text x="487.20000000000005" y="463.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">expect</text>
+<text x="537.6" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="546" y="463.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"capacity overflow"</text>
+<text x="705.6" y="463.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">);                  </text>
+<text x="873.6" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="481.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="481.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="481.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">let</text>
+<text x="134.4" y="481.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> new_ptr = </text>
+<text x="226.8" y="481.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">if</text>
+<text x="252" y="481.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">self</text>
+<text x="285.6" y="481.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">.cap == </text>
+<text x="352.8" y="481.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">0</text>
+<text x="361.2" y="481.5" textLength="512.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> {                                                           </text>
+<text x="873.6" y="481.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="499.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="499.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="142.8" y="499.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">unsafe</text>
+<text x="193.20000000000002" y="499.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> { alloc::</text>
+<text x="277.2" y="499.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">alloc</text>
+<text x="319.2" y="499.5" textLength="554.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(new_layout) }                                                    </text>
+<text x="873.6" y="499.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="517.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="517.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="517.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">    } </text>
+<text x="126" y="517.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">else</text>
+<text x="159.6" y="517.5" textLength="714" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> {                                                                                   </text>
+<text x="873.6" y="517.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="535.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="142.8" y="535.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">let</text>
+<text x="168" y="535.5" textLength="117.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> old_layout = </text>
+<text x="285.6" y="535.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">Layout</text>
+<text x="336" y="535.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">::array::&lt;</text>
+<text x="420" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#facc15">T</text>
+<text x="428.40000000000003" y="535.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">&gt;(</text>
+<text x="445.20000000000005" y="535.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">self</text>
+<text x="478.8" y="535.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">.cap).</text>
+<text x="529.2" y="535.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">unwrap</text>
+<text x="579.6" y="535.5" textLength="294" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">();                                </text>
+<text x="873.6" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="553.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="553.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="142.8" y="553.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">unsafe</text>
+<text x="193.20000000000002" y="553.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8"> { alloc::</text>
+<text x="277.2" y="553.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">realloc</text>
+<text x="336" y="553.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="344.40000000000003" y="553.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">self</text>
+<text x="378" y="553.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">.ptr.</text>
+<text x="420" y="553.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">as_ptr</text>
+<text x="470.40000000000003" y="553.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">().</text>
+<text x="495.6" y="553.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">cast</text>
+<text x="529.2" y="553.5" textLength="226.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(), old_layout, new_layout.</text>
+<text x="756" y="553.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">size</text>
+<text x="789.6" y="553.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">()) }     </text>
+<text x="873.6" y="553.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="571.5" textLength="840" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╰───────────────────────────────────────────────────────────── 18% · scroll to the end to continue ▼</text>
+<text x="0" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> ↑↓/jk</text>
+<text x="50.400000000000006" y="607.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> scroll </text>
+<text x="117.60000000000001" y="607.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> space/b</text>
+<text x="184.8" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> page </text>
+<text x="235.20000000000002" y="607.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b"> n next </text>
+<text x="302.40000000000003" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> p</text>
+<text x="319.2" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> prev </text>
+<text x="369.6" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> t</text>
+<text x="386.40000000000003" y="607.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> contents </text>
+<text x="470.40000000000003" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> q</text>
+<text x="487.20000000000005" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> quit </text>
+</g>
+</svg>

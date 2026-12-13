@@ -1,6 +1,7 @@
-//! Checking a submitted exercise: build, test, clippy, run (the same stages rustlings uses).
+//! Checking a submission. An exercise: build, test, clippy, run (the same stages rustlings uses).
+//! A capstone milestone: build the crate with its tests, run the milestone's test file, clippy.
 
-use crate::course::Exercise;
+use crate::course::{Check, Task};
 use std::path::Path;
 use std::process::Command;
 
@@ -54,10 +55,41 @@ fn section(output: &mut String, title: &str, text: &str) {
     }
 }
 
+pub fn check(root: &Path, task: &Task) -> CheckResult {
+    match &task.check {
+        Check::Exercise { test } => check_exercise(root, &task.name, *test),
+        Check::Milestone { crate_name, test } => {
+            check_milestone(&root.join("capstone"), crate_name, test)
+        }
+    }
+}
+
+fn check_milestone(workspace: &Path, crate_name: &str, test: &str) -> CheckResult {
+    let mut output = String::new();
+    let build = cargo(workspace, &["build", "-p", crate_name, "--tests"]);
+    if !build.ok {
+        section(&mut output, "compiler errors", &build.all());
+        return CheckResult { ok: false, output };
+    }
+    let run = cargo(workspace, &["test", "-p", crate_name, "--test", test]);
+    let text = if run.stdout.is_empty() { run.all() } else { run.stdout };
+    section(&mut output, &format!("milestone tests ({test})"), &text);
+    if !run.ok {
+        return CheckResult { ok: false, output };
+    }
+    let clippy = cargo(workspace, &["clippy", "-p", crate_name]);
+    if !clippy.stderr.contains("no such command") {
+        section(&mut output, "clippy", &clippy.stderr);
+        if !clippy.ok {
+            return CheckResult { ok: false, output };
+        }
+    }
+    CheckResult { ok: true, output: format!("✓ Milestone passed.\n\n{output}") }
+}
+
 /// Build, test, clippy, run. Output shows what matters for the stage that failed (or, on
 /// success, clippy's advice and the program's output) without repeating compiler warnings.
-pub fn check(root: &Path, ex: &Exercise) -> CheckResult {
-    let bin = ex.name.as_str();
+fn check_exercise(root: &Path, bin: &str, test: bool) -> CheckResult {
     let mut output = String::new();
     let fail = |output: String| CheckResult { ok: false, output };
 
@@ -67,7 +99,7 @@ pub fn check(root: &Path, ex: &Exercise) -> CheckResult {
         return fail(output);
     }
 
-    if ex.test {
+    if test {
         let test = cargo(root, &["test", "--bin", bin]);
         // The test harness reports on stdout; stderr only matters if the tests didn't build.
         let text = if test.stdout.is_empty() {

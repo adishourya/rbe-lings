@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Fold fragments/*.toml into info.toml and course.toml.
 
+A fragment with a top-level `title` is a whole new chapter built on our own lessons
+(`after = "lessons/<dir>/NN_x.md"`): it becomes a [[chapter]] in course.toml with every lesson of
+lessons/<dir>/ in filename order, each followed by its exercises (replacing a chapter of the same
+title if there is one). Otherwise the exercises are slotted into the book chapters:
+
 usage: python3 tools/merge_fragments.py fragments/04_types.toml [...]
 
 Each fragment entry has the info.toml keys plus `after = "<page>.md"`. The entry is appended to
@@ -19,9 +24,26 @@ course = course_path.read_text().splitlines()
 def toml_str(s):
     return '"""\n' + s.strip().replace("\\", "\\\\").replace('"""', '\\"\\"\\"') + '"""'
 
+def replace_chapter(lines, title, steps):
+    """Drop any chapter with this title, then append it with `steps`."""
+    text = "\n".join(lines)
+    parts = text.split("\n[[chapter]]\n")
+    parts = [p for p in parts if not p.startswith(f'title = "{title}"')]
+    parts.append(f'title = "{title}"\nsteps = [\n' + "\n".join(steps) + "\n]\n")
+    return "\n[[chapter]]\n".join(p.rstrip("\n") + "\n" for p in parts).splitlines()
+
 info_add = []
 for frag in sys.argv[1:]:
-    entries = tomllib.loads(Path(frag).read_text())["exercises"]
+    data = tomllib.loads(Path(frag).read_text())
+    entries = data["exercises"]
+    if "title" in data:
+        lesson_dir = Path(entries[0]["after"]).parent
+        steps = []
+        for lesson in sorted((ROOT / lesson_dir).glob("*.md")):
+            rel = lesson.relative_to(ROOT)
+            steps.append(f'  {{ lesson = "{rel.relative_to("lessons")}" }},')
+            steps += [f'  {{ exercise = "{e["name"]}" }},' for e in entries if e["after"] == str(rel)]
+        course = replace_chapter(course, data["title"], steps)
     for e in entries:
         if e["name"] in existing:
             continue
@@ -31,6 +53,8 @@ for frag in sys.argv[1:]:
             block.append("test = false")
         block.append("hint = " + toml_str(e["hint"]))
         info_add.extend(block)
+        if "title" in data:
+            continue
         # course.toml: insert after the read step for `after` and any exercises following it.
         read = next(i for i, l in enumerate(course) if f'{{ read = "{e["after"]}" }}' in l)
         j = read + 1
@@ -39,5 +63,9 @@ for frag in sys.argv[1:]:
         course.insert(j, f'  {{ exercise = "{e["name"]}" }},')
 
 info_path.write_text(info_path.read_text().rstrip("\n") + "\n" + "\n".join(info_add) + "\n")
+deps = [tomllib.loads(Path(f).read_text()).get("dependencies", "") for f in sys.argv[1:]]
+deps = [d.strip() for d in deps if d.strip()]
+if deps:
+    print("NOTE: add these to [dependencies] in Cargo.toml:\n" + "\n".join(deps))
 course_path.write_text("\n".join(course) + "\n")
 print(f"added {sum(1 for l in info_add if l == '[[exercises]]')} exercises")

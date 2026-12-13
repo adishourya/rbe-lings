@@ -1,0 +1,70 @@
+title = "25 · Capstone: Memory Allocators"
+
+[[milestone]]
+name = "alloc_m1"
+title = "A bump arena"
+crate = "rbe-alloc"
+dir = "alloc"
+test = "m1_bump"
+files = ["alloc/src/bump.rs"]
+lessons = ["lessons/25_alloc/01_intro.md", "lessons/25_alloc/02_bump.md"]
+hint = """Align the address, not the offset: `let here = base.addr() + self.next.get();`,
+`let aligned = here.checked_next_multiple_of(layout.align())?;`, `let offset = aligned - base.addr();`.
+Check `offset + size <= capacity` (with `checked_add`) *before* storing the new offset,
+then return `NonNull::new(unsafe { base.add(offset) })`.
+https://doc.rust-lang.org/std/primitive.usize.html#method.checked_next_multiple_of"""
+
+[[milestone]]
+name = "alloc_m2"
+title = "A typed arena"
+crate = "rbe-alloc"
+dir = "alloc"
+test = "m2_typed"
+files = ["alloc/src/typed.rs"]
+lessons = ["lessons/25_alloc/03_typed_arena.md"]
+hint = """In `alloc`: `let mut chunks = self.chunks.borrow_mut();` If the last chunk has
+`len() == capacity()`, push `Vec::with_capacity(2 * capacity)`. Push the value into the last
+chunk, take `let slot: *mut T = chunk.last_mut().unwrap();` and return `unsafe { &mut *slot }`.
+No `Drop` impl needed: dropping the `Vec<Vec<T>>` drops every value in order.
+https://doc.rust-lang.org/nomicon/dropck.html"""
+
+[[milestone]]
+name = "alloc_m3"
+title = "Size classes and free lists"
+crate = "rbe-alloc"
+dir = "alloc"
+test = "m3_size_classes"
+files = ["alloc/src/freelist.rs"]
+lessons = ["lessons/25_alloc/04_free_lists.md"]
+hint = """Pop: `let head = self.free[c]; if !head.is_null() { self.free[c] = unsafe { head.cast::<*mut u8>().read() }; ... }`
+Push (dealloc): `ptr.as_ptr().cast::<*mut u8>().write(self.free[c]); self.free[c] = ptr.as_ptr();`
+Carve: `offset = self.carved.next_multiple_of(SIZE_CLASSES[c])`, then check `offset + size <= capacity`.
+https://doc.rust-lang.org/std/primitive.pointer.html#method.read"""
+
+[[milestone]]
+name = "alloc_m4"
+title = "First fit, coalescing and realloc"
+crate = "rbe-alloc"
+dir = "alloc"
+test = "m4_first_fit"
+files = ["alloc/src/firstfit.rs"]
+lessons = ["lessons/25_alloc/05_first_fit.md"]
+hint = """Read the node first: `let FreeNode { size: cur_size, next } = unsafe { cur.read() };`
+then write new headers (tail at `block.add(size)`, front stays at `cur`). For `free_range`,
+walk while `cur.addr() < start.addr()`, merge with `cur` first, then with `prev`.
+`dealloc` is just `free_range(ptr, block_size(layout.size()))`; `realloc` can use it too.
+https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf"""
+
+[[milestone]]
+name = "alloc_m5"
+title = "A global allocator"
+crate = "rbe-alloc"
+dir = "alloc"
+test = "m5_global"
+files = ["alloc/src/spin.rs", "alloc/src/global.rs"]
+lessons = ["lessons/25_alloc/06_global_alloc.md"]
+hint = """Lock: `compare_exchange(false, true, Acquire, Relaxed)`; unlock in `SpinGuard::drop` with
+`store(false, Release)`. `with_heap`: `let mut g = self.heap.lock(); f(g.get_or_insert_with(|| Heap { .. }))`.
+A test that hangs means the lock was taken twice: never allocate or call `self.alloc`/`self.dealloc`
+while holding it, and release it before `realloc`'s fallback.
+https://marabos.nl/atomics/building-spinlock.html"""

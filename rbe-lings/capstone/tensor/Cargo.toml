@@ -1,0 +1,12 @@
+[package]
+name = "rbe-tensor"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rbe-tensor-derive = { path = "../tensor-derive" }
+rayon = "1"
+
+[dev-dependencies]
+rbe-alloc = { path = "../alloc" }

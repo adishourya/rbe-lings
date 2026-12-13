@@ -1,0 +1,97 @@
+title = "28 · Capstone: GPU Kernels with CUDA"
+
+[[milestone]]
+name = "gpu_m1"
+title = "A device, a stream and tensors in GPU memory"
+crate = "rbe-gpu"
+dir = "gpu"
+test = "m1_memory"
+files = ["gpu/src/device.rs", "gpu/src/tensor.rs"]
+lessons = ["lessons/28_gpu/01_gpu_model.md", "lessons/28_gpu/02_context_memory.md"]
+hint = """If the tests say CUDA is not available, read capstone/gpu/README.md first (LD_LIBRARY_PATH).
+`Gpu::new`: `check_cuda()?`, then `CudaContext::new(0)?` and `ctx.default_stream()`.
+`from_host` compares `data.len()` with `numel(shape)` before `gpu.stream().clone_htod(data)?`;
+`to_host` is `self.data.stream().clone_dtoh(&self.data)`.
+https://docs.rs/cudarc/latest/cudarc/driver/safe/struct.CudaStream.html"""
+
+[[milestone]]
+name = "gpu_m2"
+title = "First kernels: add, scale, relu"
+crate = "rbe-gpu"
+dir = "gpu"
+test = "m2_elementwise"
+files = ["gpu/kernels/elementwise.cu", "gpu/src/ops.rs", "gpu/src/device.rs"]
+lessons = ["lessons/28_gpu/03_kernels.md"]
+hint = """Kernel: `unsigned int i = blockIdx.x * blockDim.x + threadIdx.x; if (i < n) out[i] = ...;`
+`compile`: options `vec![format!("--gpu-architecture=compute_{major}{minor}")]`, then `load_module`.
+Launch: `let mut l = gpu.stream().launch_builder(&f); l.arg(a.data()).arg(out.data_mut()).arg(&n);`
+then `unsafe { l.launch(launch_1d(len)) }?`, with `n` a `u32`. Skip the launch for empty tensors.
+https://docs.rs/cudarc/latest/cudarc/driver/safe/struct.LaunchArgs.html"""
+
+[[milestone]]
+name = "gpu_m3"
+title = "A parallel sum: tree reduction in shared memory"
+crate = "rbe-gpu"
+dir = "gpu"
+test = "m3_reduce"
+files = ["gpu/kernels/reduce.cu", "gpu/src/reduce.rs"]
+lessons = ["lessons/28_gpu/04_reduction.md"]
+hint = """Load `cache[tid] = i < n ? x[i] : 0.0f`, sync, then halve `stride` from blockDim.x / 2,
+with `__syncthreads()` *outside* the `if (tid < stride)`. Thread 0 writes `partial[blockIdx.x]`.
+On the host, set `shared_mem_bytes: REDUCE_BLOCK * 4` and loop: launch on the latest partials
+until one is left, then `clone_dtoh` it.
+https://developer.download.nvidia.com/assets/cuda/files/reduction.pdf"""
+
+[[milestone]]
+name = "gpu_m4"
+title = "Matrix multiplication, one thread per output"
+crate = "rbe-gpu"
+dir = "gpu"
+test = "m4_matmul_naive"
+files = ["gpu/kernels/matmul.cu", "gpu/src/matmul.rs"]
+lessons = ["lessons/28_gpu/05_matmul.md"]
+hint = """Shapes: `match (a.shape(), b.shape()) { (&[m, k], &[k2, n]) if k == k2 => ..., _ => Err(..) }`.
+Grid `(n.div_ceil(TILE), m.div_ceil(TILE), 1)`, block `(TILE, TILE, 1)`: x is the column, y the row.
+In the kernel, a[row][p] is `a[row * k + p]` and b[p][col] is `b[p * n + col]`.
+Don't launch when m or n is 0; k == 0 just gives zeros.
+https://docs.nvidia.com/cuda/cuda-c-programming-guide/#thread-hierarchy"""
+
+[[milestone]]
+name = "gpu_m5"
+title = "Tiled matrix multiplication with __syncthreads"
+crate = "rbe-gpu"
+dir = "gpu"
+test = "m5_matmul_tiled"
+files = ["gpu/kernels/matmul.cu", "gpu/src/matmul.rs"]
+lessons = ["lessons/28_gpu/06_tiling.md"]
+hint = """Per step t: `as[ty][tx] = (row < m && t*TILE+tx < k) ? a[row*k + t*TILE+tx] : 0`, and the
+same for `bs[ty][tx]` from b[t*TILE+ty][col]; sync; `acc += as[ty][p] * bs[p][tx]` for p < TILE;
+sync again. No early return: only the final store checks `row < m && col < n`.
+See the timings with `cargo test -p rbe-gpu --test m5_matmul_tiled -- --nocapture`.
+https://docs.nvidia.com/cuda/cuda-c-programming-guide/#shared-memory"""
+
+[[milestone]]
+name = "gpu_m6"
+title = "A Backend trait: the same model on CPU and GPU"
+crate = "rbe-gpu"
+dir = "gpu"
+test = "m6_backend"
+files = ["gpu/src/backend.rs"]
+lessons = ["lessons/28_gpu/07_backends.md"]
+hint = """`Cuda`'s methods are one-liners: `ops::add(&self.gpu, a, b)`, `matmul::matmul_tiled(..)`, ...
+`Cpu` uses iterators: `a.data.iter().zip(&b.data).map(|(x, y)| x + y).collect()`, and returns
+`GpuError::Shape` for the same bad shapes as the GPU functions (reuse the slice-pattern match).
+https://doc.rust-lang.org/book/ch20-02-advanced-traits.html#associated-types"""
+
+[[milestone]]
+name = "gpu_m7"
+title = "Your tensors on your GPU"
+crate = "rbe-gpu"
+dir = "gpu"
+test = "m7_interop"
+files = ["gpu/src/interop.rs"]
+lessons = ["lessons/28_gpu/08_interop.md"]
+hint = """A view's buffer isn't in logical order: `t.as_slice()` is `Some` only when it is.
+Otherwise upload `t.to_vec()`, which walks the strides. Either way, keep `t.shape()`.
+`to_tensor`: `Tensor::from_vec(self.to_host(), self.shape())`.
+`matmul_on_gpu`: `from_tensor` both, `matmul_tiled(gpu, &a, &b)?`, then `.to_tensor()`."""

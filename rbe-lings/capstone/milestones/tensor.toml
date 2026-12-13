@@ -1,0 +1,85 @@
+title = "26 · Capstone: Tensors"
+
+[[milestone]]
+name = "tensor_m1"
+title = "Storage, shape and strides"
+crate = "rbe-tensor"
+dir = "tensor"
+test = "m1_storage"
+files = ["tensor/src/tensor.rs"]
+lessons = ["lessons/26_tensor/01_intro.md", "lessons/26_tensor/02_storage.md"]
+hint = """Start with `row_major_strides`: walk `strides[..shape.len()].iter_mut().zip(shape).rev()`
+keeping a running product. Everything else follows from the formula
+`offset + Σ index[i] * strides[i]`. For `to_vec`, loop "push, then `next_index`, stop on false",
+so a 0-d tensor still yields its one element; check `numel() == 0` first.
+https://doc.rust-lang.org/std/ops/trait.Index.html"""
+
+[[milestone]]
+name = "tensor_m2"
+title = "Views without copying"
+crate = "rbe-tensor"
+dir = "tensor"
+test = "m2_views"
+files = ["tensor/src/view.rs"]
+lessons = ["lessons/26_tensor/03_views.md"]
+hint = """Every view is `let mut t = self.clone();` (an `Arc` clone: no allocation) followed by edits to
+`t.offset`, `t.shape`, `t.strides` and `t.ndim`. Don't collect into a `Vec` anywhere: the test
+counts allocations. `shape.swap(a, b)` and `copy_within` do the shuffling; a `[bool; MAX_DIMS]`
+checks for a permutation. `reshape` must keep the offset.
+https://doc.rust-lang.org/std/primitive.slice.html#method.copy_within"""
+
+[[milestone]]
+name = "tensor_m3"
+title = "Elementwise ops and broadcasting"
+crate = "rbe-tensor"
+dir = "tensor"
+test = "m3_broadcast"
+files = ["tensor/src/ops.rs"]
+lessons = ["lessons/26_tensor/04_broadcasting.md"]
+hint = """`broadcast_to` is a view: right-align the shapes, keep the stride where sizes match, use stride 0
+where `self` has size 1 or no axis at all. Then `zip_map` = `broadcast_shapes` + two
+`broadcast_to` + zip the two `to_vec`s. In the macro, the operator is the token `$op`:
+`self.zip_map(rhs, |x, y| x $op y)`.
+https://numpy.org/doc/stable/user/basics.broadcasting.html"""
+
+[[milestone]]
+name = "tensor_m4"
+title = "Reductions"
+crate = "rbe-tensor"
+dir = "tensor"
+test = "m4_reduce"
+files = ["tensor/src/reduce.rs"]
+lessons = ["lessons/26_tensor/05_reductions.md"]
+hint = """In `reduce_axis`, `permute` so that `axis` is last, `to_vec()`, and every lane is a
+`chunks(len)` of the result. Guard `len == 0` (`chunks(0)` panics): then each of the
+`product of the other sizes` lanes is `&[]`. The result shape is the input's with `axis` removed,
+or set to 1 when `keepdim`. `max` starts from the first element, not zero.
+https://doc.rust-lang.org/std/primitive.slice.html#method.chunks"""
+
+[[milestone]]
+name = "tensor_m5"
+title = "Matrix multiplication: naive, cache-friendly, parallel"
+crate = "rbe-tensor"
+dir = "tensor"
+test = "m5_matmul"
+files = ["tensor/src/matmul.rs"]
+lessons = ["lessons/26_tensor/06_matmul.md"]
+hint = """Write `dims` and `matmul_naive` first: the other versions are tested against it. For `ikj`, make
+both sides `contiguous()`, then `out.chunks_mut(n).zip(a.chunks(k))` and `row_times_matrix`; for
+`par`, the same with `par_chunks_mut`/`par_chunks` (`use rayon::prelude::*`). Guard `n == 0` and
+`k == 0`, since `chunks(0)` panics.
+https://docs.rs/rayon/latest/rayon/slice/trait.ParallelSliceMut.html#method.par_chunks_mut"""
+
+[[milestone]]
+name = "tensor_m6"
+title = "A derive macro for named dimensions"
+crate = "rbe-tensor"
+dir = "tensor"
+test = "m6_dims"
+files = ["tensor-derive/src/lib.rs"]
+lessons = ["lessons/26_tensor/07_derive_macros.md"]
+hint = """Fill in `dim_fields` first (the doc comment lists every rule), then make `expand` call it and
+generate code from the result. Collect `fields: Vec<&Ident>` and `names: Vec<&str>`, and use
+`[#(#names),*]` and `[#(self.#fields),*]` in `quote!`; the length is
+`Literal::usize_unsuffixed(dims.len())`. Error out with `syn::Error::new_spanned`, never panic.
+https://docs.rs/syn/latest/syn/struct.Attribute.html#method.parse_nested_meta"""

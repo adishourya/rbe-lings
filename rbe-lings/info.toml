@@ -1477,3 +1477,639 @@ hint = """
 `/// Some text.` documents the next item: use it for `new`, `hello` and `Greeting`.
 `#[doc(hidden)]` above `pub fn __greeting_count` exempts it from `missing_docs`.
 https://doc.rust-lang.org/rust-by-example/meta/doc.html"""
+
+[[exercises]]
+name = "sp_deref1"
+dir = "21_smart_pointers"
+hint = """
+`deref` just returns a reference to the inner vector; `&self.items` is a `&Vec<T>`, which
+coerces to the `&[T]` the signature asks for.
+For `insert`, `binary_search` tells you where a missing value belongs: `Err(i)` is that slot.
+https://doc.rust-lang.org/std/ops/trait.Deref.html"""
+
+[[exercises]]
+name = "sp_deref2"
+dir = "21_smart_pointers"
+hint = """
+`impl<T> DerefMut for Tracked<T>` needs only `fn deref_mut(&mut self) -> &mut T` (its `Target`
+comes from `Deref`). Set the flag, then return `&mut self.value`.
+The associated functions take `this: &Self`, so read `this.dirty`.
+https://doc.rust-lang.org/std/ops/trait.DerefMut.html"""
+
+[[exercises]]
+name = "sp_cell1"
+dir = "21_smart_pointers"
+hint = """
+`reads: Cell<u32>` and `last: Cell<Option<i32>>`. Then `self.reads.get()` reads a copy and
+`self.reads.set(n)` stores one; there is no `+=` on a `Cell`.
+`Cell::take` swaps in the default (`None`) and returns what was there.
+https://doc.rust-lang.org/std/cell/struct.Cell.html"""
+
+[[exercises]]
+name = "sp_refcell1"
+dir = "21_smart_pointers"
+hint = """
+In `probe`, a live `Ref` allows more readers but no writer; a live `RefMut` allows nothing.
+In `fib`, the `RefMut` in `cache` is still alive when `self.fib(n - 1)` calls `borrow_mut`
+again. Look up with a short-lived `self.cache.borrow().get(&n).copied()`, and insert with a
+separate `borrow_mut()` after the recursion.
+https://doc.rust-lang.org/std/cell/struct.RefCell.html"""
+
+[[exercises]]
+name = "sp_once1"
+dir = "21_smart_pointers"
+hint = """
+`static PRIMES: LazyLock<Vec<u32>> = LazyLock::new(|| primes_below(10_000));` and `PRIMES.get(n)`
+keeps working through `Deref`.
+`self.index.get_or_init(|| ...)` returns a `&HashMap`; bump `builds` inside the closure.
+`MOTTO.set(..)` already returns the `Result` you need; `MOTTO.get()` gives an `Option<&String>`.
+https://doc.rust-lang.org/std/sync/struct.LazyLock.html"""
+
+[[exercises]]
+name = "sp_weak1"
+dir = "21_smart_pointers"
+hint = """
+The child's parent is `RefCell::new(Rc::downgrade(parent))`; push `Rc::clone(&child)` into
+`parent.children.borrow_mut()` and return `child`.
+Walk up with `let mut current = node.parent.borrow().upgrade();` and a `while let Some(n)`
+loop; `upgrade` returns `None` at the root (or if the parent was dropped).
+https://doc.rust-lang.org/std/rc/struct.Weak.html"""
+
+[[exercises]]
+name = "sp_weak2"
+dir = "21_smart_pointers"
+hint = """
+The person owns the pets, so `Pet::owner` becomes `RefCell<Option<Weak<Person>>>`, filled with
+`Rc::downgrade(owner)`. In `owner_name`, `.and_then(Weak::upgrade)` before reading the name.
+Counts: strong = owners holding an `Rc` (locals, vectors), weak = `Weak`s pointing at it.
+https://doc.rust-lang.org/book/ch15-06-reference-cycles.html"""
+
+[[exercises]]
+name = "sp_cow1"
+dir = "21_smart_pointers"
+hint = """
+Check first: `if !s.contains(['&', '<', '>']) { return Cow::Borrowed(s); }`, then build a
+`String` char by char and return `Cow::Owned(out)`.
+For `status_text`, `"OK".into()` makes a `Cow::Borrowed` and `format!(..).into()` a `Cow::Owned`.
+https://doc.rust-lang.org/std/borrow/enum.Cow.html"""
+
+[[exercises]]
+name = "sp_send1"
+dir = "21_smart_pointers"
+hint = """
+`Arc<str>` is the `Send` version of `Rc<str>`: `use std::sync::Arc;` and `Arc::from(name)`.
+For `Pixels`, the whole fix is one line plus its comment: `unsafe impl Send for Pixels {}`.
+The `// SAFETY:` comment should say who else can reach the buffer (nobody) and why.
+https://doc.rust-lang.org/nomicon/send-and-sync.html"""
+
+[[exercises]]
+name = "sp_mutex1"
+dir = "21_smart_pointers"
+hint = """
+In the thread: loop over `texts.iter().skip(i).step_by(workers)`, lock `counts`, and use
+`*map.entry(word.to_string()).or_default() += 1`.
+A poisoned `lock()` returns `Err(e)`, and `e.into_inner()` is the guard: `unwrap_or_else`.
+`register` must check and push under the same `write()` guard; `contains` needs only `read()`.
+https://doc.rust-lang.org/std/sync/struct.PoisonError.html"""
+
+[[exercises]]
+name = "sp_condvar1"
+dir = "21_smart_pointers"
+hint = """
+`send`: `self.not_full.wait_while(self.state.lock().unwrap(), |s| full && !closed)`, then push
+and `self.not_empty.notify_one()`. `recv` is the mirror image; `pop_front()?` handles "closed
+and empty".
+`close` sets the flag and calls `notify_all` on BOTH condvars.
+https://doc.rust-lang.org/std/sync/struct.Condvar.html#method.wait_while"""
+
+[[exercises]]
+name = "sp_atomic1"
+dir = "21_smart_pointers"
+hint = """
+`fetch_add` returns the value from BEFORE the add: exactly the id to hand out.
+`record` is one `fetch_add` and one `fetch_max`.
+For `saturating_add`: load once, then loop { compute `(current + amount).min(limit)`;
+`compare_exchange_weak(current, new, ..)`; on `Err(actual)` retry with `actual` }.
+https://doc.rust-lang.org/std/sync/atomic/struct.AtomicU64.html#method.compare_exchange_weak"""
+
+[[exercises]]
+name = "sp_spinlock1"
+dir = "21_smart_pointers"
+hint = """
+`unsafe impl<T: Send> Sync for SpinLock<T> {}`: the same bound `Mutex` uses.
+Lock: loop on `compare_exchange_weak(false, true, Ordering::Acquire, Ordering::Relaxed)` with
+`std::hint::spin_loop()` inside, then return `SpinGuard { lock: self }`.
+Unlock in `drop` with `store(false, Ordering::Release)`.
+https://marabos.nl/atomics/building-spinlock.html"""
+
+[[exercises]]
+name = "sp_scope1"
+dir = "21_smart_pointers"
+hint = """
+Wrap the spawning and joining in `thread::scope(|s| { ... })` and use `s.spawn` instead of
+`thread::spawn`; the closure's value is what `scope` returns.
+For the max, each thread returns `part.iter().copied().max()`; combine the results with
+`filter_map(..).max()`.
+https://doc.rust-lang.org/std/thread/fn.scope.html"""
+
+[[exercises]]
+name = "sp_scope2"
+dir = "21_smart_pointers"
+hint = """
+A block of `rows_per_thread` rows is `width * rows_per_thread` bytes: zip
+`image.chunks_mut(block)` with `amounts.chunks(rows_per_thread)` and spawn one scoped thread per
+pair, with a `move` closure. Inside, zip `pixels.chunks_mut(width)` with the amounts.
+`u8::saturating_add` stops at 255.
+https://doc.rust-lang.org/std/primitive.slice.html#method.chunks_mut"""
+
+[[exercises]]
+name = "raw_sound1"
+dir = "22_unsafe_memory"
+hint = """
+`push`: return `Err(byte)` if `!byte.is_ascii()` or `self.len == 16`, before touching anything.
+`truncate`: `self.len = self.len.min(len)`.
+`set_len`: `unsafe fn set_len(...)` with a `/// # Safety` doc saying what the caller must
+guarantee (both halves of the invariant), plus `debug_assert!(len <= 16)`.
+https://doc.rust-lang.org/nomicon/working-with-unsafe.html"""
+
+[[exercises]]
+name = "raw_ptr1"
+dir = "22_unsafe_memory"
+hint = """
+`total += unsafe { *p.add(i) };` is the whole loop body of `sum_strided`.
+For `reverse`, `back = front.add(len - 1)`, then `while front < back { ptr::swap(front, back);
+front = front.add(1); back = back.sub(1); }`.
+For `index_of`, compare `&*p == needle` and return `p.offset_from(start) as usize`.
+https://doc.rust-lang.org/std/primitive.pointer.html#method.add"""
+
+[[exercises]]
+name = "raw_ptr2"
+dir = "22_unsafe_memory"
+hint = """
+Rotation in three steps: `let last = p.add(n - 1).read();`, `ptr::copy(p, p.add(1), n - 1);`,
+`p.write(last);`. `write` doesn't drop the old value, which is what you want here.
+`concat`: `copy_nonoverlapping(a.as_ptr(), out.as_mut_ptr(), a.len())`, the same for `b` at
+offset `a.len()`, then `out.set_len(total)`.
+https://doc.rust-lang.org/std/ptr/fn.copy.html"""
+
+[[exercises]]
+name = "raw_nonnull1"
+dir = "22_unsafe_memory"
+hint = """
+`push`: build a `Box<Node>` whose `next` is the old `head`, and store
+`Some(NonNull::from(Box::leak(node)))`. `pop`: `Box::from_raw(n.as_ptr())` takes the node back;
+move `head` to its `next` and return its `value`.
+`Drop` can just call `pop` in a loop (a loop, not recursion, for long lists).
+https://doc.rust-lang.org/std/ptr/struct.NonNull.html"""
+
+[[exercises]]
+name = "raw_uninit1"
+dir = "22_unsafe_memory"
+hint = """
+Loop body: `let value = f(i)?; guard.slots[i].write(value); guard.initialised += 1;`. The guard
+is dropped on `?` and on a panic, so it does all the cleanup.
+The guard's `drop` calls `assume_init_drop()` on `self.slots[..self.initialised]`.
+At the end: `Ok(slots.map(|s| unsafe { s.assume_init() }))`.
+https://doc.rust-lang.org/std/mem/union.MaybeUninit.html#initializing-an-array-element-by-element"""
+
+[[exercises]]
+name = "raw_layout1"
+dir = "22_unsafe_memory"
+hint = """
+Alignment of a struct/tuple = the largest field alignment; its size is rounded up to a
+multiple of that. `Option<Box<T>>` uses the null niche; `()` is zero-sized with alignment 1.
+`align_up(n, a) = (n + a - 1) & !(a - 1)`.
+For `repr_c_layout`, keep a running offset: align it up for each field, record it, add the size.
+https://doc.rust-lang.org/reference/type-layout.html#the-c-representation"""
+
+[[exercises]]
+name = "raw_alloc1"
+dir = "22_unsafe_memory"
+hint = """
+`new`: `alloc_zeroed(layout)`, then `NonNull::new(raw).unwrap_or_else(|| handle_alloc_error(layout))`.
+`grow`: `realloc(self.ptr.as_ptr(), old_layout, new_len)` (it takes the new SIZE, not a layout),
+then `ptr.add(old_len).write_bytes(0, new_len - old_len)`.
+`Drop`: `dealloc(self.ptr.as_ptr(), Self::layout(self.len))`.
+https://doc.rust-lang.org/std/alloc/fn.realloc.html"""
+
+[[exercises]]
+name = "raw_phantom1"
+dir = "22_unsafe_memory"
+hint = """
+`_marker: PhantomData<fn() -> T>` in `Id`, and `_marker: PhantomData` wherever an `Id` is built.
+Manual impls: `impl<T> Clone for Id<T> { fn clone(&self) -> Self { *self } }`,
+`impl<T> Copy for Id<T> {}`, and `PartialEq` comparing `raw`.
+For `Every`, a `PhantomData<&'a T>` field.
+https://doc.rust-lang.org/std/marker/struct.PhantomData.html"""
+
+[[exercises]]
+name = "raw_phantom2"
+dir = "22_unsafe_memory"
+hint = """
+`ptr: NonNull<T>, _owns: PhantomData<T>`; build it with `NonNull::from(Box::leak(Box::new(v)))`
+and use `self.ptr.as_ptr()` / `self.ptr.as_ref()`.
+`into_inner`: wrap `self` in `std::mem::ManuallyDrop::new(self)` so its `Drop` doesn't run, then
+`*Box::from_raw(ptr)` moves the value out and frees the box.
+https://doc.rust-lang.org/nomicon/subtyping.html"""
+
+[[exercises]]
+name = "raw_vec1"
+dir = "22_unsafe_memory"
+hint = """
+`grow`: `let new_layout = Layout::array::<T>(new_cap).expect(..)`; if `cap == 0` call
+`alloc::alloc(new_layout)`, else `alloc::realloc(ptr.cast::<u8>(), old_layout, new_layout.size())`.
+Turn the result into `NonNull::new(p.cast::<T>())`, calling `alloc::handle_alloc_error` on `None`.
+`push`: grow if `len == cap`, then `ptr.add(len).write(v)`. `pop`: `len -= 1`, then `read()`.
+https://doc.rust-lang.org/nomicon/vec/vec-alloc.html"""
+
+[[exercises]]
+name = "raw_vec2"
+dir = "22_unsafe_memory"
+hint = """
+`ptr::drop_in_place(ptr::slice_from_raw_parts_mut(self.ptr.as_ptr(), self.len))` drops all the
+elements in one call. Then, only if `cap != 0`, `alloc::dealloc` with `Layout::array::<T>(cap)`.
+`truncate` drops the tail slice starting at `ptr.add(new_len)`; set `self.len = new_len` before
+dropping it.
+https://doc.rust-lang.org/nomicon/vec/vec-dealloc.html"""
+
+[[exercises]]
+name = "raw_vec3"
+dir = "22_unsafe_memory"
+hint = """
+`deref` is `std::slice::from_raw_parts(self.ptr.as_ptr(), self.len)` (a dangling pointer is fine
+for an empty slice); `deref_mut` uses `from_raw_parts_mut`.
+`insert`: assert, grow if full, `ptr::copy(p, p.add(1), len - index)`, `p.write(value)`, `len += 1`.
+`remove`: `p.read()` first, then `ptr::copy(p.add(1), p, len - index - 1)`, `len -= 1`.
+https://doc.rust-lang.org/nomicon/vec/vec-insert-remove.html"""
+
+[[exercises]]
+name = "raw_vec4"
+dir = "22_unsafe_memory"
+hint = """
+`let vec = std::mem::ManuallyDrop::new(self);` then copy `vec.ptr`, `vec.cap`, `vec.len` into
+the iterator (`start: 0, end: len`).
+`next` reads slot `start` and bumps it; `next_back` decrements `end` and reads slot `end`.
+`Drop` drops the slice `start..end` with `drop_in_place`, then deallocates like `MyVec` does.
+https://doc.rust-lang.org/nomicon/vec/vec-into-iter.html"""
+
+[[exercises]]
+name = "raw_vec5"
+dir = "22_unsafe_memory"
+hint = """
+`let cap = if size_of::<T>() == 0 { usize::MAX } else { 0 };` in `new`, and
+`assert!(size_of::<T>() != 0, "capacity overflow")` at the top of `grow`.
+Both `Drop`s: deallocate only `if self.cap != 0 && size_of::<T>() != 0`.
+`ptr.add(n)` on a ZST pointer moves 0 bytes, and `ptr::copy`/`drop_in_place` handle ZSTs.
+https://doc.rust-lang.org/nomicon/vec/vec-zsts.html"""
+
+[[exercises]]
+name = "raw_miri1"
+dir = "22_unsafe_memory"
+hint = """
+Leak: `std::mem::forget(cur.read())` never runs `Drop`; `ptr::drop_in_place(cur)` does.
+Double drop: if `keep` panics, `v` still has its old `len`. Call `v.set_len(0)` before the loop,
+so a panic leaks instead of dropping moved-out slots.
+The abort ("unsafe precondition(s) violated"), which Miri also reports: `copy_nonoverlapping`
+when `kept == i` copies a slot onto itself, and the ranges overlap.
+https://doc.rust-lang.org/std/ptr/fn.copy_nonoverlapping.html#safety"""
+
+[[exercises]]
+name = "adv_const1"
+dir = "23_advanced_traits"
+hint = """
+`identity`: nest two `std::array::from_fn` calls; the inner closure gets the column index.
+`i64::from(bool)` turns `true` into 1.
+`mul`: start from `[[0; C2]; R]` and fill each cell with a sum over `0..C`.
+In `main`, `b.transpose()` is 3 × 2.
+https://doc.rust-lang.org/reference/items/generics.html#const-generics"""
+
+[[exercises]]
+name = "adv_const2"
+dir = "23_advanced_traits"
+hint = """
+A const parameter is declared `const CAP: usize`, in the struct as well as the impl.
+`std::array::from_fn(|_| None)` builds `[Option<T>; CAP]` without needing `Copy`.
+Turbofish on the type: `Ring::<String, 3>::new()`.
+https://doc.rust-lang.org/std/array/fn.from_fn.html"""
+
+[[exercises]]
+name = "adv_assoc_const1"
+dir = "23_advanced_traits"
+hint = """
+Inside a generic function, `M::EMPTY` is the starting value; `Iterator::fold` does the rest.
+The empty `Max` must lose every comparison: `i64::MIN`. `String::new()` is a `const fn`.
+Convert through metres: divide by `U::PER_METRE`, multiply by `V::PER_METRE`.
+In `fmt`, call `fmt::Display::fmt(&self.value, f)` so the precision in `{:.2}` is kept.
+https://doc.rust-lang.org/reference/items/associated-items.html#associated-constants"""
+
+[[exercises]]
+name = "adv_gat1"
+dir = "23_advanced_traits"
+hint = """
+`self.buf.get_mut(a..b)` returns `None` when the range runs past the end, so `?` ends the
+iteration for you. Check `size == 0` first.
+Loop with `while let Some(w) = windows.next()`; a `for` loop needs `Iterator`.
+https://blog.rust-lang.org/2022/10/28/gats-stabilization.html"""
+
+[[exercises]]
+name = "adv_gat2"
+dir = "23_advanced_traits"
+hint = """
+The compiler's suggestion for TODO (1) is right: `where Self: 'a` after `type View<'a>`.
+Repeat that `where` in each impl's `type View<'a> = ... where Self: 'a;`.
+`render` needs `for<'a> S::View<'a>: Display`.
+https://doc.rust-lang.org/reference/trait-bounds.html#higher-ranked-trait-bounds"""
+
+[[exercises]]
+name = "adv_dyn1"
+dir = "23_advanced_traits"
+hint = """
+A pointer to a `Sized` type is 1 word; a pointer to `[T]`, `str` or `dyn Trait` is 2.
+`&&dyn Shape` points at a fat pointer, and a fat pointer is itself `Sized`.
+`Vec` is (pointer, capacity, length) whatever it holds. `Option<Box<_>>` uses null for `None`.
+A zero-sized type still has an alignment of 1.
+https://doc.rust-lang.org/reference/dynamically-sized-types.html"""
+
+[[exercises]]
+name = "adv_any1"
+dir = "23_advanced_traits"
+hint = """
+Key the map with `TypeId::of::<T>()`. `get` is `self.values.get(&key)?.downcast_ref::<T>()`.
+`HashMap::insert` and `remove` give back the old `Box<dyn Any>`: `downcast::<T>()` turns it
+into a `Box<T>`, and `*boxed` moves the value out.
+`as_any` is just `self`; `find_map` with `downcast_ref::<Counter>()` finds the counter.
+https://doc.rust-lang.org/std/any/index.html"""
+
+[[exercises]]
+name = "adv_dyncompat1"
+dir = "23_advanced_traits"
+hint = """
+Add `where Self: Sized` to a method's signature in the trait to leave it out of the vtable.
+For `walk`, the parameter becomes `f: &mut dyn FnMut(usize, &str)` and the `<F: ...>` goes;
+inside `Panel::walk`, passing `f` on to `child.walk` already works.
+https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility"""
+
+[[exercises]]
+name = "adv_dyncompat2"
+dir = "23_advanced_traits"
+hint = """
+Blanket impl: `impl<T: Shape + Clone + 'static> ShapeClone for T`, with
+`Box::new(self.clone())` as the body.
+`impl Clone for Box<dyn Shape>` is allowed because `Box<dyn Shape>` mentions your trait.
+Then `drawing.to_vec()` clones every box; translate the copies.
+https://doc.rust-lang.org/error_codes/E0038.html"""
+
+[[exercises]]
+name = "adv_blanket1"
+dir = "23_advanced_traits"
+hint = """
+`impl StrExt for str { ... }`: `split_whitespace` does most of the work for both methods.
+The blanket impl is `impl<T: Copy + Into<f64>> Stats for [T]`; `reduce(f64::max)` finds the max.
+For `Point`, write `impl Display for Point` and delete `impl Label for Point`: the blanket
+impl then covers it.
+https://doc.rust-lang.org/error_codes/E0119.html"""
+
+[[exercises]]
+name = "adv_orphan1"
+dir = "23_advanced_traits"
+hint = """
+Change both `for Vec<(String, u32)>` to `for Scoreboard`; inside, the `Vec` is `self.0`.
+`impl Deref for Scoreboard { type Target = [(String, u32)]; fn deref(&self) -> &Self::Target { &self.0 } }`
+In `build`, start from `Scoreboard::from(vec![...])`.
+https://doc.rust-lang.org/book/ch20-02-advanced-traits.html#using-the-newtype-pattern-to-implement-external-traits-on-external-types"""
+
+[[exercises]]
+name = "adv_adapter1"
+dir = "23_advanced_traits"
+hint = """
+`next`: take the first item from `pending` (or `inner`), then loop over `self.inner.by_ref()`,
+counting equal items; the first different one goes into `pending` and ends the loop.
+The trait: `trait RunsExt: Iterator + Sized { fn runs(self) -> Runs<Self> { ... } }`, then
+`impl<I: Iterator> RunsExt for I where I::Item: PartialEq {}`.
+https://doc.rust-lang.org/std/iter/index.html#implementing-iterator"""
+
+[[exercises]]
+name = "adv_adapter2"
+dir = "23_advanced_traits"
+hint = """
+Call a closure stored in a field with `(self.pred)(&item)`. Set `done` on a match or on `None`.
+`Chunked::next`: `self.inner.by_ref().take(self.size).collect()`, then `None` if it's empty.
+`usize::div_ceil` gives the chunk count from each end of the inner `size_hint`.
+`impl<I: Iterator, P: FnMut(&I::Item) -> bool> FusedIterator for TakeUntil<I, P> {}`
+https://doc.rust-lang.org/std/iter/trait.FusedIterator.html"""
+
+[[exercises]]
+name = "adv_pin1"
+dir = "23_advanced_traits"
+hint = """
+In `new`: build the buffer, `Box::pin` the `Line` with a null `word`, and only then take
+`line.buf[start..].as_ptr()` and write it via `unsafe { line.as_mut().get_unchecked_mut() }`.
+`current`: `slice::from_raw_parts(self.word, self.word_len)`, then `str::from_utf8_unchecked`.
+`advance`: `this.word.offset_from(this.buf.as_ptr())` gives the current start index back.
+https://doc.rust-lang.org/std/pin/index.html"""
+
+[[exercises]]
+name = "adv_pin2"
+dir = "23_advanced_traits"
+hint = """
+For an `Unpin` type, `self.get_mut()` turns `Pin<&mut Self>` into `&mut Self`.
+In `drive`, call `p.as_mut().step()`: `as_mut` reborrows the pin for one call.
+`drive(pin!(sticky()))` pins on the stack; `Box::pin(sticky())` then `.as_mut()` on the heap.
+https://doc.rust-lang.org/std/pin/macro.pin.html"""
+
+[[exercises]]
+name = "adv_sealed1"
+dir = "23_advanced_traits"
+hint = """
+Inside `mod audio`: `mod private { pub trait Sealed {} impl Sealed for i16 {} ... }`, then
+`pub trait Sample: private::Sealed + Copy`.
+`peak`: map each sample through `to_f32().abs()` and fold with `f32::max`, starting at 0.0.
+https://rust-lang.github.io/api-guidelines/future-proofing.html#sealed-traits-protect-against-downstream-implementations-c-sealed"""
+
+[[exercises]]
+name = "adv_marker1"
+dir = "23_advanced_traits"
+hint = """
+`Arc<str>` (`Arc::from(name)`) and `std::sync::atomic::AtomicU64` (`fetch_add`, `load`) are
+`Send + Sync`.
+For the token: a `PhantomData<*const ()>` field; build it with `PhantomData`.
+A marker trait impl has an empty body: `impl Audited for Stats {}`.
+https://doc.rust-lang.org/nomicon/send-and-sync.html"""
+
+[[exercises]]
+name = "async_future1"
+dir = "24_async_macros"
+hint = """
+`Countdown` is `Unpin`, so take `mut self: Pin<&mut Self>` and use `self.polls += 1` directly.
+Before returning `Poll::Pending`, call `cx.waker().wake_by_ref()`.
+In `busy_poll`: `let mut fut = pin!(fut);`, `Context::from_waker(Waker::noop())`, then
+`fut.as_mut().poll(&mut cx)` in a loop (`as_mut` reborrows the pin so you can poll again).
+https://doc.rust-lang.org/std/future/trait.Future.html"""
+
+[[exercises]]
+name = "async_future2"
+dir = "24_async_macros"
+hint = """
+`if let Some(a) = this.a.as_mut() { if let Poll::Ready(out) = Pin::new(a).poll(cx) { ... } }`,
+then the same for `b`, without returning early in between.
+When a half finishes: `this.a_out = Some(out); this.a = None;`.
+When both halves are `None`, return `Poll::Ready((this.a_out.take().unwrap(), ...))`.
+https://doc.rust-lang.org/std/task/enum.Poll.html"""
+
+[[exercises]]
+name = "async_block_on1"
+dir = "24_async_macros"
+hint = """
+`impl Wake for ThreadWaker { fn wake(self: Arc<Self>) { ... self.thread.unpark(); } }`, and
+count with `self.wakes.fetch_add(1, Ordering::Relaxed)`.
+In `block_on`: `let tw = Arc::new(ThreadWaker { thread: thread::current(), wakes: ... });`,
+`let waker = Waker::from(Arc::clone(&tw));`, then loop: `Pending => thread::park()`.
+https://doc.rust-lang.org/std/task/trait.Wake.html"""
+
+[[exercises]]
+name = "async_block_on2"
+dir = "24_async_macros"
+hint = """
+`let mut state = self.shared.lock().unwrap();` then `if state.done { return Poll::Ready(()); }`.
+Then `match &state.waker { Some(old) if old.will_wake(cx.waker()) => {}, _ => state.waker =
+Some(cx.waker().clone()) }` and return `Poll::Pending`.
+Keeping the old waker would wake the wrong task once the future has moved.
+https://doc.rust-lang.org/std/task/struct.Waker.html#method.will_wake"""
+
+[[exercises]]
+name = "async_desugar1"
+dir = "24_async_macros"
+hint = """
+Nothing in an async fn or async block runs until the first poll, and a future dropped
+without being polled never runs at all. So "built" comes first.
+Each `YieldNow` returns `Pending` once, which suspends the whole `.await` chain until the
+next poll. Three polls in total.
+https://doc.rust-lang.org/reference/expressions/await-expr.html"""
+
+[[exercises]]
+name = "async_desugar2"
+dir = "24_async_macros"
+hint = """
+`FetchSum` only holds `u32`s and `YieldOnce`s, so it is `Unpin`: use `mut self` and
+`loop { match &mut *self { ... } }`.
+Copy what you need out of the borrowed fields (`let y = *y;`) before `*self = next state`.
+In `WaitA`: `match Pin::new(fut).poll(cx) { Poll::Ready(a) => a, Poll::Pending => return
+Poll::Pending }`.
+https://rust-lang.github.io/async-book/"""
+
+[[exercises]]
+name = "async_executor1"
+dir = "24_async_macros"
+hint = """
+(1) `let queue = self.queue.clone(); let _ = queue.send(self);` (ignore a closed queue).
+(2) `Arc::new(Task { future: Mutex::new(Some(Box::pin(fut))), queue: self.queue.clone() })`,
+then send it.
+(3) `while let Ok(task) = self.ready.recv()`, lock `task.future`, `take()` it, build
+`Waker::from(Arc::clone(&task))`, poll, and put it back if pending.
+https://rust-lang.github.io/async-book/"""
+
+[[exercises]]
+name = "async_executor2"
+dir = "24_async_macros"
+hint = """
+`YieldNow` is like `Countdown(1)` from the first exercise: set the flag, call
+`cx.waker().wake_by_ref()`, return `Pending`.
+The queue is FIFO and tasks start in spawn order. Each poll runs a task up to its next
+`yield_now().await`; the woken task goes to the back of the queue. `d` never wakes.
+https://doc.rust-lang.org/std/task/struct.Context.html"""
+
+[[exercises]]
+name = "async_tokio1"
+dir = "24_async_macros"
+hint = """
+Map each chunk to `tokio::spawn(async move { chunk.iter().sum::<u64>() })`, collect the
+handles into a `Vec`, then `handle.await` each one: it gives a `Result<u64, JoinError>`.
+For `run_jobs`, match on `handle.await`: `Ok(v)`, and `Err(e) if e.is_panic()`.
+https://docs.rs/tokio/latest/tokio/task/fn.spawn.html"""
+
+[[exercises]]
+name = "async_tokio2"
+dir = "24_async_macros"
+hint = """
+Before each spawn: `let total = Arc::clone(&total);`, then `async move { ... }`.
+Put the lock and the `+=` in their own `{ ... }` block so the guard drops before
+`yield_now().await`.
+In `longest_line`: `let line = line.to_owned();` before spawning.
+https://tokio.rs/tokio/tutorial/spawning"""
+
+[[exercises]]
+name = "async_tokio3"
+dir = "24_async_macros"
+hint = """
+`tokio::join!(a, b)` gives back the tuple of both outputs.
+`tokio::select! { value = fut => Some(value), _ = sleep(limit) => None }`.
+The branch that loses is dropped, and dropping a future cancels it.
+https://tokio.rs/tokio/tutorial/select"""
+
+[[exercises]]
+name = "async_tokio4"
+dir = "24_async_macros"
+hint = """
+`let (tx, mut rx) = mpsc::channel(4);` then `let tx = tx.clone();` inside the spawn loop,
+`tx.send(v).await`, and `drop(tx)` after the loop, or `rx.recv()` never returns `None`.
+The actor: `while let Some(cmd) = rx.recv().await { match cmd { ... } }`, and
+`reply.send(total)` for `Get`.
+https://tokio.rs/tokio/tutorial/channels"""
+
+[[exercises]]
+name = "async_tokio5"
+dir = "24_async_macros"
+hint = """
+`tokio::task::spawn_blocking(move || slow_checksum(&data))` gives a `JoinHandle<u64>`; it
+needs an owned `Vec`, so consume `inputs` with `into_iter()`. Collect the handles, then await.
+For `pause`, use `tokio::time::sleep(...).await`.
+https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html"""
+
+[[exercises]]
+name = "pm_quote1"
+dir = "24_async_macros"
+hint = """
+`format_ident!("get_{field}")` makes an `Ident`; `let ty: syn::Type = syn::parse_str(ty).unwrap();`.
+Repetition: `#(#idents),*` and `#(#name::#idents => #variants),*` (two lists in step).
+A `usize` interpolates as `3usize`; use `proc_macro2::Literal::usize_unsuffixed(n)` to get `3`.
+https://docs.rs/quote/latest/quote/macro.quote.html"""
+
+[[exercises]]
+name = "pm_derive1"
+dir = "24_async_macros"
+hint = """
+`match &input.data { Data::Struct(data) => match &data.fields { Fields::Named(f) => ...,
+Fields::Unnamed(f) => ..., Fields::Unit => vec![] }, _ => panic!(...) }`.
+`let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();` then
+`impl #impl_generics Describe for #name #ty_generics #where_clause { ... }`.
+https://docs.rs/syn/latest/syn/struct.Generics.html#method.split_for_impl"""
+
+[[exercises]]
+name = "pm_builder1"
+dir = "24_async_macros"
+hint = """
+`let Type::Path(p) = ty else { return None };`, `let last = p.path.segments.last()?;`,
+`let PathArguments::AngleBracketed(args) = &last.arguments else { return None };`, then
+match `args.args.first()?` against `GenericArgument::Type(inner)`.
+Setter type: `option_inner(&f.ty).unwrap_or(&f.ty)`. Message: `format!("missing field `{ident}`")`.
+https://docs.rs/syn/latest/syn/enum.Type.html"""
+
+[[exercises]]
+name = "pm_attrs1"
+dir = "24_async_macros"
+hint = """
+`if !attr.path().is_ident("describe") { continue; }`, then
+`attr.parse_nested_meta(|meta| { if meta.path.is_ident("skip") { ... } else if ... })?`.
+For `rename = "x"`: `let lit: LitStr = meta.value()?.parse()?;` and `lit.value()`.
+Unknown names: `Err(meta.error("..."))`.
+https://docs.rs/syn/latest/syn/struct.Attribute.html#method.parse_nested_meta"""
+
+[[exercises]]
+name = "pm_errors1"
+dir = "24_async_macros"
+hint = """
+`Data::Enum(data) => return Err(Error::new_spanned(data.enum_token, ENUM_MSG))`; the same with
+`union_token`; `Error::new_spanned(fields, UNNAMED_MSG)` for tuple structs.
+Gather: `match &mut errors { Some(all) => all.combine(e), None => errors = Some(e) }`.
+Wrapper: `syn::parse2::<DeriveInput>(input).and_then(|i| expand(&i)).unwrap_or_else(Error::into_compile_error)`.
+https://docs.rs/syn/latest/syn/struct.Error.html"""
