@@ -1,0 +1,5 @@
+# The Rust version the exercises and solutions are checked against (clippy and rustfmt
+# included). rustup picks this up in this directory and below, and installs it if it's missing.
+[toolchain]
+channel = "1.90.0"
+components = ["clippy", "rustfmt"]

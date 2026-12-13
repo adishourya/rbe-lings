@@ -9,10 +9,13 @@ so `rustlings dev check` can validate them.
 ## Setup
 
 ```sh
-rustup default stable                # any toolchain >= 1.85 (edition 2024)
-cargo install --path rbe-lings/tutor # installs the `rbe` tutor
-rbe                                  # start (or resume) the course
+cd rbe-lings                 # rust-toolchain.toml here pins Rust 1.90.0; rustup installs it
+cargo install --path tutor   # installs the `rbe` tutor
+rbe                          # start (or resume) the course
 ```
+
+Run `rbe` from this directory, where the pinned toolchain applies: the checks it runs use that
+toolchain, so the exercises behave the same on every machine.
 
 `rbe` walks you through the course in order:
 

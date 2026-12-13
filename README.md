@@ -27,13 +27,14 @@ deep-learning stack from scratch.
 
 ## Getting started
 
-You need Rust 1.85 or newer ([install Rust](https://www.rust-lang.org/tools/install)).
+You need [rustup](https://www.rust-lang.org/tools/install). The course pins its Rust version
+(1.90.0, in `rbe-lings/rust-toolchain.toml`), and rustup installs it the first time you run cargo there.
 
 ```sh
 git clone https://github.com/adishourya/rbe-lings
-cd rbe-lings
-cargo install --path rbe-lings/tutor   # installs the `rbe` command
-cd rbe-lings && rbe                    # start, or pick up where you left off
+cd rbe-lings/rbe-lings
+cargo install --path tutor   # installs the `rbe` command
+rbe                          # start, or pick up where you left off
 ```
 
 | Key | |
