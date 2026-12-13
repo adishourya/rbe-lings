@@ -1,0 +1,474 @@
+# The course: every Rust by Example page, in book order, with exercises placed right after the
+# page they practise. `read` paths are relative to `book`; `exercise` names refer to info.toml.
+# Run `rbe verify` after editing: it checks that every page in SUMMARY.md and every exercise in
+# info.toml appears exactly once.
+
+book = "../src"
+
+[[chapter]]
+title = "00 · Hello World"
+steps = [
+  { read = "index.md" },  # Introduction
+  { read = "hello.md" },  # Hello World
+  { read = "hello/comment.md" },  # Comments
+  { exercise = "hello1" },
+  { read = "hello/print.md" },  # Formatted print
+  { exercise = "print1" },
+  { read = "hello/print/print_debug.md" },  # Debug
+  { exercise = "debug1" },
+  { read = "hello/print/print_display.md" },  # Display
+  { exercise = "display1" },
+  { read = "hello/print/print_display/testcase_list.md" },  # Testcase: List
+  { exercise = "list1" },
+  { read = "hello/print/fmt.md" },  # Formatting
+  { exercise = "fmt1" },
+]
+
+[[chapter]]
+title = "01 · Primitives"
+steps = [
+  { read = "primitives.md" },  # Primitives
+  { read = "primitives/literals.md" },  # Literals and operators
+  { exercise = "literals1" },
+  { read = "primitives/tuples.md" },  # Tuples
+  { exercise = "tuples1" },
+  { read = "primitives/array.md" },  # Arrays and Slices
+  { exercise = "arrays1" },
+]
+
+[[chapter]]
+title = "02 · Custom Types"
+steps = [
+  { read = "custom_types.md" },  # Custom Types
+  { read = "custom_types/structs.md" },  # Structures
+  { exercise = "structs1" },
+  { read = "custom_types/enum.md" },  # Enums
+  { exercise = "enums1" },
+  { read = "custom_types/enum/enum_use.md" },  # use
+  { read = "custom_types/enum/c_like.md" },  # C-like
+  { exercise = "enums2" },
+  { read = "custom_types/enum/testcase_linked_list.md" },  # Testcase: linked-list
+  { exercise = "linked_list1" },
+  { read = "custom_types/constants.md" },  # constants
+  { exercise = "constants1" },
+]
+
+[[chapter]]
+title = "03 · Variable Bindings"
+steps = [
+  { read = "variable_bindings.md" },  # Variable Bindings
+  { read = "variable_bindings/mut.md" },  # Mutability
+  { exercise = "bindings1" },
+  { read = "variable_bindings/scope.md" },  # Scope and Shadowing
+  { exercise = "bindings2" },
+  { read = "variable_bindings/declare.md" },  # Declare first
+  { exercise = "bindings3" },
+  { read = "variable_bindings/freeze.md" },  # Freezing
+  { exercise = "bindings4" },
+]
+
+[[chapter]]
+title = "04 · Types"
+steps = [
+  { read = "types.md" },  # Types
+  { read = "types/cast.md" },  # Casting
+  { exercise = "casting1" },
+  { read = "types/literals.md" },  # Literals
+  { exercise = "type_literals1" },
+  { read = "types/inference.md" },  # Inference
+  { exercise = "inference1" },
+  { read = "types/alias.md" },  # Aliasing
+  { exercise = "alias1" },
+]
+
+[[chapter]]
+title = "05 · Conversion"
+steps = [
+  { read = "conversion.md" },  # Conversion
+  { read = "conversion/from_into.md" },  # `From` and `Into`
+  { exercise = "from_into1" },
+  { read = "conversion/try_from_try_into.md" },  # `TryFrom` and `TryInto`
+  { exercise = "try_from1" },
+  { read = "conversion/string.md" },  # To and from `String`s
+  { exercise = "string_conv1" },
+]
+
+[[chapter]]
+title = "06 · Flow of Control"
+steps = [
+  { read = "expression.md" },  # Expressions
+  { exercise = "expressions1" },
+  { read = "flow_control.md" },  # Flow of Control
+  { read = "flow_control/if_else.md" },  # if/else
+  { exercise = "if_else1" },
+  { read = "flow_control/loop.md" },  # loop
+  { exercise = "loops1" },
+  { read = "flow_control/loop/nested.md" },  # Nesting and labels
+  { read = "flow_control/loop/return.md" },  # Returning from loops
+  { exercise = "loops2" },
+  { read = "flow_control/while.md" },  # while
+  { exercise = "while1" },
+  { read = "flow_control/for.md" },  # for and range
+  { exercise = "for1" },
+  { read = "flow_control/match.md" },  # match
+  { exercise = "match1" },
+  { read = "flow_control/match/destructuring.md" },  # Destructuring
+  { read = "flow_control/match/destructuring/destructure_tuple.md" },  # tuples
+  { exercise = "destructure1" },
+  { read = "flow_control/match/destructuring/destructure_slice.md" },  # arrays/slices
+  { exercise = "destructure2" },
+  { read = "flow_control/match/destructuring/destructure_enum.md" },  # enums
+  { exercise = "destructure3" },
+  { read = "flow_control/match/destructuring/destructure_pointers.md" },  # pointers/ref
+  { exercise = "destructure4" },
+  { read = "flow_control/match/destructuring/destructure_structures.md" },  # structs
+  { exercise = "destructure5" },
+  { read = "flow_control/match/guard.md" },  # Guards
+  { exercise = "guards1" },
+  { read = "flow_control/match/binding.md" },  # Binding
+  { exercise = "binding1" },
+  { read = "flow_control/if_let.md" },  # if let
+  { exercise = "if_let1" },
+  { read = "flow_control/let_else.md" },  # let-else
+  { exercise = "let_else1" },
+  { read = "flow_control/while_let.md" },  # while let
+  { exercise = "while_let1" },
+]
+
+[[chapter]]
+title = "07 · Functions"
+steps = [
+  { read = "fn.md" },  # Functions
+  { exercise = "functions1" },
+  { read = "fn/methods.md" },  # Methods
+  { exercise = "methods1" },
+  { read = "fn/closures.md" },  # Closures
+  { exercise = "closures1" },
+  { read = "fn/closures/capture.md" },  # Capturing
+  { exercise = "closures2" },
+  { read = "fn/closures/input_parameters.md" },  # As input parameters
+  { exercise = "closures3" },
+  { read = "fn/closures/anonymity.md" },  # Type anonymity
+  { read = "fn/closures/input_functions.md" },  # Input functions
+  { exercise = "closures4" },
+  { read = "fn/closures/output_parameters.md" },  # As output parameters
+  { exercise = "closures5" },
+  { read = "fn/closures/closure_examples.md" },  # Examples in `std`
+  { read = "fn/closures/closure_examples/iter_any.md" },  # Iterator::any
+  { read = "fn/closures/closure_examples/iter_find.md" },  # Searching through iterators
+  { exercise = "closures6" },
+  { read = "fn/hof.md" },  # Higher Order Functions
+  { exercise = "hof1" },
+  { read = "fn/diverging.md" },  # Diverging functions
+  { exercise = "diverging1" },
+]
+
+[[chapter]]
+title = "08 · Modules"
+steps = [
+  { read = "mod.md" },  # Modules
+  { read = "mod/visibility.md" },  # Visibility
+  { exercise = "visibility1" },
+  { read = "mod/struct_visibility.md" },  # Struct visibility
+  { exercise = "visibility2" },
+  { read = "mod/use.md" },  # The `use` declaration
+  { exercise = "use_decl1" },
+  { read = "mod/super.md" },  # `super` and `self`
+  { exercise = "super_self1" },
+  { read = "mod/split.md" },  # File hierarchy
+  { exercise = "mod_split1" },
+]
+
+[[chapter]]
+title = "09 · Crates and Cargo"
+steps = [
+  { read = "crates.md" },  # Crates
+  { read = "crates/lib.md" },  # Creating a Library
+  { read = "crates/using_lib.md" },  # Using a Library
+  { exercise = "crates1" },
+  { read = "cargo.md" },  # Cargo
+  { read = "cargo/deps.md" },  # Dependencies
+  { exercise = "cargo1" },
+  { read = "cargo/conventions.md" },  # Conventions
+  { exercise = "cargo2" },
+  { read = "cargo/test.md" },  # Tests
+  { exercise = "cargo3" },
+  { read = "cargo/build_scripts.md" },  # Build Scripts
+  { exercise = "cargo4" },
+]
+
+[[chapter]]
+title = "10 · Attributes"
+steps = [
+  { read = "attribute.md" },  # Attributes
+  { exercise = "attributes1" },
+  { read = "attribute/unused.md" },  # `dead_code`
+  { exercise = "dead_code1" },
+  { read = "attribute/crate.md" },  # Crates
+  { exercise = "attributes2" },
+  { read = "attribute/cfg.md" },  # `cfg`
+  { exercise = "cfg1" },
+  { read = "attribute/cfg/custom.md" },  # Custom
+  { exercise = "cfg2" },
+]
+
+[[chapter]]
+title = "11 · Generics"
+steps = [
+  { read = "generics.md" },  # Generics
+  { exercise = "generics1" },
+  { read = "generics/gen_fn.md" },  # Functions
+  { exercise = "generics2" },
+  { read = "generics/impl.md" },  # Implementation
+  { exercise = "gen_impl1" },
+  { read = "generics/gen_trait.md" },  # Traits
+  { exercise = "gen_trait1" },
+  { read = "generics/bounds.md" },  # Bounds
+  { exercise = "bounds1" },
+  { read = "generics/bounds/testcase_empty.md" },  # Testcase: empty bounds
+  { exercise = "bounds2" },
+  { read = "generics/multi_bounds.md" },  # Multiple bounds
+  { exercise = "bounds3" },
+  { read = "generics/where.md" },  # Where clauses
+  { exercise = "where_clause1" },
+  { read = "generics/new_types.md" },  # New Type Idiom
+  { exercise = "newtype1" },
+  { read = "generics/assoc_items.md" },  # Associated items
+  { read = "generics/assoc_items/the_problem.md" },  # The Problem
+  { read = "generics/assoc_items/types.md" },  # Associated types
+  { exercise = "assoc1" },
+  { read = "generics/phantom.md" },  # Phantom type parameters
+  { exercise = "phantom1" },
+  { read = "generics/phantom/testcase_units.md" },  # Testcase: unit clarification
+  { exercise = "phantom2" },
+]
+
+[[chapter]]
+title = "12 · Scoping Rules"
+steps = [
+  { read = "scope.md" },  # Scoping rules
+  { read = "scope/raii.md" },  # RAII
+  { exercise = "raii1" },
+  { read = "scope/move.md" },  # Ownership and moves
+  { exercise = "moves1" },
+  { read = "scope/move/mut.md" },  # Mutability
+  { exercise = "moves2" },
+  { read = "scope/move/partial_move.md" },  # Partial moves
+  { exercise = "partial_move1" },
+  { read = "scope/borrow.md" },  # Borrowing
+  { exercise = "borrow1" },
+  { read = "scope/borrow/mut.md" },  # Mutability
+  { exercise = "borrow2" },
+  { read = "scope/borrow/alias.md" },  # Aliasing
+  { exercise = "borrow3" },
+  { read = "scope/borrow/ref.md" },  # The ref pattern
+  { exercise = "ref_pattern1" },
+  { read = "scope/lifetime.md" },  # Lifetimes
+  { exercise = "lifetimes1" },
+  { read = "scope/lifetime/explicit.md" },  # Explicit annotation
+  { exercise = "lifetimes2" },
+  { read = "scope/lifetime/fn.md" },  # Functions
+  { exercise = "lifetimes3" },
+  { read = "scope/lifetime/methods.md" },  # Methods
+  { exercise = "lifetimes4" },
+  { read = "scope/lifetime/struct.md" },  # Structs
+  { exercise = "lifetimes5" },
+  { read = "scope/lifetime/trait.md" },  # Traits
+  { exercise = "lifetimes6" },
+  { read = "scope/lifetime/lifetime_bounds.md" },  # Bounds
+  { exercise = "lifetimes7" },
+  { read = "scope/lifetime/lifetime_coercion.md" },  # Coercion
+  { exercise = "lifetimes8" },
+  { read = "scope/lifetime/static_lifetime.md" },  # Static
+  { exercise = "static_lifetime1" },
+  { read = "scope/lifetime/elision.md" },  # Elision
+  { exercise = "elision1" },
+]
+
+[[chapter]]
+title = "13 · Traits"
+steps = [
+  { read = "trait.md" },  # Traits
+  { exercise = "traits1" },
+  { read = "trait/derive.md" },  # Derive
+  { exercise = "derive1" },
+  { read = "trait/dyn.md" },  # Returning Traits with `dyn`
+  { exercise = "dyn_trait1" },
+  { read = "trait/ops.md" },  # Operator Overloading
+  { exercise = "ops1" },
+  { read = "trait/drop.md" },  # Drop
+  { exercise = "drop1" },
+  { read = "trait/iter.md" },  # Iterators
+  { exercise = "iterators1" },
+  { read = "trait/impl_trait.md" },  # `impl Trait`
+  { exercise = "impl_trait1" },
+  { read = "trait/clone.md" },  # Clone
+  { exercise = "clone1" },
+  { read = "trait/supertraits.md" },  # Supertraits
+  { exercise = "supertraits1" },
+  { read = "trait/disambiguating.md" },  # Disambiguating overlapping traits
+  { exercise = "disambiguate1" },
+]
+
+[[chapter]]
+title = "14 · macro_rules!"
+steps = [
+  { read = "macros.md" },  # macro_rules!
+  { exercise = "macros1" },
+  { read = "macros/syntax.md" },  # Syntax
+  { read = "macros/designators.md" },  # Designators
+  { exercise = "designators1" },
+  { read = "macros/overload.md" },  # Overload
+  { exercise = "macro_overload1" },
+  { read = "macros/repeat.md" },  # Repeat
+  { exercise = "macro_repeat1" },
+  { read = "macros/dry.md" },  # DRY (Don't Repeat Yourself)
+  { exercise = "macro_dry1" },
+  { read = "macros/dsl.md" },  # DSL (Domain Specific Languages)
+  { exercise = "macro_dsl1" },
+  { read = "macros/variadics.md" },  # Variadics
+  { exercise = "variadics1" },
+]
+
+[[chapter]]
+title = "15 · Error Handling"
+steps = [
+  { read = "error.md" },  # Error handling
+  { read = "error/panic.md" },  # `panic`
+  { exercise = "panic1" },
+  { read = "error/abort_unwind.md" },  # `abort` & `unwind`
+  { exercise = "panic2" },
+  { read = "error/option_unwrap.md" },  # `Option` & `unwrap`
+  { exercise = "option1" },
+  { read = "error/option_unwrap/question_mark.md" },  # Unpacking options with `?`
+  { exercise = "question_mark1" },
+  { read = "error/option_unwrap/map.md" },  # Combinators: `map`
+  { exercise = "combinators1" },
+  { read = "error/option_unwrap/and_then.md" },  # Combinators: `and_then`
+  { exercise = "combinators2" },
+  { read = "error/option_unwrap/defaults.md" },  # Defaults: `or`, `or_else`, `get_or_insert`, `get_or_insert_with`
+  { exercise = "option2" },
+  { read = "error/result.md" },  # `Result`
+  { exercise = "result1" },
+  { read = "error/result/result_map.md" },  # `map` for `Result`
+  { exercise = "result2" },
+  { read = "error/result/result_alias.md" },  # aliases for `Result`
+  { exercise = "result3" },
+  { read = "error/result/early_returns.md" },  # Early returns
+  { exercise = "early_return1" },
+  { read = "error/result/enter_question_mark.md" },  # Introducing `?`
+  { exercise = "question_mark2" },
+  { read = "error/multiple_error_types.md" },  # Multiple error types
+  { read = "error/multiple_error_types/option_result.md" },  # Pulling `Result`s out of `Option`s
+  { exercise = "errors1" },
+  { read = "error/multiple_error_types/define_error_type.md" },  # Defining an error type
+  { exercise = "errors2" },
+  { read = "error/multiple_error_types/boxing_errors.md" },  # `Box`ing errors
+  { exercise = "box_error1" },
+  { read = "error/multiple_error_types/reenter_question_mark.md" },  # Other uses of `?`
+  { exercise = "box_error2" },
+  { read = "error/multiple_error_types/wrap_error.md" },  # Wrapping errors
+  { exercise = "wrap_error1" },
+  { read = "error/iter_result.md" },  # Iterating over `Result`s
+  { exercise = "iter_result1" },
+]
+
+[[chapter]]
+title = "16 · Std Library Types"
+steps = [
+  { read = "std.md" },  # Std library types
+  { read = "std/box.md" },  # Box, stack and heap
+  { exercise = "box1" },
+  { read = "std/vec.md" },  # Vectors
+  { exercise = "vec1" },
+  { read = "std/str.md" },  # Strings
+  { exercise = "strings1" },
+  { exercise = "strings2" },
+  { read = "std/option.md" },  # `Option`
+  { exercise = "std_option1" },
+  { read = "std/result.md" },  # `Result`
+  { exercise = "std_result1" },
+  { read = "std/result/question_mark.md" },  # `?`
+  { exercise = "std_result2" },
+  { read = "std/panic.md" },  # `panic!`
+  { exercise = "std_panic1" },
+  { read = "std/hash.md" },  # HashMap
+  { exercise = "hashmap1" },
+  { read = "std/hash/alt_key_types.md" },  # Alternate/custom key types
+  { exercise = "hashmap2" },
+  { read = "std/hash/hashset.md" },  # HashSet
+  { exercise = "hashset1" },
+  { read = "std/rc.md" },  # `Rc`
+  { exercise = "rc1" },
+  { read = "std/arc.md" },  # `Arc`
+  { exercise = "arc1" },
+]
+
+[[chapter]]
+title = "17 · Std Misc"
+steps = [
+  { read = "std_misc.md" },  # Std misc
+  { read = "std_misc/threads.md" },  # Threads
+  { exercise = "threads1" },
+  { read = "std_misc/threads/testcase_mapreduce.md" },  # Testcase: map-reduce
+  { exercise = "mapreduce1" },
+  { read = "std_misc/channels.md" },  # Channels
+  { exercise = "channels1" },
+  { read = "std_misc/path.md" },  # Path
+  { exercise = "path1" },
+  { read = "std_misc/file.md" },  # File I/O
+  { read = "std_misc/file/open.md" },  # `open`
+  { exercise = "file_io1" },
+  { read = "std_misc/file/create.md" },  # `create`
+  { exercise = "file_io2" },
+  { read = "std_misc/file/read_lines.md" },  # `read_lines`
+  { exercise = "file_io3" },
+  { read = "std_misc/process.md" },  # Child processes
+  { exercise = "process1" },
+  { read = "std_misc/process/pipe.md" },  # Pipes
+  { exercise = "process2" },
+  { read = "std_misc/process/wait.md" },  # Wait
+  { exercise = "process3" },
+  { read = "std_misc/fs.md" },  # Filesystem Operations
+  { exercise = "fs1" },
+  { read = "std_misc/arg.md" },  # Program arguments
+  { exercise = "args1" },
+  { read = "std_misc/arg/matching.md" },  # Argument parsing
+  { exercise = "args2" },
+  { read = "std_misc/ffi.md" },  # Foreign Function Interface
+  { exercise = "ffi1" },
+]
+
+[[chapter]]
+title = "18 · Testing"
+steps = [
+  { read = "testing.md" },  # Testing
+  { read = "testing/unit_testing.md" },  # Unit testing
+  { exercise = "unit_tests1" },
+  { exercise = "unit_tests2" },
+  { exercise = "unit_tests3" },
+  { read = "testing/doc_testing.md" },  # Documentation testing
+  { read = "testing/integration_testing.md" },  # Integration testing
+  { read = "testing/dev_dependencies.md" },  # Dev-dependencies
+]
+
+[[chapter]]
+title = "19 · Unsafe Operations"
+steps = [
+  { read = "unsafe.md" },  # Unsafe Operations
+  { exercise = "unsafe1" },
+  { read = "unsafe/asm.md" },  # Inline assembly
+  { exercise = "asm1" },
+]
+
+[[chapter]]
+title = "20 · Compatibility and Meta"
+steps = [
+  { read = "compatibility.md" },  # Compatibility
+  { read = "compatibility/raw_identifiers.md" },  # Raw identifiers
+  { exercise = "raw_ident1" },
+  { read = "meta.md" },  # Meta
+  { read = "meta/doc.md" },  # Documentation
+  { exercise = "docs1" },
+  { read = "meta/playground.md" },  # Playground
+]

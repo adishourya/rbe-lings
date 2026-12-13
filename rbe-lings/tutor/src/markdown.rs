@@ -1,0 +1,309 @@
+//! Rendering a Rust by Example page (CommonMark plus mdbook code-block flags) to terminal lines.
+
+use crate::highlight::RustHighlighter;
+use pulldown_cmark::{CodeBlockKind, Event, HeadingLevel, Options, Parser, Tag, TagEnd};
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::text::{Line, Span};
+
+pub fn render(md: &str) -> Vec<Line<'static>> {
+    let mut r = Renderer::default();
+    let opts = Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH;
+    for event in Parser::new_ext(md, opts) {
+        r.event(event);
+    }
+    r.finish()
+}
+
+/// Highlighted, line-numbered Rust source (for exercise files).
+pub fn source(code: &str) -> Vec<Line<'static>> {
+    let mut hl = RustHighlighter::default();
+    let gutter = Style::new().fg(Color::DarkGray);
+    code.lines()
+        .enumerate()
+        .map(|(i, l)| {
+            let mut spans = vec![Span::styled(format!("{:>4} │ ", i + 1), gutter)];
+            spans.extend(hl.line(l));
+            Line::from(spans)
+        })
+        .collect()
+}
+
+fn dim() -> Style {
+    Style::new().fg(Color::DarkGray)
+}
+
+#[derive(Default)]
+struct Renderer {
+    lines: Vec<Line<'static>>,
+    spans: Vec<Span<'static>>,
+    styles: Vec<Style>,
+    /// One entry per open list: `Some(next number)` for ordered lists.
+    lists: Vec<Option<u64>>,
+    pending_bullet: Option<String>,
+    quote_depth: usize,
+    /// `Some((lang, buffer))` while inside a code block.
+    code: Option<(String, String)>,
+    links: Vec<String>,
+    open_links: Vec<String>,
+}
+
+impl Renderer {
+    fn style(&self) -> Style {
+        self.styles
+            .iter()
+            .fold(Style::default(), |acc, s| acc.patch(*s))
+    }
+
+    fn prefix(&mut self) -> Vec<Span<'static>> {
+        let mut prefix = Vec::new();
+        if self.quote_depth > 0 {
+            prefix.push(Span::styled(
+                "▎ ".repeat(self.quote_depth),
+                Style::new().fg(Color::Blue),
+            ));
+        }
+        if let Some(bullet) = self.pending_bullet.take() {
+            prefix.push(Span::styled(bullet, Style::new().fg(Color::Yellow)));
+        } else if !self.lists.is_empty() {
+            prefix.push(Span::raw("  ".repeat(self.lists.len())));
+        }
+        prefix
+    }
+
+    fn flush(&mut self) {
+        if self.spans.is_empty() && self.pending_bullet.is_none() {
+            return;
+        }
+        let mut spans = self.prefix();
+        spans.append(&mut self.spans);
+        self.lines.push(Line::from(spans));
+    }
+
+    fn blank(&mut self) {
+        if self.lines.last().is_some_and(|l| l.width() > 0) {
+            self.lines.push(Line::default());
+        }
+    }
+
+    fn text(&mut self, text: &str) {
+        let style = self.style();
+        self.spans.push(Span::styled(text.to_string(), style));
+    }
+
+    fn code_block(&mut self, lang: &str, code: &str) {
+        let flags: Vec<&str> = lang
+            .split(',')
+            .map(str::trim)
+            .filter(|f| !f.is_empty())
+            .collect();
+        let is_rust = flags.first().is_none_or(|f| *f == "rust");
+        let mut label = flags.first().copied().unwrap_or("code").to_string();
+        if flags.contains(&"compile_fail") {
+            label.push_str(" · does not compile (on purpose)");
+        } else if flags.contains(&"should_panic") {
+            label.push_str(" · panics (on purpose)");
+        }
+        let frame = dim();
+        self.lines
+            .push(Line::from(Span::styled(format!("╭─ {label}"), frame)));
+        let mut hl = RustHighlighter::default();
+        for line in code.lines() {
+            // mdbook hides Rust lines starting with `# ` (boilerplate around an example).
+            let trimmed = line.trim_start();
+            if is_rust && (trimmed == "#" || trimmed.starts_with("# ")) {
+                continue;
+            }
+            let mut spans = vec![Span::styled("│ ", frame)];
+            if is_rust {
+                spans.extend(hl.line(line));
+            } else {
+                spans.push(Span::styled(line.to_string(), Style::new().fg(Color::Gray)));
+            }
+            self.lines.push(Line::from(spans));
+        }
+        self.lines.push(Line::from(Span::styled("╰─", frame)));
+        self.lines.push(Line::default());
+    }
+
+    fn event(&mut self, event: Event) {
+        if let Some((_, buf)) = &mut self.code {
+            match event {
+                Event::Text(t) => buf.push_str(&t),
+                Event::End(TagEnd::CodeBlock) => {
+                    let (lang, buf) = self.code.take().unwrap_or_default();
+                    self.code_block(&lang, &buf);
+                }
+                _ => {}
+            }
+            return;
+        }
+        match event {
+            Event::Start(tag) => self.start(tag),
+            Event::End(tag) => self.end(tag),
+            Event::Text(t) => self.text(&t),
+            Event::Code(t) => {
+                let style = self.style().patch(Style::new().fg(Color::Yellow));
+                self.spans.push(Span::styled(t.to_string(), style));
+            }
+            Event::SoftBreak => self.text(" "),
+            Event::HardBreak => self.flush(),
+            Event::Rule => {
+                self.flush();
+                self.lines
+                    .push(Line::from(Span::styled("─".repeat(40), dim())));
+                self.blank();
+            }
+            Event::Html(t) | Event::InlineHtml(t) => {
+                self.spans
+                    .push(Span::styled(t.trim_end().to_string(), dim()));
+            }
+            Event::FootnoteReference(t) => self.text(&format!("[^{t}]")),
+            Event::TaskListMarker(done) => self.text(if done { "[x] " } else { "[ ] " }),
+            _ => {}
+        }
+    }
+
+    fn start(&mut self, tag: Tag) {
+        match tag {
+            Tag::Heading { level, .. } => {
+                self.flush();
+                self.blank();
+                let style = match level {
+                    HeadingLevel::H1 => Style::new()
+                        .fg(Color::Magenta)
+                        .add_modifier(Modifier::BOLD | Modifier::UNDERLINED),
+                    HeadingLevel::H2 => Style::new().fg(Color::Cyan).add_modifier(Modifier::BOLD),
+                    _ => Style::new().fg(Color::Blue).add_modifier(Modifier::BOLD),
+                };
+                self.styles.push(style);
+            }
+            Tag::BlockQuote(_) => {
+                self.flush();
+                self.quote_depth += 1;
+            }
+            Tag::CodeBlock(kind) => {
+                self.flush();
+                self.blank();
+                let lang = match kind {
+                    CodeBlockKind::Fenced(lang) => lang.to_string(),
+                    CodeBlockKind::Indented => String::new(),
+                };
+                self.code = Some((lang, String::new()));
+            }
+            Tag::List(start) => {
+                self.flush();
+                self.lists.push(start);
+            }
+            Tag::Item => {
+                self.flush();
+                let depth = self.lists.len().max(1);
+                let marker = match self.lists.last_mut() {
+                    Some(Some(n)) => {
+                        *n += 1;
+                        format!("{}. ", *n - 1)
+                    }
+                    _ => "• ".to_string(),
+                };
+                self.pending_bullet = Some(format!("{}{marker}", "  ".repeat(depth - 1)));
+            }
+            Tag::Emphasis => self
+                .styles
+                .push(Style::new().add_modifier(Modifier::ITALIC)),
+            Tag::Strong => self.styles.push(Style::new().add_modifier(Modifier::BOLD)),
+            Tag::Strikethrough => self
+                .styles
+                .push(Style::new().add_modifier(Modifier::CROSSED_OUT)),
+            Tag::Link { dest_url, .. } => {
+                self.styles.push(
+                    Style::new()
+                        .fg(Color::LightBlue)
+                        .add_modifier(Modifier::UNDERLINED),
+                );
+                self.open_links.push(dest_url.to_string());
+            }
+            Tag::Image { dest_url, .. } => {
+                self.text("[image: ");
+                self.open_links.push(dest_url.to_string());
+            }
+            Tag::TableCell => self.text("│ "),
+            _ => {}
+        }
+    }
+
+    fn end(&mut self, tag: TagEnd) {
+        match tag {
+            TagEnd::Paragraph => {
+                self.flush();
+                if self.lists.is_empty() {
+                    self.blank();
+                }
+            }
+            TagEnd::Heading(_) => {
+                self.styles.pop();
+                self.flush();
+                self.blank();
+            }
+            TagEnd::BlockQuote(_) => {
+                self.flush();
+                self.quote_depth = self.quote_depth.saturating_sub(1);
+                if self.quote_depth == 0 {
+                    self.blank();
+                }
+            }
+            TagEnd::List(_) => {
+                self.flush();
+                self.lists.pop();
+                if self.lists.is_empty() {
+                    self.blank();
+                }
+            }
+            TagEnd::Item => self.flush(),
+            TagEnd::Emphasis | TagEnd::Strong | TagEnd::Strikethrough => {
+                self.styles.pop();
+            }
+            TagEnd::Link | TagEnd::Image => {
+                if tag == TagEnd::Link {
+                    self.styles.pop();
+                } else {
+                    self.text("]");
+                }
+                let dest = self.open_links.pop().unwrap_or_default();
+                let n = match self.links.iter().position(|l| *l == dest) {
+                    Some(i) => i + 1,
+                    None => {
+                        self.links.push(dest);
+                        self.links.len()
+                    }
+                };
+                self.spans.push(Span::styled(format!("[{n}]"), dim()));
+            }
+            TagEnd::TableHead | TagEnd::TableRow => self.flush(),
+            TagEnd::Table => {
+                self.flush();
+                self.blank();
+            }
+            _ => {}
+        }
+    }
+
+    fn finish(mut self) -> Vec<Line<'static>> {
+        self.flush();
+        if !self.links.is_empty() {
+            self.blank();
+            self.lines.push(Line::from(Span::styled(
+                "Links",
+                dim().add_modifier(Modifier::BOLD),
+            )));
+            for (i, link) in self.links.iter().enumerate() {
+                self.lines.push(Line::from(Span::styled(
+                    format!("[{}] {link}", i + 1),
+                    dim(),
+                )));
+            }
+        }
+        while self.lines.last().is_some_and(|l| l.width() == 0) {
+            self.lines.pop();
+        }
+        self.lines
+    }
+}

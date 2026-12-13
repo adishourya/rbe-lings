@@ -1,0 +1,1479 @@
+format_version = 1
+
+welcome_message = """Welcome to rbe-lings: Rust by Example, one exercise at a time.
+
+Each chapter follows a chapter of Rust by Example (https://doc.rust-lang.org/rust-by-example/).
+Read the RBE page named at the top of an exercise, then make the exercise compile and its tests pass.
+Press `h` for a hint; every hint links to the RBE page it is about.
+
+Chapters 21-24 go further than the book, and capstone/ ends the course with an allocator and a
+tensor library you build yourself."""
+
+final_message = """You finished every exercise. Next: the capstone in `capstone/`, starting with `capstone/alloc/MILESTONES.md`."""
+
+# ───────────────────────── 00 · Hello World ─────────────────────────
+
+[[exercises]]
+name = "hello1"
+dir = "00_hello"
+test = false
+hint = """
+The format string must be a string literal, in double quotes.
+https://doc.rust-lang.org/rust-by-example/hello.html"""
+
+[[exercises]]
+name = "print1"
+dir = "00_hello"
+hint = """
+`{0}` and `{1}` pick arguments by position; `{adj}` with `adj = ...` picks by name.
+Fill/align/width go after a colon: `{:0>5}` means "right-align, width 5, pad with 0".
+`width$` reads the width from a variable called `width`.
+https://doc.rust-lang.org/rust-by-example/hello/print.html"""
+
+[[exercises]]
+name = "debug1"
+dir = "00_hello"
+hint = """
+`{:?}` needs the type to implement `Debug`. Put `#[derive(Debug)]` above the struct.
+https://doc.rust-lang.org/rust-by-example/hello/print/print_debug.html"""
+
+[[exercises]]
+name = "display1"
+dir = "00_hello"
+hint = """
+impl fmt::Display for Point2D {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "...", ...)
+    }
+}
+For the sign of the imaginary part, look at the `+` flag: `{:+}`.
+https://doc.rust-lang.org/rust-by-example/hello/print/print_display.html"""
+
+[[exercises]]
+name = "list1"
+dir = "00_hello"
+hint = """
+for (count, v) in vec.iter().enumerate() {
+    if count != 0 { write!(f, ", ")?; }
+    write!(f, "{}: {}", count, v)?;
+}
+https://doc.rust-lang.org/rust-by-example/hello/print/print_display/testcase_list.html"""
+
+[[exercises]]
+name = "fmt1"
+dir = "00_hello"
+hint = """
+`{:02X}` prints a number as upper-case hex, at least 2 wide, padded with 0.
+`{:.3}` prints a float with 3 decimals; `f32::abs` drops the sign.
+https://doc.rust-lang.org/rust-by-example/hello/print/fmt.html"""
+
+# ───────────────────────── 01 · Primitives ─────────────────────────
+
+[[exercises]]
+name = "literals1"
+dir = "01_primitives"
+hint = """
+Binary: `0b`, octal: `0o`, hex: `0x`. `_` can go anywhere between digits: `0b1111_1111`.
+Integer types have `checked_add`, `wrapping_add` and `saturating_add`.
+https://doc.rust-lang.org/rust-by-example/primitives/literals.html"""
+
+[[exercises]]
+name = "tuples1"
+dir = "01_primitives"
+hint = """
+`(5)` is just the number 5 in parentheses. A one-element tuple is `(5,)`.
+https://doc.rust-lang.org/rust-by-example/primitives/tuples.html"""
+
+[[exercises]]
+name = "arrays1"
+dir = "01_primitives"
+hint = """
+`&xs[1..xs.len() - 1]` slices off the first and last element; check the length first, or the
+subtraction overflows for an empty slice. `.get(i)` gives `Option<&i32>`; `.copied()` turns
+that into `Option<i32>`.
+https://doc.rust-lang.org/rust-by-example/primitives/array.html"""
+
+# ───────────────────────── 02 · Custom Types ─────────────────────────
+
+[[exercises]]
+name = "structs1"
+dir = "02_custom_types"
+hint = """
+Width is x2 - x1, height is y1 - y2 (the top-left corner has the larger y).
+Struct update syntax: `Point { x: 3.0, ..p }` copies every field you don't name from `p`.
+https://doc.rust-lang.org/rust-by-example/custom_types/structs.html"""
+
+[[exercises]]
+name = "enums1"
+dir = "02_custom_types"
+hint = """
+Bind the data inside a variant in the pattern:
+    WebEvent::KeyPress(c) => format!("pressed '{c}'"),
+    WebEvent::Click { x, y } => ...
+https://doc.rust-lang.org/rust-by-example/custom_types/enum.html"""
+
+[[exercises]]
+name = "enums2"
+dir = "02_custom_types"
+hint = """
+`use Stage::{Beginner, Advanced};` inside the function brings the variants into scope.
+Without it, `Beginner` in a pattern would be a new variable that matches anything!
+`c as i32` gives the discriminant; `{:06x}` prints it as 6 lower-case hex digits.
+https://doc.rust-lang.org/rust-by-example/custom_types/enum/enum_use.html
+https://doc.rust-lang.org/rust-by-example/custom_types/enum/c_like.html"""
+
+[[exercises]]
+name = "linked_list1"
+dir = "02_custom_types"
+hint = """
+`prepend` wraps the old list: `Cons(elem, Box::new(self))`.
+`len` matches on `self`: `Cons(_, tail) => 1 + tail.len(), Nil => 0`.
+https://doc.rust-lang.org/rust-by-example/custom_types/enum/testcase_linked_list.html"""
+
+[[exercises]]
+name = "constants1"
+dir = "02_custom_types"
+hint = """
+`const` and `static` items always need a type: `static LANGUAGE: &str = ...;`
+https://doc.rust-lang.org/rust-by-example/custom_types/constants.html"""
+
+# ───────────────────────── 03 · Variable Bindings ─────────────────────────
+
+[[exercises]]
+name = "bindings1"
+dir = "03_variable_bindings"
+hint = """
+`total` is changed in the loop, so it has to be declared `let mut`.
+https://doc.rust-lang.org/rust-by-example/variable_bindings/mut.html"""
+
+[[exercises]]
+name = "bindings2"
+dir = "03_variable_bindings"
+hint = """
+A `let` inside a block only shadows until the block ends. After the block, `shadowed` is 1
+again, and then it is shadowed by `shadowed + 1`.
+https://doc.rust-lang.org/rust-by-example/variable_bindings/scope.html"""
+
+[[exercises]]
+name = "bindings3"
+dir = "03_variable_bindings"
+hint = """
+There is no `else`: for n > 0 nothing assigns `label`. Add an `else` branch.
+https://doc.rust-lang.org/rust-by-example/variable_bindings/declare.html"""
+
+[[exercises]]
+name = "bindings4"
+dir = "03_variable_bindings"
+hint = """
+Inside the block, `score` is the frozen, immutable copy. Do the `+= 1` before the block starts.
+https://doc.rust-lang.org/rust-by-example/variable_bindings/freeze.html"""
+
+[[exercises]]
+name = "casting1"
+dir = "04_types"
+hint = """
+Integer-to-integer casts keep the low bits (1000 % 256), and a signed value read as unsigned (or
+the reverse) keeps its bits. Float-to-integer casts saturate at the type's bounds and truncate the
+fraction. For `percent`: `part as f64 / whole as f64 * 100.0`, then `as u8`.
+https://doc.rust-lang.org/rust-by-example/types/cast.html"""
+
+[[exercises]]
+name = "type_literals1"
+dir = "04_types"
+hint = """
+A suffix goes straight after the number: `7u8`, `7.0f32`. 8 bytes is 64 bits, 16 bytes is 128.
+Without a suffix (and nothing else to infer from), integers are `i32` and floats are `f64`.
+https://doc.rust-lang.org/rust-by-example/types/literals.html"""
+
+[[exercises]]
+name = "inference1"
+dir = "04_types"
+hint = """
+In `double`, annotate the binding: `let n: i64 = ...`.
+In `count_words`, make `words` mutable and `push` each item of `text.split_whitespace()` in a
+`for` loop, like `bytes_of` does. The first `push` tells the compiler the element type.
+https://doc.rust-lang.org/rust-by-example/types/inference.html"""
+
+[[exercises]]
+name = "alias1"
+dir = "04_types"
+hint = """
+The syntax is `type NewName = ExistingType;` at the top level of the file, e.g. `type Meters = f64;`.
+An alias can name a generic type too: `type Route = Vec<Meters>;`.
+https://doc.rust-lang.org/rust-by-example/types/alias.html"""
+
+[[exercises]]
+name = "from_into1"
+dir = "05_conversion"
+hint = """
+Inside `from`, build the result: `Fahrenheit(c.0 * 9.0 / 5.0 + 32.0)`.
+For `Rgb`, write `impl From<u32> for Rgb { fn from(hex: u32) -> Self { ... } }`; red is
+`((hex >> 16) & 0xff) as u8`. Once `From` exists, `c.into()` works in `boiling`.
+https://doc.rust-lang.org/rust-by-example/conversion/from_into.html"""
+
+[[exercises]]
+name = "try_from1"
+dir = "05_conversion"
+hint = """
+`try_from` returns `Ok(Percent(value as u8))` or an `Err(...)`; `(0..=100).contains(&value)`
+checks the range. For `half_of`, `(n / 2).try_into()` is the whole body: implementing `TryFrom`
+gives you `TryInto` for free.
+https://doc.rust-lang.org/rust-by-example/conversion/try_from_try_into.html"""
+
+[[exercises]]
+name = "string_conv1"
+dir = "05_conversion"
+hint = """
+`impl fmt::Display for Point` needs one method, `fmt`, that does `write!(f, "({}, {})", ...)`.
+In `from_str`, `match (x.trim().parse(), y.trim().parse()) { (Ok(x), Ok(y)) => ..., _ => ... }`;
+the `Point` fields tell `parse` which type to produce.
+https://doc.rust-lang.org/rust-by-example/conversion/string.html"""
+
+[[exercises]]
+name = "expressions1"
+dir = "06_flow_control"
+hint = """
+A block's value is its last expression, but only if that expression has no `;` after it.
+For `mystery`: the inner `let y` in the second block shadows the outer `y` only inside that block.
+https://doc.rust-lang.org/rust-by-example/expression.html"""
+
+[[exercises]]
+name = "if_else1"
+dir = "06_flow_control"
+hint = """
+`if` is an expression, so `if cond { a } else { b }` can be the whole body of a function.
+Both branches must have the same type, and a value-producing `if` needs an `else`.
+https://doc.rust-lang.org/rust-by-example/flow_control/if_else.html"""
+
+[[exercises]]
+name = "loops1"
+dir = "06_flow_control"
+hint = """
+Inside `loop { ... }`: first `n += 1`, then `if n % 3 == 0 { continue; }`, then add `n` to the
+total and `break` once it is greater than `limit`.
+https://doc.rust-lang.org/rust-by-example/flow_control/loop.html"""
+
+[[exercises]]
+name = "loops2"
+dir = "06_flow_control"
+hint = """
+The outer loop is already labelled `'rows`; `break 'rows;` leaves it from inside the inner loop.
+For powers of two: `loop { if p >= n { break p; } p *= 2; }` with no `;` after the loop.
+https://doc.rust-lang.org/rust-by-example/flow_control/loop/nested.html
+https://doc.rust-lang.org/rust-by-example/flow_control/loop/return.html"""
+
+[[exercises]]
+name = "while1"
+dir = "06_flow_control"
+hint = """
+`while n > 0 { sum += n % 10; n /= 10; }`. For Collatz you need your own `mut` copy of `n` and a
+step counter; loop `while n != 1`.
+https://doc.rust-lang.org/rust-by-example/flow_control/while.html"""
+
+[[exercises]]
+name = "for1"
+dir = "06_flow_control"
+hint = """
+`1..=n` includes n. `iter()` borrows, `iter_mut()` borrows mutably, `into_iter()` consumes.
+`shout` needs to write through each element; `measure` needs `words` again after the loop.
+https://doc.rust-lang.org/rust-by-example/flow_control/for.html"""
+
+[[exercises]]
+name = "match1"
+dir = "06_flow_control"
+hint = """
+Add `10..=99 => "many"` and a catch-all `_ => "lots"`. Range patterns also work for `grade`:
+`90.. => 'A'`, `80..=89 => 'B'`, and so on, with `_` last.
+https://doc.rust-lang.org/rust-by-example/flow_control/match.html"""
+
+[[exercises]]
+name = "destructure1"
+dir = "06_flow_control"
+hint = """
+`match (n % 3, n % 5) { (0, 0) => ..., (0, _) => ..., (_, 0) => ..., _ => n.to_string() }`.
+In `locate`, `(0, ..)` matches any 3-tuple starting with 0, and `(x, ..)` binds the first element.
+https://doc.rust-lang.org/rust-by-example/flow_control/match/destructuring/destructure_tuple.html"""
+
+[[exercises]]
+name = "destructure2"
+dir = "06_flow_control"
+hint = """
+The missing length is zero: the pattern `[]`. For `sum`, `[head, rest @ ..]` binds the first
+element and the remaining sub-slice. An array has a fixed length, so `let [a, b, c] = arr;` works.
+https://doc.rust-lang.org/rust-by-example/flow_control/match/destructuring/destructure_slice.html"""
+
+[[exercises]]
+name = "destructure3"
+dir = "06_flow_control"
+hint = """
+One arm per variant: `Command::Jump(h) => (x, y + h)`, `Command::Move { dx, dy } => ...`.
+`cmd` is a reference, so the bound values are references too; arithmetic with `&i32` still works,
+but returning one needs `*`.
+https://doc.rust-lang.org/rust-by-example/flow_control/match/destructuring/destructure_enum.html"""
+
+[[exercises]]
+name = "destructure4"
+dir = "06_flow_control"
+hint = """
+Write `for (name, age) in people`: then `name: &String` and `age: &u32`, so compare `*age` and
+return `Some(name.clone())`. In `bump`, after `let (ref mut count, ref mut label) = *entry;`
+use `*count += 1;` and `label.push('!');`.
+https://doc.rust-lang.org/rust-by-example/flow_control/match/destructuring/destructure_pointers.html"""
+
+[[exercises]]
+name = "destructure5"
+dir = "06_flow_control"
+hint = """
+`Point { x: 0, .. }` matches any point whose x is 0. `let Rect { width, height, .. } = rect;`
+binds references to the two fields. Nested: `top_left: Point { x: left, y: top }`; cast the
+`u32` sizes with `as i32` before adding.
+https://doc.rust-lang.org/rust-by-example/flow_control/match/destructuring/destructure_structures.html"""
+
+[[exercises]]
+name = "guards1"
+dir = "06_flow_control"
+hint = """
+Replace the final `0` pattern with `_`. For `compare`, use guards on a tuple pattern:
+`(a, b) if a == b => "equal"`, and so on, ending with an unguarded `_` arm.
+https://doc.rust-lang.org/rust-by-example/flow_control/match/guard.html"""
+
+[[exercises]]
+name = "binding1"
+dir = "06_flow_control"
+hint = """
+`n @ 13..=19 => format!("teen ({n})")`. In an `Option`: `Some(n @ (7 | 13)) => ...`, followed by
+`Some(n)` and `None` arms.
+https://doc.rust-lang.org/rust-by-example/flow_control/match/binding.html"""
+
+[[exercises]]
+name = "if_let1"
+dir = "06_flow_control"
+hint = """
+`if let Token::Comma = token { count += 1; }` checks the variant without `==`.
+`if let Token::Number(n) = token { total += n; }` also pulls out the value.
+https://doc.rust-lang.org/rust-by-example/flow_control/if_let.html"""
+
+[[exercises]]
+name = "let_else1"
+dir = "06_flow_control"
+hint = """
+`let Ok(number) = value.trim().parse() else { return Err(...); };`, then build the `Ok` tuple;
+`key.to_string()` makes the `String`. In `sum_valid`, end the `else` block with `continue;`.
+https://doc.rust-lang.org/rust-by-example/flow_control/let_else.html"""
+
+[[exercises]]
+name = "while_let1"
+dir = "06_flow_control"
+hint = """
+`while let Some(c) = stack.pop() { out.push(c); }`. In `follow`, inside the loop push `next`
+onto `visited` and set `current = next`, then return `visited`.
+https://doc.rust-lang.org/rust-by-example/flow_control/while_let.html"""
+
+[[exercises]]
+name = "functions1"
+dir = "07_functions"
+hint = """
+The last expression of a block, without a `;`, is the block's value. With the `;`, the body
+ends in a statement and evaluates to `()`.
+For `fizzbuzz`, check divisibility by 15 before 3 and 5. `n.to_string()` turns a number into
+a `String`.
+https://doc.rust-lang.org/rust-by-example/fn.html"""
+
+[[exercises]]
+name = "methods1"
+dir = "07_functions"
+hint = """
+Inside `impl`, constructors are just functions returning the type: `Point { x, y }`.
+`translate` changes fields through `self`: `self.p1.x += x;`.
+`square.translate(...)` needs a mutable borrow, so `square` must be declared `let mut`.
+https://doc.rust-lang.org/rust-by-example/fn/methods.html"""
+
+[[exercises]]
+name = "closures1"
+dir = "07_functions"
+hint = """
+A closure body can use variables from the surrounding function: `|i| i + outer_var`.
+The first call to `echo` fixes its parameter type to `i32`, so it can't take a `String`.
+Make two closures, e.g. `echo_number` and `echo_text`.
+https://doc.rust-lang.org/rust-by-example/fn/closures.html"""
+
+[[exercises]]
+name = "closures2"
+dir = "07_functions"
+hint = """
+A closure that mutates what it captured must itself be `let mut`.
+Drop `move` from `contains`: it only needs to borrow `haystack`.
+For the prediction: `move` copies the `i32` into the closure, and the closure adds to its
+own copy twice. The outer `n` is never changed.
+https://doc.rust-lang.org/rust-by-example/fn/closures/capture.html"""
+
+[[exercises]]
+name = "closures3"
+dir = "07_functions"
+hint = """
+To call a closure more than once and let it mutate its captures, use `FnMut` and take it as
+`mut f: F`.
+A closure that gives away a captured value implements only `FnOnce`.
+`apply_to_3` is just `f(3)`.
+https://doc.rust-lang.org/rust-by-example/fn/closures/input_parameters.html"""
+
+[[exercises]]
+name = "closures4"
+dir = "07_functions"
+hint = """
+`where F: Fn(i32) -> i32` lets `apply` call `f(10)`.
+Every closure has its own type, so `pick` needs `<F, G>`, with a bound for each.
+`fn double(n: i32) -> i32` has the same shape as `Fn(i32) -> i32`, so you can pass it.
+https://doc.rust-lang.org/rust-by-example/fn/closures/anonymity.html
+https://doc.rust-lang.org/rust-by-example/fn/closures/input_functions.html"""
+
+[[exercises]]
+name = "closures5"
+dir = "07_functions"
+hint = """
+A returned closure can't borrow the function's locals: write `move |x| x + n`.
+The counter closure needs `move` too, and a block body: `count += 1; count`.
+`name + "!"` consumes `name`; that is fine inside a `move` closure that runs once.
+https://doc.rust-lang.org/rust-by-example/fn/closures/output_parameters.html"""
+
+[[exercises]]
+name = "closures6"
+dir = "07_functions"
+hint = """
+`xs.iter().any(|&x| x < 0)`.
+In `find(|&&x| ...)` the pattern removes both references; `.copied()` turns `Option<&i32>`
+into `Option<i32>`.
+`position` returns `Option<usize>`. For the owned words: `words.into_iter().find(...)` with
+`w.starts_with(prefix)`.
+https://doc.rust-lang.org/rust-by-example/fn/closures/closure_examples/iter_any.html
+https://doc.rust-lang.org/rust-by-example/fn/closures/closure_examples/iter_find.html"""
+
+[[exercises]]
+name = "hof1"
+dir = "07_functions"
+hint = """
+(0..).take_while(|&n| n * n < upper).filter(|&n| ...).sum()
+For the even squares: `xs.iter().filter(...).map(|&x| x * x).sum()`.
+`sum` knows what to produce from the function's return type.
+https://doc.rust-lang.org/rust-by-example/fn/hof.html"""
+
+[[exercises]]
+name = "diverging1"
+dir = "07_functions"
+hint = """
+A function that never returns is declared `fn bail(msg: &str) -> !`.
+In the match, replace `todo!()` with `continue`.
+https://doc.rust-lang.org/rust-by-example/fn/diverging.html"""
+
+[[exercises]]
+name = "visibility1"
+dir = "08_modules"
+hint = """
+To call `my_mod::nested::function()` from the crate root, both the module `nested` and the
+function inside it need `pub`.
+`pub(crate)` makes an item visible anywhere in this crate, but not to other crates.
+https://doc.rust-lang.org/rust-by-example/mod/visibility.html"""
+
+[[exercises]]
+name = "visibility2"
+dir = "08_modules"
+hint = """
+Inside `impl ClosedBox`, write `pub fn new(contents: &'static str) -> ClosedBox` and
+`pub fn peek(&self) -> &'static str`. Code inside `my` can use the private field.
+A tuple struct field is made public like this: `pub struct Meters(pub f64);`.
+https://doc.rust-lang.org/rust-by-example/mod/struct_visibility.html"""
+
+[[exercises]]
+name = "use_decl1"
+dir = "08_modules"
+hint = """
+`use deeply::nested::{my_first_function, my_second_function};`
+`use deeply::nested::function as other_function;`
+A `use` inside a block works only until the end of that block.
+https://doc.rust-lang.org/rust-by-example/mod/use.html"""
+
+[[exercises]]
+name = "super_self1"
+dir = "08_modules"
+hint = """
+Inside `my`: `self::function()` is `my::function`; `super::function()` is the function in the
+parent module (here the crate root); `crate::cool::function()` starts from the root.
+A path with no prefix is relative to the module it is written in.
+https://doc.rust-lang.org/rust-by-example/mod/super.html"""
+
+[[exercises]]
+name = "mod_split1"
+dir = "08_modules"
+hint = """
+Each file becomes a block: `mod my { ... }` holds my.rs's items, and inside it
+`pub mod nested { ... }` and `mod inaccessible { ... }` hold the two files under `my/`.
+`split.rs` is the crate root: its items stay outside every block.
+https://doc.rust-lang.org/rust-by-example/mod/split.html"""
+
+[[exercises]]
+name = "crates1"
+dir = "09_crates_cargo"
+hint = """
+In `rary`, `pub use self::shapes::circle::area;` makes `rary::area` another public name for
+the nested function.
+The executable can't call `rary::private_function()`; call `rary::indirect_access()`, which
+calls it for you.
+https://doc.rust-lang.org/rust-by-example/crates/lib.html
+https://doc.rust-lang.org/rust-by-example/crates/using_lib.html"""
+
+[[exercises]]
+name = "cargo1"
+dir = "09_crates_cargo"
+hint = """
+`format!("{} v{}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))`.
+For the version: `let mut parts = version.split('.');` then call
+`parts.next().unwrap().parse().unwrap()` three times.
+https://doc.rust-lang.org/rust-by-example/cargo/deps.html"""
+
+[[exercises]]
+name = "cargo2"
+dir = "09_crates_cargo"
+hint = """
+Handle "src/main.rs" first. Otherwise `path.strip_prefix("src/bin/")` gives the rest, or
+`None`. Strip "/main.rs" from the rest, or else ".rs". If the name left over still contains a
+`/`, it isn't a binary. `?` after an `Option` returns `None` early from the function.
+The binary's own name: `env!("CARGO_BIN_NAME")`.
+https://doc.rust-lang.org/rust-by-example/cargo/conventions.html"""
+
+[[exercises]]
+name = "cargo3"
+dir = "09_crates_cargo"
+hint = """
+`#[should_panic(expected = "divide by zero")]` goes under `#[test]`.
+`#[ignore]` (or `#[ignore = "reason"]`) skips a test unless you run `cargo test -- --ignored`.
+`std::env::temp_dir().join(format!("rbe-cargo3-{}-{tag}.txt", std::process::id()))`.
+https://doc.rust-lang.org/rust-by-example/cargo/test.html"""
+
+[[exercises]]
+name = "cargo4"
+dir = "09_crates_cargo"
+hint = """
+`line.strip_prefix("cargo::").or_else(|| line.strip_prefix("cargo:"))` gives the text after
+the prefix; `?` returns `None` if there was none.
+`body.split_once('=')` gives `Some((instruction, argument))`; then `match instruction { ... }`.
+For rustc-env, split the argument once more.
+https://doc.rust-lang.org/rust-by-example/cargo/build_scripts.html"""
+
+[[exercises]]
+name = "attributes1"
+dir = "10_attributes"
+hint = """
+Put `#[allow(non_camel_case_types)]` right above the struct and `#[allow(non_snake_case)]`
+right above the function. An outer attribute applies only to the item that follows it.
+`format!("#{:02x}{:02x}{:02x}", c.r, c.g, c.b)`.
+https://doc.rust-lang.org/rust-by-example/attribute.html"""
+
+[[exercises]]
+name = "dead_code1"
+dir = "10_attributes"
+hint = """
+Delete `old_helper`. Put `#[allow(dead_code)]` on the `Restart` line, not on the whole enum.
+Read the field in `describe`: `format!("job {}: {:?} ({})", job.id, job.command, job.note)`.
+https://doc.rust-lang.org/rust-by-example/attribute/unused.html"""
+
+[[exercises]]
+name = "attributes2"
+dir = "10_attributes"
+hint = """
+Delete both `#![crate_...]` lines: Cargo already sets the crate's type and name.
+`env!("CARGO_CRATE_NAME")` gives the name as a `&'static str`.
+https://doc.rust-lang.org/rust-by-example/attribute/crate.html"""
+
+[[exercises]]
+name = "cfg1"
+dir = "10_attributes"
+hint = """
+Write `platform_note` twice: `#[cfg(windows)]` calls `windows_version()`, and
+`#[cfg(not(windows))]` returns "not windows".
+For the profile: `if cfg!(debug_assertions) { "debug" } else { "release" }`.
+https://doc.rust-lang.org/rust-by-example/attribute/cfg.html"""
+
+[[exercises]]
+name = "cfg2"
+dir = "10_attributes"
+hint = """
+`#[cfg(test)] fn greeting() -> &'static str { ... }` and a `#[cfg(not(test))]` twin.
+`cargo test` compiles with both `test` and `debug_assertions` on. `any` is true if one of its
+conditions is, `all` only if every one is, `not` flips.
+https://doc.rust-lang.org/rust-by-example/attribute/cfg/custom.html
+https://doc.rust-lang.org/rust-by-example/attribute/cfg.html"""
+
+[[exercises]]
+name = "generics1"
+dir = "11_generics"
+hint = """
+A type parameter is declared in angle brackets right after the type's name, before it is used:
+`struct Pair<T>(T, T);`. Without `<T>`, `T` means "the existing type called T".
+https://doc.rust-lang.org/rust-by-example/generics.html"""
+
+[[exercises]]
+name = "generics2"
+dir = "11_generics"
+hint = """
+Generic functions declare their parameter after the name too: `fn wrap<T>(value: T) -> Wrapper<T>`.
+The turbofish goes between the function name and the parentheses: `"42".parse::<u8>()`,
+`empty_wrappers::<char>()`.
+https://doc.rust-lang.org/rust-by-example/generics/gen_fn.html"""
+
+[[exercises]]
+name = "gen_impl1"
+dir = "11_generics"
+hint = """
+`impl<T> Stack<T> { ... }`: the first `<T>` declares the parameter, the second uses it.
+`impl Stack<i32>` has no `<T>` after `impl`: it only applies to that one concrete type.
+For `sum`, loop over `&self.items` and add each item to a running total.
+https://doc.rust-lang.org/rust-by-example/generics/impl.html"""
+
+[[exercises]]
+name = "gen_trait1"
+dir = "11_generics"
+hint = """
+A `char` becomes a `String` with `other.to_string()`.
+The third impl has the same shape as the first two, with `Vec<String>` as the parameter:
+`impl Absorb<Vec<String>> for Vec<String> { fn absorb(&mut self, other: Vec<String>) { ... } }`
+https://doc.rust-lang.org/rust-by-example/generics/gen_trait.html"""
+
+[[exercises]]
+name = "bounds1"
+dir = "11_generics"
+hint = """
+The bound goes where the parameter is declared: `fn total_area<T: HasArea>(...)`.
+Implementing the trait for `Triangle` looks just like the `Rectangle` impl.
+https://doc.rust-lang.org/rust-by-example/generics/bounds.html"""
+
+[[exercises]]
+name = "bounds2"
+dir = "11_generics"
+hint = """
+A marker trait has nothing to implement, so its impl is empty: `impl Edible for Apple {}`.
+For `Weight`, add `Eq` to the derive list: `#[derive(PartialEq, Eq)]`.
+https://doc.rust-lang.org/rust-by-example/generics/bounds/testcase_empty.html"""
+
+[[exercises]]
+name = "bounds3"
+dir = "11_generics"
+hint = """
+Two bounds on one parameter: `T: Debug + Display`. Two parameters: `<T: Debug, U: Debug>`.
+`Celsius` has a hand-written `Display` but no `Debug`; `#[derive(Debug)]` gives it one.
+https://doc.rust-lang.org/rust-by-example/generics/multi_bounds.html"""
+
+[[exercises]]
+name = "where_clause1"
+dir = "11_generics"
+hint = """
+impl<T> DebugInOption for T
+where
+    Option<T>: Debug,
+{ ... }
+For `entry`, write `fn entry<K, V>(...) -> String where K: ..., V: ..., { ... }`.
+https://doc.rust-lang.org/rust-by-example/generics/where.html"""
+
+[[exercises]]
+name = "newtype1"
+dir = "11_generics"
+hint = """
+`self.0` is the `f64` inside; build the result with `Kilometers(self.0 * KM_PER_MILE)`.
+Destructuring a `&Kilometers` binds `km` as a `&f64`, and `total += km` still works.
+In `main`, `run.to_miles()` gives the `Miles` that `is_a_marathon` wants.
+https://doc.rust-lang.org/rust-by-example/generics/new_types.html"""
+
+[[exercises]]
+name = "assoc1"
+dir = "11_generics"
+hint = """
+In the trait: `type A;` and `type B;`. In each impl: `type A = i32;` and so on.
+For `Jar`, `A` is `String` and `B` is `i32`, so the parameters are `&String` and `&i32`.
+`contains_both` only needs to call `container.contains(a, b)`.
+https://doc.rust-lang.org/rust-by-example/generics/assoc_items/types.html"""
+
+[[exercises]]
+name = "phantom1"
+dir = "11_generics"
+hint = """
+Add `table: PhantomData<T>,` to the struct. `PhantomData` is a zero-sized value: it mentions
+`T` for the type checker and stores nothing.
+https://doc.rust-lang.org/rust-by-example/generics/phantom.html"""
+
+[[exercises]]
+name = "phantom2"
+dir = "11_generics"
+hint = """
+impl<Unit> Add for Length<Unit> {
+    type Output = Length<Unit>;
+    fn add(self, rhs: Length<Unit>) -> Length<Unit> { ... }
+}
+Conversions: `mm(self.0 * MM_PER_INCH)` and `inches(self.0 / MM_PER_INCH)`.
+https://doc.rust-lang.org/rust-by-example/generics/phantom/testcase_units.html"""
+
+[[exercises]]
+name = "raii1"
+dir = "12_scoping"
+hint = """
+Variables are dropped at the end of their block, in reverse order of declaration (last in,
+first out). Inside an array, tuple, struct or `Vec`, the parts are dropped front to back.
+A `Box` drops what it points to. `let _ = value;` binds nothing, so the value is dropped on
+that very line.
+https://doc.rust-lang.org/rust-by-example/scope/raii.html"""
+
+[[exercises]]
+name = "moves1"
+dir = "12_scoping"
+hint = """
+`append_world` gives ownership back through its return value: catch it with `let s = append_world(s);`.
+In `vec_values`, read `v[0]` before the line that moves `v` away.
+An integer assignment copies, so `y += 1` doesn't touch `x`.
+https://doc.rust-lang.org/rust-by-example/scope/move.html"""
+
+[[exercises]]
+name = "moves2"
+dir = "12_scoping"
+hint = """
+Parameters are bindings too: `fn exclaim(mut s: String)`.
+A move drops nothing. Assigning a new value to a variable drops the old value right away,
+and `drop(x)` drops `x` at that line.
+https://doc.rust-lang.org/rust-by-example/scope/move/mut.html"""
+
+[[exercises]]
+name = "partial_move1"
+dir = "12_scoping"
+hint = """
+`let Person { name, ref age } = person;` moves `name` and only borrows `age`.
+For the `Drop` type: `let Ticket { ref id, .. } = ticket;` then return `id.to_string()`.
+https://doc.rust-lang.org/rust-by-example/scope/move/partial_move.html"""
+
+[[exercises]]
+name = "borrow1"
+dir = "12_scoping"
+hint = """
+`fn total(numbers: &[i32])` and call it as `total(&numbers)`. Looping over a slice gives
+`&i32` items, and `sum += n` works with those.
+For the string: a borrow ends at its last use, so use `peek` before `word` is moved.
+https://doc.rust-lang.org/rust-by-example/scope/borrow.html"""
+
+[[exercises]]
+name = "borrow2"
+dir = "12_scoping"
+hint = """
+Mutating through a reference needs `&mut Book` in the signature, `&mut book` at the call,
+and the owner itself declared with `let mut book`.
+https://doc.rust-lang.org/rust-by-example/scope/borrow/mut.html"""
+
+[[exercises]]
+name = "borrow3"
+dir = "12_scoping"
+hint = """
+In `grow`, `let first = v[0];` copies the number, so no borrow is held while `push` runs
+(then drop the `*`s on `first`).
+In `alias`, the line computing `before` is the last use of the shared borrows. Move it up,
+above `let mutable = &mut point;`.
+https://doc.rust-lang.org/rust-by-example/scope/borrow/alias.html"""
+
+[[exercises]]
+name = "ref_pattern1"
+dir = "12_scoping"
+hint = """
+`let (_, ref mut last) = pair;` makes `last` a `&mut u32` into `pair`; assign with `*last = 2`.
+`Some(ref name)` borrows the string instead of moving it out of the `Option`.
+For the point: `let Point { x: _, ref mut y } = p;`.
+https://doc.rust-lang.org/rust-by-example/scope/borrow/ref.html"""
+
+[[exercises]]
+name = "lifetimes1"
+dir = "12_scoping"
+hint = """
+Move `let names = ...` above the inner block, so it is dropped at the end of the function,
+after `shortest` is last used.
+For the squares: `let mut last = 0;`, then `last = square;` and return `last`.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime.html"""
+
+[[exercises]]
+name = "lifetimes2"
+dir = "12_scoping"
+hint = """
+`fn pick_first<'a, 'b>(x: &'a i32, y: &'b i32) -> &'a i32`: the output now mentions only `x`'s
+lifetime, so `inner` can be dropped while `result` lives on. (Writing `y: &i32` means the same:
+an elided lifetime is a fresh one. Clippy prefers that spelling.)
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/explicit.html"""
+
+[[exercises]]
+name = "lifetimes3"
+dir = "12_scoping"
+hint = """
+`fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`.
+`greeting` should return `String` and end with `s`, which moves ownership to the caller.
+`push_larger`: `out.push(if a > b { *a } else { *b });`
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/fn.html"""
+
+[[exercises]]
+name = "lifetimes4"
+dir = "12_scoping"
+hint = """
+`latest`: `&self.scores[self.scores.len() - n..]`.
+In `beat_the_record`, `let record = *board.best();` copies the number out, so the borrow of
+`board` ends right there. Then use `record + 1`.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/methods.html"""
+
+[[exercises]]
+name = "lifetimes5"
+dir = "12_scoping"
+hint = """
+`struct Excerpt<'a> { part: &'a str }` and `enum Token<'a> { Word(&'a str), Number(i64) }`.
+In `tokens`: `match word.parse::<i64>() { Ok(n) => out.push(Token::Number(n)), Err(_) => ... }`.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/struct.html"""
+
+[[exercises]]
+name = "lifetimes6"
+dir = "12_scoping"
+hint = """
+impl<'a> Default for Borrowed<'a> {
+    fn default() -> Self { Borrowed { x: &10 } }
+}
+`Display` has the same shape: `impl<'a> fmt::Display for Labelled<'a>`, with `write!(f, ...)` in
+`fmt`. `impl Default for Borrowed<'_>` is the shorter way to write the same header.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/trait.html"""
+
+[[exercises]]
+name = "lifetimes7"
+dir = "12_scoping"
+hint = """
+`fn make_printer<'a, T: Debug + 'a>(t: T) -> ...`
+For `show_all`, loop over `items` with `.iter().enumerate()`, push ", " before every item except
+the first, then `format!("{:?}", item.0)`.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/lifetime_bounds.html"""
+
+[[exercises]]
+name = "lifetimes8"
+dir = "12_scoping"
+hint = """
+`<'a: 'b, 'b>` reads "'a outlives 'b". With that, `long` can be returned as a `&'b i32`.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/lifetime_coercion.html"""
+
+[[exercises]]
+name = "static_lifetime1"
+dir = "12_scoping"
+hint = """
+Pass `n` itself, not `&n`: an owned value meets a `'static` bound.
+`capped`: `if *n > LIMIT { &LIMIT } else { n }`.
+`intern`: `String::leak` turns a `String` into a `&'static mut str`, which coerces to `&'static str`.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/static_lifetime.html"""
+
+[[exercises]]
+name = "elision1"
+dir = "12_scoping"
+hint = """
+(A) has two input references and no `self`, so no rule decides the output: `<'a>` on both
+inputs and the output.
+(B) rule 3 picks `self`, but `fallback` can be returned too: give `&self`, `fallback` and the
+output the same named lifetime.
+https://doc.rust-lang.org/rust-by-example/scope/lifetime/elision.html"""
+
+[[exercises]]
+name = "traits1"
+dir = "13_traits"
+hint = """
+`noise` can branch on the sheep's state: `if self.naked { ... } else { ... }`.
+For `Dog`, write `impl Animal for Dog { ... }` with `new`, `name` and `noise`, plus your own
+`talk`: defining a method the trait already has a default for replaces the default.
+https://doc.rust-lang.org/rust-by-example/trait.html"""
+
+[[exercises]]
+name = "derive1"
+dir = "13_traits"
+hint = """
+`{:?}` and `assert_eq!` need `Debug`; `==` needs `PartialEq`; `<` and `>` need `PartialOrd`.
+`foot` is used after being passed by value, so `Inches` must be `Copy` (which requires `Clone`).
+`Settings::default()` comes from `#[derive(Default)]`.
+https://doc.rust-lang.org/rust-by-example/trait/derive.html"""
+
+[[exercises]]
+name = "dyn_trait1"
+dir = "13_traits"
+hint = """
+Return `Box<dyn Shape>` and wrap each arm: `Box::new(Circle { r: size })`.
+For the total, loop over the shapes and add up `s.area()`, or `shapes.iter().map(|s| s.area()).sum()`.
+https://doc.rust-lang.org/rust-by-example/trait/dyn.html"""
+
+[[exercises]]
+name = "ops1"
+dir = "13_traits"
+hint = """
+`impl ops::Mul<f64> for Vec2 { type Output = Vec2; fn mul(self, k: f64) -> Vec2 { ... } }`
+For `2.0 * v` the left operand is the `Self` type: `impl ops::Mul<Vec2> for f64`.
+`Neg` is unary: `fn neg(self) -> Vec2`.
+https://doc.rust-lang.org/rust-by-example/trait/ops.html"""
+
+[[exercises]]
+name = "drop1"
+dir = "13_traits"
+hint = """
+`impl Drop for Noisy { fn drop(&mut self) { log(format!("drop {}", self.name)); } }`
+At the end of a scope, locals are dropped in reverse order of declaration. A struct's own `drop`
+runs before its fields are dropped, and fields go in declaration order.
+https://doc.rust-lang.org/rust-by-example/trait/drop.html"""
+
+[[exercises]]
+name = "iterators1"
+dir = "13_traits"
+hint = """
+Start with `if self.done { return None; }`, save `let value = self.curr;`, then update
+`self.curr` (or set `self.done = true` when value is 1), and return `Some(value)`.
+Clippy prefers `value.is_multiple_of(2)` to `value % 2 == 0`.
+https://doc.rust-lang.org/rust-by-example/trait/iter.html"""
+
+[[exercises]]
+name = "impl_trait1"
+dir = "13_traits"
+hint = """
+A closure taking and returning `i32`: `impl Fn(i32) -> i32`.
+An iterator chain that yields `i32`s: `impl Iterator<Item = i32>`.
+https://doc.rust-lang.org/rust-by-example/trait/impl_trait.html"""
+
+[[exercises]]
+name = "clone1"
+dir = "13_traits"
+hint = """
+`let before = inv.clone();` needs `#[derive(Clone)]` on `Inventory`.
+`[p, p]` uses `p` twice, so `Point` needs `#[derive(Clone, Copy)]`.
+https://doc.rust-lang.org/rust-by-example/trait/clone.html"""
+
+[[exercises]]
+name = "supertraits1"
+dir = "13_traits"
+hint = """
+`CompSciStudent: Programmer + Student`, so Alice also needs `impl Student for Alice`.
+Through `&dyn CompSciStudent` you can call `name()`, `university()`, `fav_language()` and
+`git_username()`; put them together with `format!`.
+https://doc.rust-lang.org/rust-by-example/trait/supertraits.html"""
+
+[[exercises]]
+name = "disambiguate1"
+dir = "13_traits"
+hint = """
+Fully qualified syntax: `<Form as UsernameWidget>::get(form)`.
+The shorter `AgeWidget::get(form)` works too.
+https://doc.rust-lang.org/rust-by-example/trait/disambiguating.html"""
+
+[[exercises]]
+name = "macros1"
+dir = "14_macros"
+hint = """
+Cut the `macro_rules! answer { ... }` block and paste it above `fn main`.
+`greeting!` has the same shape: `macro_rules! greeting { () => { String::from("Hello!") }; }`
+https://doc.rust-lang.org/rust-by-example/macros.html"""
+
+[[exercises]]
+name = "designators1"
+dir = "14_macros"
+hint = """
+After `fn` Rust expects a name, and names are matched by the `ident` designator.
+`show!` can expand to `format!("{} = {:?}", stringify!($e), $e)`.
+https://doc.rust-lang.org/rust-by-example/macros/designators.html"""
+
+[[exercises]]
+name = "macro_overload1"
+dir = "14_macros"
+hint = """
+Rules are tried top to bottom; each one is `(pattern) => { expansion };`.
+`(rect $w:expr, $h:expr) => { $w * $h };` and a `circle` rule with one `expr`.
+https://doc.rust-lang.org/rust-by-example/macros/overload.html"""
+
+[[exercises]]
+name = "macro_repeat1"
+dir = "14_macros"
+hint = """
+`max!`: `let a = $x; let b = max!($($rest),+); if a > b { a } else { b }`.
+`sum!`: match `($($x:expr),* $(,)?)` and expand to `0 $(+ $x)*`: the `$(...)*` in the expansion
+repeats `+ $x` once per argument.
+https://doc.rust-lang.org/rust-by-example/macros/repeat.html"""
+
+[[exercises]]
+name = "macro_dry1"
+dir = "14_macros"
+hint = """
+Match `($($t:ty => $label:expr),*)` and wrap the whole impl in `$( ... )*` in the expansion,
+using `$t` for the type and `$label` in the `format!`. (Or write a one-type rule and call it four
+times.)
+https://doc.rust-lang.org/rust-by-example/macros/dry.html"""
+
+[[exercises]]
+name = "macro_dsl1"
+dir = "14_macros"
+hint = """
+Each unit is its own rule: `($n:literal m) => { f64::from($n) };`, and `cm` divides by 100.0.
+For `check!`, a range has a `contains` method: `($lo..=$hi).contains(&$x)`.
+https://doc.rust-lang.org/rust-by-example/macros/dsl.html"""
+
+[[exercises]]
+name = "variadics1"
+dir = "14_macros"
+hint = """
+Pattern: `(eval $e:expr, $(eval $es:expr),+)`. Expansion (note the double braces, a block):
+`{{ let mut results = calculate!(eval $e); results.extend(calculate!($(eval $es),+)); results }}`
+https://doc.rust-lang.org/rust-by-example/macros/variadics.html"""
+
+[[exercises]]
+name = "panic1"
+dir = "15_error_handling"
+hint = """
+`if beverage == "lemonade" { panic!("AAAaaaaa!!!!"); }`
+`panic!` takes a format string like `println!`: `panic!("cannot divide {a} by zero")`.
+`#[should_panic(expected = "...")]` passes only if the panic message contains that text.
+https://doc.rust-lang.org/rust-by-example/error/panic.html"""
+
+[[exercises]]
+name = "panic2"
+dir = "15_error_handling"
+hint = """
+`if cfg!(panic = "unwind") { "unwind" } else { "abort" }`
+`match panic::catch_unwind(|| risky(n)) { Ok(v) => Ok(v), Err(payload) => Err(...) }`
+Tests are always built with `panic = "unwind"`; under `abort` nothing could be caught.
+https://doc.rust-lang.org/rust-by-example/error/abort_unwind.html"""
+
+[[exercises]]
+name = "option1"
+dir = "15_error_handling"
+hint = """
+A pattern can match a value inside `Some`: put `Some("lemonade") => ...` before `Some(inner) => ...`.
+For `parse_answer`, match on the string; `"yes" | "y" => Some(true)` matches either one.
+https://doc.rust-lang.org/rust-by-example/error/option_unwrap.html"""
+
+[[exercises]]
+name = "question_mark1"
+dir = "15_error_handling"
+hint = """
+`self.job?` is the `Job` (or an early `None`), so `self.job?.phone_number?` is the `PhoneNumber`.
+The function returns `Option<u32>`, so wrap the result: `Some(...number)`.
+`Some(v.first()? + v.get(1)?)`
+https://doc.rust-lang.org/rust-by-example/error/option_unwrap/question_mark.html"""
+
+[[exercises]]
+name = "combinators1"
+dir = "15_error_handling"
+hint = """
+`peeled.map(|Peeled(food)| Chopped(food))`: the closure's parameter can be a pattern.
+A tuple struct's name works as a function: `food.map(Peeled)`.
+https://doc.rust-lang.org/rust-by-example/error/option_unwrap/map.html"""
+
+[[exercises]]
+name = "combinators2"
+dir = "15_error_handling"
+hint = """
+When the closure itself returns an `Option`, `map` gives an `Option<Option<_>>`.
+`and_then` flattens it: replace `map` with `and_then`.
+https://doc.rust-lang.org/rust-by-example/error/option_unwrap/and_then.html"""
+
+[[exercises]]
+name = "option2"
+dir = "15_error_handling"
+hint = """
+`a.or(b).or(c)` keeps the first `Some`.
+`*basket.get_or_insert(Fruit::Apple)`: `Fruit` is `Copy`, so you can deref the `&mut Fruit`.
+`or_else` only calls its closure when the `Option` is `None`.
+https://doc.rust-lang.org/rust-by-example/error/option_unwrap/defaults.html"""
+
+[[exercises]]
+name = "result1"
+dir = "15_error_handling"
+hint = """
+`match a.parse::<i32>() { Ok(a) => match b.parse::<i32>() { ... }, Err(e) => Err(e) }`
+In `describe`, `{e}` prints the error's message.
+https://doc.rust-lang.org/rust-by-example/error/result.html"""
+
+[[exercises]]
+name = "result2"
+dir = "15_error_handling"
+hint = """
+`a.parse::<i32>().and_then(|a| b.parse::<i32>().map(|b| a * b))`
+`map` for a closure that can't fail, `and_then` for one that returns a `Result` itself.
+https://doc.rust-lang.org/rust-by-example/error/result/result_map.html"""
+
+[[exercises]]
+name = "result3"
+dir = "15_error_handling"
+hint = """
+A type alias can have generic parameters: `type AliasedResult<T> = Result<T, ParseIntError>;`
+https://doc.rust-lang.org/rust-by-example/error/result/result_alias.html"""
+
+[[exercises]]
+name = "early_return1"
+dir = "15_error_handling"
+hint = """
+`let x = match x.trim().parse::<i32>() { Ok(x) => x, Err(e) => return Err(format!("bad x: {e}")) };`
+then the same for `y`, and finally `Ok((x, y))`.
+https://doc.rust-lang.org/rust-by-example/error/result/early_returns.html"""
+
+[[exercises]]
+name = "question_mark2"
+dir = "15_error_handling"
+hint = """
+`?` can only be used in a function that returns `Result` (or `Option`):
+`fn multiply(...) -> Result<i32, ParseIntError>`, and end with `Ok(a * b)`.
+In `sum_all`, loop and `total += item.trim().parse::<i32>()?;`.
+https://doc.rust-lang.org/rust-by-example/error/result/enter_question_mark.html"""
+
+[[exercises]]
+name = "errors1"
+dir = "15_error_handling"
+hint = """
+`vec.first().map(|first| first.parse::<i32>().map(|n| 2 * n))`
+`Option<Result<T, E>>` has a method that swaps it into `Result<Option<T>, E>`: `transpose`.
+(Or, as the page does: `.map_or(Ok(None), |r| r.map(Some))`.)
+https://doc.rust-lang.org/rust-by-example/error/multiple_error_types/option_result.html"""
+
+[[exercises]]
+name = "errors2"
+dir = "15_error_handling"
+hint = """
+`impl fmt::Display for DoubleError { fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { write!(f, "...") } }`
+`vec.first().ok_or(DoubleError).and_then(|s| s.parse::<i32>().map_err(|_| DoubleError).map(|i| 2 * i))`
+https://doc.rust-lang.org/rust-by-example/error/multiple_error_types/define_error_type.html"""
+
+[[exercises]]
+name = "box_error1"
+dir = "15_error_handling"
+hint = """
+`impl error::Error for EmptyVec {}`: an empty impl is enough.
+https://doc.rust-lang.org/rust-by-example/error/multiple_error_types/boxing_errors.html"""
+
+[[exercises]]
+name = "box_error2"
+dir = "15_error_handling"
+hint = """
+`let first = vec.first().ok_or(EmptyVec)?;` then `let parsed = first.parse::<i32>()?;`
+then `Ok(2 * parsed)`. `?` converts each error with `From::from` into the return type's error.
+For `price`, return the file's `Result<f64>` alias (a `Box<dyn Error>` error).
+https://doc.rust-lang.org/rust-by-example/error/multiple_error_types/reenter_question_mark.html"""
+
+[[exercises]]
+name = "wrap_error1"
+dir = "15_error_handling"
+hint = """
+`impl From<ParseIntError> for DoubleError { fn from(err: ParseIntError) -> DoubleError { DoubleError::Parse(err) } }`
+In `source`, `match self`: `DoubleError::EmptyVec => None`, `DoubleError::Parse(e) => Some(e)`.
+https://doc.rust-lang.org/rust-by-example/error/multiple_error_types/wrap_error.html"""
+
+[[exercises]]
+name = "iter_result1"
+dir = "15_error_handling"
+hint = """
+`strings.iter().filter_map(|s| s.parse::<i32>().ok()).collect()`
+Collecting `Result`s into `Result<Vec<_>, _>` stops at the first error.
+`let (numbers, errors): (Vec<_>, Vec<_>) = ....partition(Result::is_ok);`
+https://doc.rust-lang.org/rust-by-example/error/iter_result.html"""
+
+[[exercises]]
+name = "box1"
+dir = "16_std_types"
+hint = """
+`Box::new(value)` moves a value to the heap. `*b` moves it back out of the box.
+A `Box<T>` is one pointer on the stack (8 bytes here) no matter how big `T` is; a struct is the
+sum of its fields (no padding here).
+https://doc.rust-lang.org/rust-by-example/std/box.html"""
+
+[[exercises]]
+name = "vec1"
+dir = "16_std_types"
+hint = """
+`(1..=n).map(...).collect()` builds a Vec. `v.last()` gives `Option<&i32>`, `v.pop()` an
+`Option<i32>`, and `Option::map` transforms what's inside.
+`for (i, x) in v.iter_mut().enumerate() { *x *= i as i32; }`
+In `first_then_push`, `let first = v[0];` copies the number instead of borrowing it.
+https://doc.rust-lang.org/rust-by-example/std/vec.html"""
+
+[[exercises]]
+name = "strings1"
+dir = "16_std_types"
+hint = """
+`s.split_whitespace().rev().collect::<Vec<_>>().join(" ")`
+`dedup` only removes adjacent duplicates, so `sort` first. A `char` iterator can `collect()`
+straight into a `String`. `trim`, `trim_matches('!')` and `replace` chain nicely.
+`shout` must return `String`: a `&str` can't point into a local that is about to be dropped.
+https://doc.rust-lang.org/rust-by-example/std/str.html"""
+
+[[exercises]]
+name = "strings2"
+dir = "16_std_types"
+hint = """
+`len()` counts bytes, `chars().count()` counts characters; non-ASCII chars take 2-4 bytes.
+`r"C:\\new"` keeps the backslash; `r#"say "hi""#` may contain double quotes.
+`bytes.starts_with(b"\\x89PNG")`, and `std::str::from_utf8(bytes)` returns a `Result`; `.ok()`
+turns it into an `Option`.
+https://doc.rust-lang.org/rust-by-example/std/str.html"""
+
+[[exercises]]
+name = "std_option1"
+dir = "16_std_types"
+hint = """
+`if divisor == 0 { None } else { Some(dividend / divisor) }`
+In `try_division`, `match` on the result: `Some(quotient) => format!(...)`, `None => ...`.
+`iter().position(|&x| x < 0)` returns the first matching index as an `Option`.
+https://doc.rust-lang.org/rust-by-example/std/option.html"""
+
+[[exercises]]
+name = "std_result1"
+dir = "16_std_types"
+hint = """
+Each function is an `if` with an `Err(MathError::...)` branch and an `Ok(...)` branch.
+Inside `mod checked` the variants are `MathError::DivisionByZero` etc.
+For `op(1.0, 10.0)`: 1/10 = 0.1, and ln(0.1) is negative.
+https://doc.rust-lang.org/rust-by-example/std/result.html"""
+
+[[exercises]]
+name = "std_result2"
+dir = "16_std_types"
+hint = """
+let ratio = checked::div(x, y)?;
+`?` on an `Err` returns it from `op_` immediately; on an `Ok` it gives the value inside.
+In `op`, match `Ok(value) => value.to_string()` and one arm per `MathError` variant.
+https://doc.rust-lang.org/rust-by-example/std/result/question_mark.html"""
+
+[[exercises]]
+name = "std_panic1"
+dir = "16_std_types"
+hint = """
+`if divisor == 0 { panic!("division by zero"); }`
+`#[should_panic(expected = "...")]` only passes if the panic message contains that text, so
+`average` must check `xs.is_empty()` and panic with its own message before dividing.
+https://doc.rust-lang.org/rust-by-example/std/panic.html"""
+
+[[exercises]]
+name = "hashmap1"
+dir = "16_std_types"
+hint = """
+`match book.get(name) { Some(number) => ..., None => ... }`
+`insert` returns `Option<V>`: the value it replaced, if there was one.
+`*counts.entry(word.to_string()).or_insert(0) += 1;`
+https://doc.rust-lang.org/rust-by-example/std/hash.html"""
+
+[[exercises]]
+name = "hashmap2"
+dir = "16_std_types"
+hint = """
+`#[derive(PartialEq, Eq, Hash)]` on `Account` makes it usable as a key.
+A `HashMap<String, _>` accepts a `&str` in `get`: `scores.get(name)` gives `Option<&u32>`;
+`.copied().unwrap_or(0)` finishes it.
+https://doc.rust-lang.org/rust-by-example/std/hash/alt_key_types.html"""
+
+[[exercises]]
+name = "hashset1"
+dir = "16_std_types"
+hint = """
+`seen.insert(x)` returns false if `x` was already there; `iter().any(...)` stops early.
+`a.union(b)`, `a.intersection(b)`, `a.difference(b)`, `a.symmetric_difference(b)` yield `&i32`:
+`.copied().collect()` makes a `HashSet<i32>` you can pass to `to_sorted`.
+https://doc.rust-lang.org/rust-by-example/std/hash/hashset.html"""
+
+[[exercises]]
+name = "rc1"
+dir = "16_std_types"
+hint = """
+Each `Rc::clone` adds 1 and each dropped clone subtracts 1; `_c` is dropped at the end of its
+block, and `drop(a)` drops `a`.
+Create the `Owner` once with `Rc::new`, then give every gadget `Rc::clone(&owner)`.
+https://doc.rust-lang.org/rust-by-example/std/rc.html"""
+
+[[exercises]]
+name = "arc1"
+dir = "16_std_types"
+hint = """
+Replace `use std::rc::Rc;` with `use std::sync::Arc;`, and `Rc::new`/`Rc::clone`/
+`Rc::strong_count` with the `Arc` versions.
+https://doc.rust-lang.org/rust-by-example/std/arc.html"""
+
+[[exercises]]
+name = "threads1"
+dir = "17_std_misc"
+hint = """
+`thread::spawn(move || i * i)`: `move` makes the closure own a copy of `i`.
+For `total_len`, spawn every thread first (collect the `JoinHandle`s into a Vec), then
+`join().unwrap()` each one and sum the results.
+https://doc.rust-lang.org/rust-by-example/std_misc/threads.html"""
+
+[[exercises]]
+name = "mapreduce1"
+dir = "17_std_misc"
+hint = """
+Chunk size: `digits.len().div_ceil(NCHUNKS).max(1)` (`chunks(0)` panics).
+`digits.chunks(size).map(|c| c.iter().collect()).collect()` builds the `Vec<String>`.
+Give each thread an owned `String` with `move`, keep the handles, then sum the joins.
+https://doc.rust-lang.org/rust-by-example/std_misc/threads/testcase_mapreduce.html"""
+
+[[exercises]]
+name = "channels1"
+dir = "17_std_misc"
+hint = """
+Inside the loop: `let thread_tx = tx.clone();` and move `thread_tx` into the closure.
+In `sum_of_squares`, after spawning, `drop(tx);` then `rx.iter().sum()`. The iterator ends
+only when every `Sender` (yours included) is gone.
+https://doc.rust-lang.org/rust-by-example/std_misc/channels.html"""
+
+[[exercises]]
+name = "path1"
+dir = "17_std_misc"
+hint = """
+`PathBuf::from(base)` then `push` each part. `path.to_path_buf()` makes an owned copy you can
+`set_file_name` on. `with_extension("bak")` returns a new `PathBuf`.
+`file_stem()`/`extension()` return `Option<&OsStr>`: `.and_then(|s| s.to_str())`.
+https://doc.rust-lang.org/rust-by-example/std_misc/path.html"""
+
+[[exercises]]
+name = "file_io1"
+dir = "17_std_misc"
+hint = """
+let mut file = File::open(path)?;
+let mut s = String::new();
+file.read_to_string(&mut s)?;
+In `read_or_note`, match `Err(why)` and then `why.kind()` against `io::ErrorKind::NotFound`.
+https://doc.rust-lang.org/rust-by-example/std_misc/file/open.html"""
+
+[[exercises]]
+name = "file_io2"
+dir = "17_std_misc"
+hint = """
+`let mut file = File::create(path)?;` then `file.write_all(text.as_bytes())`.
+For lines, `writeln!(file, "{line}")?` works on any writer.
+https://doc.rust-lang.org/rust-by-example/std_misc/file/create.html"""
+
+[[exercises]]
+name = "file_io3"
+dir = "17_std_misc"
+hint = """
+`let file = File::open(filename)?; Ok(io::BufReader::new(file).lines())`
+In `sum_numbers`, loop over `read_lines(filename)?`; each item is an `io::Result<String>`, so
+`line?` first, then `if let Ok(n) = ....trim().parse::<i64>()`.
+https://doc.rust-lang.org/rust-by-example/std_misc/file/read_lines.html"""
+
+[[exercises]]
+name = "process1"
+dir = "17_std_misc"
+hint = """
+`Command::new(program).args(args).output()` returns `io::Result<Output>`; `map_err` turns
+the error into your message so `?` works. Then check `output.status.success()` and use
+`String::from_utf8_lossy(&output.stdout)` (or `stderr`).
+https://doc.rust-lang.org/rust-by-example/std_misc/process.html"""
+
+[[exercises]]
+name = "process2"
+dir = "17_std_misc"
+hint = """
+`.stdin(Stdio::piped()).stdout(Stdio::piped()).spawn()`.
+`let mut stdin = child.stdin.take().unwrap();` write to it, then let it drop (end a block,
+or call `drop(stdin)`). Then `read_to_string` from `child.stdout.take().unwrap()`, and
+`child.wait()`. Both functions can share one helper.
+https://doc.rust-lang.org/rust-by-example/std_misc/process/pipe.html"""
+
+[[exercises]]
+name = "process3"
+dir = "17_std_misc"
+hint = """
+`Command::new("sh").args(["-c", script]).spawn()` returns a `Child`; `child.wait()` returns
+its `ExitStatus`, which has `.code()` and `.success()`.
+For `run_all`, one loop (or `map` + `collect`) to spawn, a second one to wait.
+https://doc.rust-lang.org/rust-by-example/std_misc/process/wait.html"""
+
+[[exercises]]
+name = "fs1"
+dir = "17_std_misc"
+hint = """
+touch: `OpenOptions::new().create(true).write(true).truncate(false).open(path)?`
+ls: `for entry in fs::read_dir(dir)? { names.push(entry?.file_name().to_string_lossy().into_owned()); }`
+then sort. ln -s: `unix::fs::symlink(original, link)`.
+https://doc.rust-lang.org/rust-by-example/std_misc/fs.html"""
+
+[[exercises]]
+name = "args1"
+dir = "17_std_misc"
+hint = """
+`args.split_first()` returns `Option<(&String, &[String])>`. A `&String` coerces to `&str`.
+`{:?}` on a slice of strings prints `["1", "2"]`.
+https://doc.rust-lang.org/rust-by-example/std_misc/arg.html"""
+
+[[exercises]]
+name = "args2"
+dir = "17_std_misc"
+hint = """
+In `[_, cmd, num] => match (cmd.as_str(), num.parse::<i32>()) { ... }` the tuple lets you
+match `("increase", Ok(n))`, `(_, Err(_))` and so on. Order the arms with the error first.
+`matches!(arg.parse::<i32>(), Ok(42))` is a bool.
+https://doc.rust-lang.org/rust-by-example/std_misc/arg/matching.html"""
+
+[[exercises]]
+name = "ffi1"
+dir = "17_std_misc"
+hint = """
+Declare `fn strlen(s: *const c_char) -> usize;` next to `abs`. Calls go in `unsafe { ... }`.
+`let c = CString::new(s).ok()?;` then `strlen(c.as_ptr())`: keep `c` alive in a variable, a
+temporary would be freed before C reads it. Check the bad `div` inputs before the call.
+https://doc.rust-lang.org/rust-by-example/std_misc/ffi.html"""
+
+[[exercises]]
+name = "unit_tests1"
+dir = "18_testing"
+hint = """
+assert_eq!(add(1, 2), 3);
+assert!(is_leap_year(2000));
+assert!(!is_leap_year(1900), "{} should not be a leap year", 1900);
+assert_ne!(fizzbuzz(7), "Fizz", "7 is not a multiple of 3");
+https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html"""
+
+[[exercises]]
+name = "unit_tests2"
+dir = "18_testing"
+hint = """
+`#[should_panic(expected = "...")]` passes only if the panic message contains that text.
+`assert_eq!(sqrt(0.0)?, 0.0)`: which comparison in `sqrt` rejects zero?
+`parse_setting("width = 3")` fails before parsing the number: look at what it splits on.
+https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html"""
+
+[[exercises]]
+name = "unit_tests3"
+dir = "18_testing"
+hint = """
+#[test]
+#[should_panic(expected = "pop from an empty stack")]
+`fn parse_then_pop() -> Result<(), String> { ...; Ok(()) }`
+`#[ignore]` (or `#[ignore = "reason"]`) goes under `#[test]`.
+https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html"""
+
+[[exercises]]
+name = "unsafe1"
+dir = "19_unsafe"
+hint = """
+Only the dereference, the `from_raw_parts` call and the union field read need `unsafe`:
+    // SAFETY: `raw_p` points at `x`, which is still alive.
+    unsafe { *raw_p }
+`unsafe { ... }` is an expression, so `let rebuilt = unsafe { ... };` works.
+https://doc.rust-lang.org/rust-by-example/unsafe.html"""
+
+[[exercises]]
+name = "asm1"
+dir = "19_unsafe"
+hint = """
+Declare the parameter `mut a` and write `asm!("add {0}, {1}", inout(reg) a, in(reg) b);`.
+Named operands are used as `{x}` and `{tmp}` in the template.
+For `mul`: `asm!("mul {}", in(reg) a, inlateout("rax") b => lo, lateout("rdx") hi);`
+then `(u128::from(hi) << 64) | u128::from(lo)`.
+https://doc.rust-lang.org/rust-by-example/unsafe/asm.html"""
+
+[[exercises]]
+name = "raw_ident1"
+dir = "20_compatibility_meta"
+hint = """
+Put `r#` in front of the keyword wherever it is used as a name: `legacy::r#try(a)`,
+`legacy::r#gen(seed)`, `token.r#type`, `r#match: true`, `let r#async = ...`.
+https://doc.rust-lang.org/rust-by-example/compatibility/raw_identifiers.html"""
+
+[[exercises]]
+name = "docs1"
+dir = "20_compatibility_meta"
+test = false
+hint = """
+`//! Some text.` right after `#![deny(missing_docs)]` documents the crate.
+`/// Some text.` documents the next item: use it for `new`, `hello` and `Greeting`.
+`#[doc(hidden)]` above `pub fn __greeting_count` exempts it from `missing_docs`.
+https://doc.rust-lang.org/rust-by-example/meta/doc.html"""

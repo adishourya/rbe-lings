@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="660" viewBox="0 0 948 660" font-family="ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14">
+<rect width="100%" height="100%" rx="10" fill="#18181b"/>
+<circle cx="20" cy="16" r="6" fill="#f87171"/><circle cx="40" cy="16" r="6" fill="#facc15"/><circle cx="60" cy="16" r="6" fill="#4ade80"/>
+<g transform="translate(12 34)">
+<rect x="0" y="0" width="92.4" height="18" fill="#c084fc"/>
+<text x="0" y="13.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#18181b" font-weight="bold"> rbe-lings </text>
+<text x="92.4" y="13.5" textLength="151.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> 00 · Hello World </text>
+<text x="243.60000000000002" y="13.5" textLength="218.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· step 5/363 · 0 done (0%)</text>
+<text x="42" y="31.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╭</text>
+<text x="50.400000000000006" y="31.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee"> ≡ </text>
+<text x="75.60000000000001" y="31.5" textLength="134.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-weight="bold">Formatted print </text>
+<text x="210" y="31.5" textLength="672" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">───────────────────────────────────────────────────────────────────────────────▲</text>
+<text x="42" y="49.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="873.6" y="49.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="67.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="67.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╭─ rust</text>
+<text x="873.6" y="67.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="85.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="85.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="85.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">fn</text>
+<text x="100.80000000000001" y="85.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#60a5fa">main</text>
+<text x="134.4" y="85.5" textLength="739.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">() {                                                                                    </text>
+<text x="873.6" y="85.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="103.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="103.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="103.5" textLength="529.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// In general, the `{}` will be automatically replaced with any</text>
+<text x="873.6" y="103.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="121.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="121.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="121.5" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// arguments. These will be stringified.</text>
+<text x="873.6" y="121.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="139.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="139.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="139.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="139.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="139.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"{} days"</text>
+<text x="260.40000000000003" y="139.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="277.2" y="139.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">31</text>
+<text x="294" y="139.5" textLength="579.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">);                                                                   </text>
+<text x="873.6" y="139.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="157.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="157.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="873.6" y="157.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="175.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="175.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="175.5" textLength="588" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// Positional arguments can be used. Specifying an integer inside `{}`</text>
+<text x="873.6" y="175.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="193.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="193.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="193.5" textLength="613.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// determines which additional argument will be replaced. Arguments start</text>
+<text x="873.6" y="193.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="211.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="211.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="211.5" textLength="369.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// at 0 immediately after the format string.</text>
+<text x="873.6" y="211.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="229.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="229.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="229.5" textLength="302.40000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"{0}, this is {1}. {1}, this is {0}"</text>
+<text x="487.20000000000005" y="229.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="504" y="229.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"Alice"</text>
+<text x="562.8000000000001" y="229.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="579.6" y="229.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"Bob"</text>
+<text x="621.6" y="229.5" textLength="252" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">);                            </text>
+<text x="873.6" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">█</text>
+<text x="42" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="247.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="873.6" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="265.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="265.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="265.5" textLength="218.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// As can named arguments.</text>
+<text x="873.6" y="265.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="283.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="283.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="283.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="283.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="283.5" textLength="226.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"{subject} {verb} {object}"</text>
+<text x="411.6" y="283.5" textLength="462" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">,                                                      </text>
+<text x="873.6" y="283.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="301.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="301.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="301.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">             object=</text>
+<text x="243.60000000000002" y="301.5" textLength="117.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"the lazy dog"</text>
+<text x="361.2" y="301.5" textLength="512.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">,                                                            </text>
+<text x="873.6" y="301.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="319.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="319.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="319.5" textLength="176.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">             subject=</text>
+<text x="252" y="319.5" textLength="176.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"the quick brown fox"</text>
+<text x="428.40000000000003" y="319.5" textLength="445.20000000000005" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">,                                                    </text>
+<text x="873.6" y="319.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="337.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="337.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="75.60000000000001" y="337.5" textLength="151.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">             verb=</text>
+<text x="226.8" y="337.5" textLength="100.80000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"jumps over"</text>
+<text x="327.6" y="337.5" textLength="546" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">);                                                               </text>
+<text x="873.6" y="337.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="355.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="355.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="873.6" y="355.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="373.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="373.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="373.5" textLength="613.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// Different formatting can be invoked by specifying the format character</text>
+<text x="873.6" y="373.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="391.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="391.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="391.5" textLength="126" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// after a `:`.</text>
+<text x="873.6" y="391.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="409.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="409.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="409.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="409.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="409.5" textLength="226.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"Base 10:               {}"</text>
+<text x="411.6" y="409.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">,   </text>
+<text x="445.20000000000005" y="409.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">69420</text>
+<text x="487.20000000000005" y="409.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">); </text>
+<text x="512.4" y="409.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// 69420</text>
+<text x="873.6" y="409.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="427.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="427.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="427.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="427.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="427.5" textLength="243.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"Base 2 (binary):       {:b}"</text>
+<text x="428.40000000000003" y="427.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="445.20000000000005" y="427.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">69420</text>
+<text x="487.20000000000005" y="427.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">); </text>
+<text x="512.4" y="427.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// 10000111100101100</text>
+<text x="873.6" y="427.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="445.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="445.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="445.5" textLength="243.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"Base 8 (octal):        {:o}"</text>
+<text x="428.40000000000003" y="445.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="445.20000000000005" y="445.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">69420</text>
+<text x="487.20000000000005" y="445.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">); </text>
+<text x="512.4" y="445.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// 207454</text>
+<text x="873.6" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="463.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="463.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="463.5" textLength="243.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"Base 16 (hexadecimal): {:x}"</text>
+<text x="428.40000000000003" y="463.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, </text>
+<text x="445.20000000000005" y="463.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">69420</text>
+<text x="487.20000000000005" y="463.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">); </text>
+<text x="512.4" y="463.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// 10f2c</text>
+<text x="873.6" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="481.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="481.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="873.6" y="481.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="499.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="499.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="499.5" textLength="529.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// You can right-justify text with a specified width. This will</text>
+<text x="873.6" y="499.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="517.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="517.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="517.5" textLength="613.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-style="italic">// output "    1". (Four white spaces and a "1", for a total width of 5.)</text>
+<text x="873.6" y="517.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="535.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="109.2" y="535.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#67e8f9">println!</text>
+<text x="176.4" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">(</text>
+<text x="184.8" y="535.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">"{number:&gt;5}"</text>
+<text x="294" y="535.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">, number=</text>
+<text x="369.6" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#fca5a5">1</text>
+<text x="378" y="535.5" textLength="495.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">);                                                         </text>
+<text x="873.6" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="553.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│</text>
+<text x="58.800000000000004" y="553.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">│ </text>
+<text x="873.6" y="553.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">║</text>
+<text x="42" y="571.5" textLength="840" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╰───────────────────────────────────────────────────────────── 14% · scroll to the end to continue ▼</text>
+<text x="0" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> ↑↓/jk</text>
+<text x="50.400000000000006" y="607.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> scroll </text>
+<text x="117.60000000000001" y="607.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> space/b</text>
+<text x="184.8" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> page </text>
+<text x="235.20000000000002" y="607.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b"> n next </text>
+<text x="302.40000000000003" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> p</text>
+<text x="319.2" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> prev </text>
+<text x="369.6" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> t</text>
+<text x="386.40000000000003" y="607.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> contents </text>
+<text x="470.40000000000003" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> q</text>
+<text x="487.20000000000005" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> quit </text>
+</g>
+</svg>

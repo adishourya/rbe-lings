@@ -1,3 +1,55 @@
+# rbe-lings: learn Rust by Example in your terminal
+
+An unofficial, hands-on course built on [Rust by Example](https://doc.rust-lang.org/rust-by-example/).
+`rbe` is a terminal tutor that walks you through **every page of the book** in order, and after
+each page gives you a small exercise on what you just read. You edit the file, submit it, and
+`rbe` builds it, runs its tests, runs clippy and runs the program. You move on when it passes.
+
+- **197 book pages** rendered in the terminal, with syntax-highlighted examples
+- **166 exercises**: fill in the code, fix the compile error, predict the value
+- Hints that link to the page they're about; the reference solution unlocks after you pass (or get stuck)
+- Your progress is saved; `r` resets an exercise so you can try it again
+
+![Reading a page](rbe-lings/docs/screenshots/1-read.png)
+![An exercise with its hint](rbe-lings/docs/screenshots/2-exercise-hint.png)
+![A failed submit: the borrow checker explains](rbe-lings/docs/screenshots/3-submit-failed.png)
+![A passing submit](rbe-lings/docs/screenshots/4-submit-passed.png)
+![The contents](rbe-lings/docs/screenshots/5-contents.png)
+
+## Getting started
+
+You need Rust 1.85 or newer ([install Rust](https://www.rust-lang.org/tools/install)).
+
+```sh
+git clone https://github.com/adishourya/rbe-lings
+cd rbe-lings
+cargo install --path rbe-lings/tutor   # installs the `rbe` command
+cd rbe-lings && rbe                    # start, or pick up where you left off
+```
+
+| Key | |
+|-----|---|
+| `↑↓` `jk` `space` `b` `g` `G` | scroll |
+| `n` / `p` | next / previous step (`n` needs the page read to the end, or the exercise passed) |
+| `e` | open the exercise in `$EDITOR` (or edit it in any editor; `rbe` notices) |
+| `s` | submit: build, test, clippy, run |
+| `h` | hint |
+| `r` `r` | reset the exercise (your version is backed up to `.rbe-backup/`) |
+| `v` | the reference solution (after passing, or after 3 failed submits) |
+| `t` | contents: jump to any step you've reached |
+
+More, including how the course is laid out and how to add exercises:
+[rbe-lings/README.md](rbe-lings/README.md). Chapters that go beyond the book (smart pointers,
+unsafe and raw memory, advanced traits, async, proc macros) and a capstone project (an allocator,
+then a tensor library with autograd and a GPU backend) are planned.
+
+The book itself is unchanged and lives in `src/`; this repository is a fork of
+[rust-lang/rust-by-example](https://github.com/rust-lang/rust-by-example) and is not affiliated
+with the Rust project. Like the book, everything here is dual-licensed under MIT and Apache 2.0.
+The original README of Rust by Example follows.
+
+---
+
 # Rust By Example
 
 [![Build Status](https://github.com/rust-lang/rust-by-example/actions/workflows/rbe.yml/badge.svg)](https://github.com/rust-lang/rust-by-example/actions)
