@@ -46,8 +46,8 @@ starts over.
 
 All of it is written: 197 book pages and 62 lessons, 231 exercises and 22 capstone milestones.
 
-The GPU part needs an NVIDIA GPU, its driver, and NVRTC (CUDA's runtime compiler) on
-`LD_LIBRARY_PATH` when `rbe` runs; see [capstone/gpu/README.md](capstone/gpu/README.md).
+The GPU part needs an NVIDIA GPU, its driver, and NVRTC (CUDA's runtime compiler). The crate
+finds both in the usual places on its own; see [capstone/gpu/README.md](capstone/gpu/README.md).
 
 ## Layout
 

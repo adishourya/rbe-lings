@@ -112,6 +112,8 @@ name = "rbe-gpu"
 version = "0.1.0"
 dependencies = [
  "cudarc",
+ "libloading",
+ "rbe-tensor",
 ]
 
 [[package]]

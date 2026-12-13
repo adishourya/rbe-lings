@@ -14,6 +14,7 @@
 //! Setup (CUDA driver and NVRTC): see `README.md` next to this crate's `Cargo.toml`.
 
 pub mod backend;
+mod cuda_libs;
 pub mod device;
 mod error;
 pub mod interop;

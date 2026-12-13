@@ -25,7 +25,8 @@ impl fmt::Display for GpuError {
                 f,
                 "CUDA is not available: {why}\n\
                  See rbe-lings/capstone/gpu/README.md for how to set up the CUDA driver and NVRTC \
-                 (on NixOS: LD_LIBRARY_PATH must contain /run/opengl-driver/lib and NVRTC's lib dir)."
+                 (it's looked for on the library path, in $CUDA_PATH, in capstone/.cuda*/lib, in \
+                 /run/opengl-driver/lib, /usr/local/cuda/lib64 and the nix store)."
             ),
             GpuError::Driver(e) => write!(f, "CUDA driver error: {e:?}"),
             GpuError::Compile(log) => write!(f, "NVRTC could not compile the kernel:\n{log}"),

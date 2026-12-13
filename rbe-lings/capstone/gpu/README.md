@@ -22,38 +22,40 @@ cargo test -p rbe-gpu --test m5_matmul_tiled -- --nocapture   # to see the timin
 ## Setup
 
 You need an NVIDIA GPU, its driver, and NVRTC (CUDA 13). No `nvcc` and no CUDA toolkit build step:
-cudarc opens `libcuda.so` and `libnvrtc.so` at run time. If either can't be found, every test
-fails with a message saying which one.
+cudarc opens `libcuda.so.1` and `libnvrtc.so.13` at run time.
+
+You don't need to set `LD_LIBRARY_PATH`. If a library isn't on the system's library path,
+`src/cuda_libs.rs` looks for it, in this order:
+
+1. `$CUDA_PATH` and `$CUDA_HOME` (`lib64/` and `lib/`);
+2. links in `capstone/` whose name starts with `.cuda` (`.cuda-nvrtc-lib/lib`, see NixOS below);
+3. `/run/opengl-driver/lib` (NixOS), `/usr/local/cuda/lib64`, `/opt/cuda/lib64`, `/usr/lib/wsl/lib`;
+4. the newest `cuda_nvrtc-*-lib` in `/nix/store`.
+
+If one still can't be found, every test fails with a message saying which one.
 
 ### NixOS
 
 The driver library is in `/run/opengl-driver/lib` (with `hardware.nvidia` enabled). NVRTC comes
-from nixpkgs; it's unfree, so:
+from nixpkgs; it's unfree. From `capstone/`:
 
 ```sh
-NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#cudaPackages.cuda_nvrtc --print-out-paths
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure 'nixpkgs#cudaPackages.cuda_nvrtc.lib' -o .cuda-nvrtc
 ```
 
-Take the output path ending in `-lib` and put both directories on the library path:
-
-```sh
-export LD_LIBRARY_PATH=/run/opengl-driver/lib:/nix/store/<hash>-cuda13.5-cuda_nvrtc-13.5.37-lib/lib
-```
-
-On the machine this course was written on that is
-`/nix/store/v9h0vnv00vxb7h2l7kmf1cvf34flv1al-cuda13.5-cuda_nvrtc-13.5.37-lib/lib`.
+That makes the link `capstone/.cuda-nvrtc-lib` (git-ignored), which the crate finds. The link
+is also a garbage-collector root, so `nix-collect-garbage` won't delete NVRTC.
 
 ### Other Linux distributions
 
 Install the NVIDIA driver and the CUDA toolkit 13.x (or only its NVRTC package, e.g.
-`cuda-nvrtc-13-x`) from your distribution or from NVIDIA. If the tests can't find `libnvrtc.so`,
-add the toolkit's library directory, usually `/usr/local/cuda/lib64`, to `LD_LIBRARY_PATH`.
+`cuda-nvrtc-13-x`) from your distribution or from NVIDIA. The default install directory,
+`/usr/local/cuda`, is searched; for anywhere else, set `CUDA_PATH` to the toolkit's directory.
 
 ### Checking
 
 ```sh
 nvidia-smi                                # the driver sees the GPU
-ls $(echo $LD_LIBRARY_PATH | tr : ' ') | grep -E 'libcuda.so|libnvrtc.so'
 cargo test -p rbe-gpu --test m1_memory    # the test opens_the_device prints the GPU's name
 ```
 

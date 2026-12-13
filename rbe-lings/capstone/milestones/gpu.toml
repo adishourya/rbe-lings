@@ -8,7 +8,7 @@ dir = "gpu"
 test = "m1_memory"
 files = ["gpu/src/device.rs", "gpu/src/tensor.rs"]
 lessons = ["lessons/28_gpu/01_gpu_model.md", "lessons/28_gpu/02_context_memory.md"]
-hint = """If the tests say CUDA is not available, read capstone/gpu/README.md first (LD_LIBRARY_PATH).
+hint = """If the tests say CUDA is not available, read capstone/gpu/README.md first (setup).
 `Gpu::new`: `check_cuda()?`, then `CudaContext::new(0)?` and `ctx.default_stream()`.
 `from_host` compares `data.len()` with `numel(shape)` before `gpu.stream().clone_htod(data)?`;
 `to_host` is `self.data.stream().clone_dtoh(&self.data)`.

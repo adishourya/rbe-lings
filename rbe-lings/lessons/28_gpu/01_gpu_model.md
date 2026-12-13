@@ -92,13 +92,11 @@ libraries only when the program runs. No `nvcc` is needed.
 
 On this machine (NixOS, an RTX 4070 Laptop GPU of compute capability 8.9): the driver library is
 in `/run/opengl-driver/lib`, and NVRTC comes from the nix store. Neither is on the default library
-path, so the tests need
+path, so the crate looks for them itself (`gpu/src/cuda_libs.rs`, given) before cudarc opens
+them: in `$CUDA_PATH`, a `.cuda*` link in `capstone/`, the usual install directories, and the
+nix store. `LD_LIBRARY_PATH` still works if you'd rather set it.
 
-```text
-LD_LIBRARY_PATH=/run/opengl-driver/lib:/nix/store/...-cuda_nvrtc-13.5.37-lib/lib
-```
-
-`capstone/gpu/README.md` has the exact path and how to get NVRTC elsewhere. If either library is
+`capstone/gpu/README.md` says how to get NVRTC. If either library is
 missing, the tests fail straight away with a message that says which one.
 
 ## See also

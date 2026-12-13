@@ -63,7 +63,7 @@ def main():
         # copy, not copy2, here and below: fresh mtimes, so cargo never reuses a build of the
         # other variant from the shared target dir.
         shutil.copytree(
-            CAP, ws, ignore=shutil.ignore_patterns("target", "solutions"), copy_function=shutil.copy
+            CAP, ws, ignore=shutil.ignore_patterns("target", "solutions", ".cuda*"), copy_function=shutil.copy
         )
         if with_solutions:
             shutil.copytree(CAP / "solutions", ws, dirs_exist_ok=True, copy_function=shutil.copy)

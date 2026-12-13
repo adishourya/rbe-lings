@@ -14,6 +14,8 @@ use crate::GpuError;
 /// cudarc loads both libraries lazily on the first call and *panics* if it can't find them, so
 /// this checks first and turns a missing library into a [`GpuError::Unavailable`].
 pub fn check_cuda() -> Result<(), GpuError> {
+    // Finds the libraries in the usual places if they aren't on the library path (see cuda_libs.rs).
+    crate::cuda_libs::preload();
     // SAFETY: both functions only try to `dlopen` the library and close it again.
     if !unsafe { cudarc::driver::sys::is_culib_present() } {
         return Err(GpuError::Unavailable(

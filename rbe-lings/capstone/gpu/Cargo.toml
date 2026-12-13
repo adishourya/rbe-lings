@@ -8,6 +8,8 @@ publish.workspace = true
 # Only the driver API and NVRTC, loaded at run time (`dynamic-loading`), so the crate builds on any
 # machine and only needs libcuda.so and libnvrtc.so when the tests actually run.
 cudarc = { version = "0.19", default-features = false, features = ["std", "driver", "nvrtc", "dynamic-loading", "cuda-13000"] }
+# Used to find libcuda and libnvrtc outside the library path (src/cuda_libs.rs); cudarc uses it too.
+libloading = "0.9"
 
 # Milestone 7 moves rbe-tensor tensors to and from the GPU.
 rbe-tensor = { path = "../tensor" }
