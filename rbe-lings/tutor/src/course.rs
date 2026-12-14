@@ -22,6 +22,9 @@ struct CourseFile {
 #[derive(Deserialize)]
 struct ChapterFile {
     title: String,
+    /// An optional chapter (the primer) never locks the exercises after it.
+    #[serde(default)]
+    optional: bool,
     steps: Vec<StepFile>,
 }
 
@@ -110,6 +113,8 @@ pub enum StepKind {
 
 pub struct Step {
     pub chapter: usize,
+    /// Whether the step's chapter is optional: its exercises don't gate later ones.
+    pub optional: bool,
     pub kind: StepKind,
 }
 
@@ -285,7 +290,11 @@ impl Course {
                         chapter.title
                     ),
                 };
-                steps.push(Step { chapter: ci, kind });
+                steps.push(Step {
+                    chapter: ci,
+                    optional: chapter.optional,
+                    kind,
+                });
             }
         }
         if steps.is_empty() {

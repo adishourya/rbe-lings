@@ -24,12 +24,21 @@ course = course_path.read_text().splitlines()
 def toml_str(s):
     return '"""\n' + s.strip().replace("\\", "\\\\").replace('"""', '\\"\\"\\"') + '"""'
 
-def replace_chapter(lines, title, steps):
-    """Drop any chapter with this title, then append it with `steps`."""
+def replace_chapter(lines, title, steps, before=None, optional=False):
+    """Drop any chapter with this title, then add it with `steps`: at the end, or just before the
+    chapter titled `before`. An optional chapter's exercises don't lock the ones after it."""
     text = "\n".join(lines)
     parts = text.split("\n[[chapter]]\n")
     parts = [p for p in parts if not p.startswith(f'title = "{title}"')]
-    parts.append(f'title = "{title}"\nsteps = [\n' + "\n".join(steps) + "\n]\n")
+    chapter = f'title = "{title}"\n'
+    if optional:
+        chapter += "optional = true\n"
+    chapter += "steps = [\n" + "\n".join(steps) + "\n]\n"
+    if before is None:
+        parts.append(chapter)
+    else:
+        at = next(i for i, p in enumerate(parts) if p.startswith(f'title = "{before}"'))
+        parts.insert(at, chapter)
     return "\n[[chapter]]\n".join(p.rstrip("\n") + "\n" for p in parts).splitlines()
 
 info_add = []
@@ -43,7 +52,9 @@ for frag in sys.argv[1:]:
             rel = lesson.relative_to(ROOT)
             steps.append(f'  {{ lesson = "{rel.relative_to("lessons")}" }},')
             steps += [f'  {{ exercise = "{e["name"]}" }},' for e in entries if e["after"] == str(rel)]
-        course = replace_chapter(course, data["title"], steps)
+        course = replace_chapter(
+            course, data["title"], steps, data.get("before"), data.get("optional", False)
+        )
     for e in entries:
         if e["name"] in existing:
             continue

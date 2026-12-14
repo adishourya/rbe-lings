@@ -32,19 +32,23 @@ file.
 
 Other keys: `h` hint, `tab` switch between source and output, `r r` reset the exercise to its
 original to retry it (your version is backed up to `.rbe-backup/`), `v` the reference solution
-(after the exercise passes, or after 3 failed submits), `p` previous step, `t` contents (jump to any step
-you have reached), `q` quit. Progress is saved in `.rbe-progress.toml` (git-ignored); `rbe reset`
+(after the exercise passes, or after 3 failed submits), `p` previous step, `t` contents, `q` quit.
+
+Reading is open: from the contents you can open any book page or lesson, in any chapter, to read
+ahead. Exercises and milestones unlock in order, as you pass the ones before them; `n` from a
+page you're reading ahead skips over locked ones. Progress is saved in `.rbe-progress.toml` (git-ignored); `rbe reset`
 starts over.
 
 ## Course outline
 
 | Part | Chapters |
 |------|----------|
+| Start here (optional) | Rust for Python programmers: the quirks the book takes for granted (expressions and `;`, loops, `::` and `use`, macros, `String` vs `&str`, traits, `Option`/`Result`, ownership), each next to its Python equivalent |
 | I · Rust by Example | 00 hello · 01 primitives · 02 custom types · 03 variable bindings · 04 types · 05 conversion · 06 flow control · 07 functions & closures · 08 modules · 09 crates & cargo · 10 attributes · 11 generics · 12 scoping (ownership, borrowing, lifetimes) · 13 traits · 14 `macro_rules!` · 15 error handling · 16 std types · 17 std misc · 18 testing · 19 unsafe · 20 compatibility & meta |
 | II · Beyond the book | 21 smart pointers & concurrency · 22 unsafe & raw memory · 23 advanced traits & types · 24 async & proc macros |
 | III · Capstone (`capstone/`) | `alloc` (arena and free-list allocators, `GlobalAlloc`) → `tensor` (strided tensors on that allocator) → `autograd` → `gpu` (CUDA backend via cudarc) |
 
-All of it is written: 197 book pages and 62 lessons, 231 exercises and 22 capstone milestones.
+All of it is written: 197 book pages and 74 lessons, 237 exercises and 22 capstone milestones.
 
 The GPU part needs an NVIDIA GPU, its driver, and NVRTC (CUDA's runtime compiler). The crate
 finds both in the usual places on its own; see [capstone/gpu/README.md](capstone/gpu/README.md).

@@ -28,7 +28,7 @@ pub enum Action {
     Edit(PathBuf),
 }
 
-#[derive(PartialEq)]
+#[derive(Debug, PartialEq)]
 enum Screen {
     Step,
     Contents,
@@ -136,8 +136,9 @@ impl App {
             .at
             .as_ref()
             .and_then(|key| app.course.steps.iter().position(|s| &s.key() == key))
-            .filter(|&i| i <= app.frontier())
-            .unwrap_or_else(|| app.frontier().min(app.course.steps.len() - 1));
+            .filter(|&i| !app.locked(i))
+            .or_else(|| (0..app.course.steps.len()).find(|&i| !app.is_done(i) && !app.locked(i)))
+            .unwrap_or(app.course.steps.len() - 1);
         app.enter(resume);
         app
     }
@@ -148,11 +149,30 @@ impl App {
         self.progress.done.contains(&self.course.steps[i].key())
     }
 
-    /// The first unfinished step; everything up to and including it is unlocked.
-    fn frontier(&self) -> usize {
-        (0..self.course.steps.len())
-            .find(|&i| !self.is_done(i))
-            .unwrap_or(self.course.steps.len())
+    /// The first exercise or milestone, outside optional chapters, that hasn't passed yet. Tasks
+    /// after it are locked; reading pages and lessons never are.
+    fn gate(&self) -> Option<usize> {
+        (0..self.course.steps.len()).find(|&i| {
+            let step = &self.course.steps[i];
+            matches!(step.kind, StepKind::Task(_)) && !step.optional && !self.is_done(i)
+        })
+    }
+
+    fn locked(&self, i: usize) -> bool {
+        self.locked_by(self.gate(), i)
+    }
+
+    /// `locked`, with the gate already computed (the contents view checks every step).
+    fn locked_by(&self, gate: Option<usize>, i: usize) -> bool {
+        matches!(self.course.steps[i].kind, StepKind::Task(_)) && gate.is_some_and(|g| i > g)
+    }
+
+    /// "finish `name` first", naming the task that gates the rest.
+    fn gate_message(&self, what: &str) -> String {
+        match self.gate().map(|g| &self.course.steps[g].kind) {
+            Some(StepKind::Task(t)) => format!("{what}: pass `{}` first.", t.name),
+            _ => format!("{what}."),
+        }
     }
 
     fn save(&mut self) {
@@ -250,8 +270,30 @@ impl App {
         if last {
             self.save();
             self.message = Some(("🎉 You reached the end of the course!".into(), Color::Green));
-        } else {
-            self.enter(self.idx + 1);
+            return;
+        }
+        // Reading ahead is allowed, but exercises ahead of your progress are skipped over.
+        let target = (self.idx + 1..self.course.steps.len()).find(|&i| !self.locked(i));
+        let skipped = target.unwrap_or(self.course.steps.len()) - (self.idx + 1);
+        match target {
+            Some(i) => {
+                self.enter(i);
+                if skipped > 0 {
+                    let what = if skipped == 1 {
+                        "Skipped a locked exercise".to_string()
+                    } else {
+                        format!("Skipped {skipped} locked exercises")
+                    };
+                    self.message = Some((self.gate_message(&what), Color::Yellow));
+                }
+            }
+            None => {
+                self.save();
+                self.message = Some((
+                    self.gate_message("The rest of the course is locked"),
+                    Color::Yellow,
+                ));
+            }
         }
     }
 
@@ -355,8 +397,8 @@ impl App {
             KeyCode::End | KeyCode::Char('G') => pane.pos = pane.max,
             KeyCode::Char('n') | KeyCode::Right => self.next(),
             KeyCode::Char('p') | KeyCode::Left => {
-                if self.idx > 0 {
-                    self.enter(self.idx - 1);
+                if let Some(i) = (0..self.idx).rev().find(|&i| !self.locked(i)) {
+                    self.enter(i);
                 }
             }
             KeyCode::Char('t') | KeyCode::Char('c') => self.open_contents(),
@@ -493,14 +535,11 @@ impl App {
             KeyCode::Enter => {
                 let sel = self.contents.selected().unwrap_or(0);
                 if let Some(Some(i)) = self.contents_items.get(sel).copied() {
-                    if i <= self.frontier() {
+                    if self.locked(i) {
+                        self.message = Some((self.gate_message("Locked"), Color::Yellow));
+                    } else {
                         self.screen = Screen::Step;
                         self.enter(i);
-                    } else {
-                        self.message = Some((
-                            "Locked: finish the earlier steps first.".into(),
-                            Color::Yellow,
-                        ));
                     }
                 }
             }
@@ -756,7 +795,7 @@ impl App {
     }
 
     fn draw_contents(&mut self, f: &mut Frame, area: Rect) {
-        let frontier = self.frontier();
+        let gate = self.gate();
         let items: Vec<ListItem> = self
             .contents_items
             .iter()
@@ -776,8 +815,10 @@ impl App {
                     let step = &self.course.steps[i];
                     let (mark, color) = if self.is_done(i) {
                         ("✓", Color::Green)
-                    } else if i <= frontier {
+                    } else if Some(i) == gate {
                         ("▶", Color::Yellow)
+                    } else if !self.locked_by(gate, i) {
+                        ("·", Color::Reset)
                     } else {
                         ("·", Color::DarkGray)
                     };
@@ -786,7 +827,7 @@ impl App {
                         StepKind::Task(t) if t.is_milestone() => "◆",
                         StepKind::Task(_) => "✎",
                     };
-                    let text_style = if i <= frontier {
+                    let text_style = if !self.locked_by(gate, i) {
                         Style::new()
                     } else {
                         Style::new().fg(Color::DarkGray)
@@ -889,6 +930,76 @@ mod tests {
             .unwrap()
     }
 
+    fn step_key(app: &App, key: &str) -> usize {
+        app.course
+            .steps
+            .iter()
+            .position(|s| s.key() == key)
+            .unwrap_or_else(|| panic!("no step {key}"))
+    }
+
+    /// Opens the contents and presses Enter on step `i`.
+    fn open_from_contents(app: &mut App, i: usize) {
+        press(app, 't');
+        let row = app
+            .contents_items
+            .iter()
+            .position(|item| *item == Some(i))
+            .unwrap();
+        app.contents.select(Some(row));
+        app.on_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
+    }
+
+    #[test]
+    fn reading_ahead_is_allowed() {
+        let mut app = app("ahead");
+        let lesson = step_key(&app, "lesson:22_unsafe_memory/06_myvec.md");
+        open_from_contents(&mut app, lesson);
+        assert_eq!(app.screen, Screen::Step);
+        assert_eq!(app.idx, lesson);
+        // A book page far ahead opens too.
+        let page = step_key(&app, "read:unsafe.md");
+        open_from_contents(&mut app, page);
+        assert_eq!(app.course.steps[app.idx].key(), "read:unsafe.md");
+    }
+
+    #[test]
+    fn tasks_ahead_stay_locked() {
+        let mut app = app("locked");
+        let task = step_of(&app, "sp_deref1");
+        assert!(app.locked(task));
+        // The contents won't open it, and says what to finish first.
+        let before = app.idx;
+        open_from_contents(&mut app, task);
+        assert_eq!(app.idx, before);
+        assert!(app.message.as_ref().unwrap().0.contains("Locked: pass `"));
+        // Reading the lesson before it and pressing n skips the exercise to the next lesson.
+        app.screen = Screen::Step;
+        app.enter(task - 1);
+        screen(&mut app);
+        press(&mut app, 'G');
+        press(&mut app, 'n');
+        assert!(app.idx > task, "landed on {}", app.course.steps[app.idx].key());
+        assert!(matches!(app.course.steps[app.idx].kind, StepKind::Read { .. }));
+        assert!(app.message.as_ref().unwrap().0.contains("Skipped"));
+        // And p goes back past it, to the lesson.
+        press(&mut app, 'p');
+        assert_eq!(app.idx, task - 1);
+    }
+
+    #[test]
+    fn optional_chapter_does_not_gate() {
+        let mut app = app("optional");
+        // Nothing passed, the primer's exercises included: the first exercise of chapter 00 is
+        // open anyway, and the one after it isn't.
+        assert!(app.course.steps.iter().any(|s| s.optional));
+        assert!(!app.locked(step_of(&app, "hello1")));
+        assert!(app.locked(step_of(&app, "print1")));
+        let hello1 = step_of(&app, "hello1");
+        app.progress.done.insert(app.course.steps[hello1].key());
+        assert!(!app.locked(step_of(&app, "print1")));
+    }
+
     #[test]
     fn reading_must_reach_the_end_before_next() {
         let mut app = app("read");
@@ -913,7 +1024,7 @@ mod tests {
         press(&mut app, 'n');
         assert_eq!(app.idx, i);
         assert!(app.message.as_ref().unwrap().0.contains("Submit"));
-        // Steps after the frontier are locked in the contents view.
+        // The contents view opens.
         press(&mut app, 't');
         assert!(app.screen == Screen::Contents);
     }

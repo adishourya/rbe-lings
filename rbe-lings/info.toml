@@ -6,6 +6,9 @@ Each chapter follows a chapter of Rust by Example (https://doc.rust-lang.org/rus
 Read the RBE page named at the top of an exercise, then make the exercise compile and its tests pass.
 Press `h` for a hint; every hint links to the RBE page it is about.
 
+New to Rust from Python? The optional "Start here" chapter goes over the quirks the book takes
+for granted, next to their Python equivalents.
+
 Chapters 21-24 go further than the book, and capstone/ ends the course with an allocator and a
 tensor library you build yourself."""
 
@@ -2113,3 +2116,57 @@ hint = """
 Gather: `match &mut errors { Some(all) => all.combine(e), None => errors = Some(e) }`.
 Wrapper: `syn::parse2::<DeriveInput>(input).and_then(|i| expand(&i)).unwrap_or_else(Error::into_compile_error)`.
 https://docs.rs/syn/latest/syn/struct.Error.html"""
+
+[[exercises]]
+name = "primer_expr1"
+dir = "primer"
+hint = """
+Remove the `;` after the last line of `double`, `describe` and `hypotenuse`: without it, the
+line is the function's value.
+In `first_negative`, write `return x;` inside the `if`.
+https://doc.rust-lang.org/rust-by-example/expression.html"""
+
+[[exercises]]
+name = "primer_loops1"
+dir = "primer"
+hint = """
+`range(1, n + 1)` is `1..=n`. `enumerate` is `items.iter().enumerate()`, giving `(i, item)`.
+Python's `n //= 2` is `n /= 2` on integers.
+`loop { ... if x > limit { break x; } }` is itself the function's last expression.
+https://doc.rust-lang.org/rust-by-example/flow_control/loop/return.html"""
+
+[[exercises]]
+name = "primer_paths1"
+dir = "primer"
+hint = """
+`use std::collections::HashMap;` and `use std::fmt;` (the module, not the trait).
+Types, modules and enum variants take `::`: `HashMap::new()`, `Light::Red`, `shapes::square(4)`.
+Values take `.`: `w.len()`.
+https://doc.rust-lang.org/rust-by-example/mod/use.html"""
+
+[[exercises]]
+name = "primer_macros1"
+dir = "primer"
+hint = """
+Add the `!`: `println!`, `vec![1, 4, 9]`, `assert_eq!(...)`.
+Every `{}` needs an argument (or a captured name like `{age}`).
+`{:.2}` gives two decimals; `{:?}` prints a slice as `[1, 2, 3]`.
+https://doc.rust-lang.org/rust-by-example/hello/print/fmt.html"""
+
+[[exercises]]
+name = "primer_strings1"
+dir = "primer"
+hint = """
+`let mut out = ...;` then `out.push_str("!!");`. A `char` goes in with `out.push(c)`.
+`format!("{name} (level {level})")` is the f-string.
+`s.chars().count()` counts characters; `s.len()` counts bytes.
+https://doc.rust-lang.org/rust-by-example/std/str.html"""
+
+[[exercises]]
+name = "primer_option1"
+dir = "primer"
+hint = """
+`match menu.get(item) { Some(p) => format!(...), None => format!(...) }`.
+`menu.get(item).copied().unwrap_or(0)` is `d.get(k, 0)`.
+In `combo`, add `?` after both `get`s: then `pa` and `pb` are plain `&u32`s.
+https://doc.rust-lang.org/rust-by-example/error/option_unwrap/question_mark.html"""

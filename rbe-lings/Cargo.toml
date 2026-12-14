@@ -462,6 +462,18 @@ bin = [
   { name = "pm_attrs1_sol", path = "solutions/24_async_macros/pm_attrs1.rs" },
   { name = "pm_errors1", path = "exercises/24_async_macros/pm_errors1.rs" },
   { name = "pm_errors1_sol", path = "solutions/24_async_macros/pm_errors1.rs" },
+  { name = "primer_expr1", path = "exercises/primer/primer_expr1.rs" },
+  { name = "primer_expr1_sol", path = "solutions/primer/primer_expr1.rs" },
+  { name = "primer_loops1", path = "exercises/primer/primer_loops1.rs" },
+  { name = "primer_loops1_sol", path = "solutions/primer/primer_loops1.rs" },
+  { name = "primer_paths1", path = "exercises/primer/primer_paths1.rs" },
+  { name = "primer_paths1_sol", path = "solutions/primer/primer_paths1.rs" },
+  { name = "primer_macros1", path = "exercises/primer/primer_macros1.rs" },
+  { name = "primer_macros1_sol", path = "solutions/primer/primer_macros1.rs" },
+  { name = "primer_strings1", path = "exercises/primer/primer_strings1.rs" },
+  { name = "primer_strings1_sol", path = "solutions/primer/primer_strings1.rs" },
+  { name = "primer_option1", path = "exercises/primer/primer_option1.rs" },
+  { name = "primer_option1_sol", path = "solutions/primer/primer_option1.rs" },
 ]
 
 [package]

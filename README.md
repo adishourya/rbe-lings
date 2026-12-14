@@ -7,13 +7,16 @@ each page gives you a small exercise on what you just read. You edit the file, s
 After the book come four chapters that go further, and a capstone where you build a small
 deep-learning stack from scratch.
 
+- **A "Start here" primer for Python programmers**: the quirks the book takes for granted
+  (returning without `;`, `::` and `use`, what a macro is, `String` vs `&str`, `Option` instead of
+  `None`), each next to its Python equivalent
 - **197 book pages** rendered in the terminal, with syntax-highlighted examples
 - **4 chapters beyond the book**, 36 lessons: smart pointers and concurrency, unsafe and raw
   memory (a `Vec` from scratch), advanced traits and types, async and procedural macros
 - **A capstone in 22 milestones** and 26 lessons: allocators → a strided tensor library (views,
   broadcasting, a parallel matmul, a derive macro) → autograd that trains an MLP → CUDA kernels
   for your tensors
-- **231 exercises**: fill in the code, fix the compile error, predict the value
+- **237 exercises**: fill in the code, fix the compile error, predict the value
 - Hints that link to the page they're about; the reference solution unlocks after you pass (or get stuck)
 - Your progress is saved; `r` resets an exercise so you can try it again
 
@@ -47,7 +50,7 @@ rbe                          # start, or pick up where you left off
 | `h` | hint |
 | `r` `r` | reset the exercise (your version is backed up to `.rbe-backup/`) |
 | `v` | the reference solution (after passing, or after 3 failed submits) |
-| `t` | contents: jump to any step you've reached |
+| `t` | contents: open any page or lesson to read ahead; exercises unlock in order |
 
 The last capstone part (CUDA kernels) needs an NVIDIA GPU, its driver, and NVRTC; see
 [rbe-lings/capstone/gpu/README.md](rbe-lings/capstone/gpu/README.md). Everything else only

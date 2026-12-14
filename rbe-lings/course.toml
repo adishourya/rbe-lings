@@ -6,6 +6,30 @@
 book = "../src"
 
 [[chapter]]
+title = "Start here · Rust for Python programmers"
+optional = true
+steps = [
+  { lesson = "primer/01_how_rust_runs.md" },
+  { lesson = "primer/02_variables_types.md" },
+  { lesson = "primer/03_expressions.md" },
+  { exercise = "primer_expr1" },
+  { lesson = "primer/04_control_flow.md" },
+  { exercise = "primer_loops1" },
+  { lesson = "primer/05_functions_methods.md" },
+  { lesson = "primer/06_paths_and_use.md" },
+  { exercise = "primer_paths1" },
+  { lesson = "primer/07_macros.md" },
+  { exercise = "primer_macros1" },
+  { lesson = "primer/08_strings_collections.md" },
+  { exercise = "primer_strings1" },
+  { lesson = "primer/09_structs_traits.md" },
+  { lesson = "primer/10_option_result.md" },
+  { exercise = "primer_option1" },
+  { lesson = "primer/11_ownership_preview.md" },
+  { lesson = "primer/12_cheatsheet.md" },
+]
+
+[[chapter]]
 title = "00 · Hello World"
 steps = [
   { read = "index.md" },  # Introduction
