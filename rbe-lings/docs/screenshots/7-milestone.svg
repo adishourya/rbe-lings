@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="92.4" height="18" fill="#c084fc"/>
 <text x="0" y="13.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#18181b" font-weight="bold"> rbe-lings </text>
 <text x="92.4" y="13.5" textLength="319.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> 28 · Capstone: GPU Kernels with CUDA </text>
-<text x="411.6" y="13.5" textLength="243.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· step 508/512 · 41 done (8%)</text>
+<text x="411.6" y="13.5" textLength="453.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· 526/530 · 11% · chapter ~13 h left · all ~107 h left</text>
 <text x="0" y="31.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee">╭</text>
 <text x="8.4" y="31.5" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> ◆ Milestone Tiled matrix multiplication with __syncthreads </text>
 <text x="512.4" y="31.5" textLength="403.20000000000005" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">[1/2] capstone/gpu/kernels/matmul.cu not submitt</text>

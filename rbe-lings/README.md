@@ -32,7 +32,14 @@ file.
 
 Other keys: `h` hint, `tab` switch between source and output, `r r` reset the exercise to its
 original to retry it (your version is backed up to `.rbe-backup/`), `v` the reference solution
-(after the exercise passes, or after 3 failed submits), `p` previous step, `t` contents, `q` quit.
+(after the exercise passes, or after 3 failed submits), `p` previous step, `t` contents, `q` quit. A page you've read
+before doesn't need scrolling to the end again: `n` moves on straight away.
+
+The contents list every chapter collapsed except the one you're in: `enter` (or `→`/`l`) expands
+a chapter, `←`/`h` collapses it, `g`/`G` jump to the top and bottom. Each chapter and step shows a
+rough time estimate, and the header shows the time left in this step, this chapter and the course.
+Estimates come from the size of each page (about 180 words or 6 lines of code a minute) and each
+exercise; they're guides, not targets.
 
 Reading is open: from the contents you can open any book page or lesson, in any chapter, to read
 ahead. Exercises and milestones unlock in order, as you pass the ones before them; `n` from a

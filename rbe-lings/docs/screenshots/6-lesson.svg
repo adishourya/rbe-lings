@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="92.4" height="18" fill="#c084fc"/>
 <text x="0" y="13.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#18181b" font-weight="bold"> rbe-lings </text>
 <text x="92.4" y="13.5" textLength="218.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> 22 · Unsafe &amp; Raw Memory </text>
-<text x="310.8" y="13.5" textLength="243.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· step 402/512 · 41 done (8%)</text>
+<text x="310.8" y="13.5" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· 420/530 · 11% · chapter ~4 h 40 min left · all ~107 h left</text>
 <text x="42" y="31.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╭</text>
 <text x="50.400000000000006" y="31.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee"> ≡ </text>
 <text x="75.60000000000001" y="31.5" textLength="344.40000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-weight="bold">Building MyVec: allocation, push and pop </text>

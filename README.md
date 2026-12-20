@@ -43,14 +43,14 @@ rbe                          # start, or pick up where you left off
 | Key | |
 |-----|---|
 | `↑↓` `jk` `space` `b` `g` `G` | scroll |
-| `n` / `p` | next / previous step (`n` needs the page read to the end, or the exercise passed) |
+| `n` / `p` | next / previous step (`n` needs the page read to the end once, or the exercise passed) |
 | `e` | open the exercise in `$EDITOR` (or edit it in any editor; `rbe` notices) |
 | `o` | next file of a multi-file milestone |
 | `s` | submit: build, test, clippy, run |
 | `h` | hint |
 | `r` `r` | reset the exercise (your version is backed up to `.rbe-backup/`) |
 | `v` | the reference solution (after passing, or after 3 failed submits) |
-| `t` | contents: open any page or lesson to read ahead; exercises unlock in order |
+| `t` | contents: chapters collapse and expand, each with a time estimate; open any page or lesson to read ahead (exercises unlock in order) |
 
 The last capstone part (CUDA kernels) needs an NVIDIA GPU, its driver, and NVRTC; see
 [rbe-lings/capstone/gpu/README.md](rbe-lings/capstone/gpu/README.md). Everything else only

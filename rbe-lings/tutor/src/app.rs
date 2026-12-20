@@ -1,7 +1,7 @@
 //! The tutor's state machine: read a page → try the exercise → submit → next.
 
 use crate::check::{self, CheckResult};
-use crate::course::{Course, Progress, StepKind};
+use crate::course::{Course, Progress, StepKind, format_minutes};
 use crate::markdown;
 use crate::reset;
 use ratatui::Frame;
@@ -13,6 +13,7 @@ use ratatui::widgets::{
     Block, BorderType, List, ListItem, ListState, Padding, Paragraph, Scrollbar,
     ScrollbarOrientation, ScrollbarState, Wrap,
 };
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 use std::sync::mpsc::{self, Receiver};
 use std::time::SystemTime;
@@ -100,7 +101,16 @@ pub struct App {
     tick: usize,
     // contents
     contents: ListState,
-    contents_items: Vec<Option<usize>>,
+    contents_items: Vec<Row>,
+    /// Chapters whose steps are listed in the contents; the others show only their heading.
+    expanded: BTreeSet<usize>,
+}
+
+/// A row of the contents: a chapter heading or one of its steps.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Row {
+    Chapter(usize),
+    Step(usize),
 }
 
 impl App {
@@ -130,6 +140,7 @@ impl App {
             tick: 0,
             contents: ListState::default(),
             contents_items: Vec::new(),
+            expanded: BTreeSet::new(),
         };
         let resume = app
             .progress
@@ -246,7 +257,7 @@ impl App {
         let last = self.idx + 1 >= self.course.steps.len();
         match &self.course.steps[self.idx].kind {
             StepKind::Read { .. } => {
-                if !self.page_scroll.at_end() {
+                if !self.page_scroll.at_end() && !self.is_done(self.idx) {
                     self.message = Some((
                         "Read to the end of the page first (space pages down, G jumps to the end)."
                             .into(),
@@ -492,49 +503,90 @@ impl App {
         }
     }
 
+    /// Opens the contents with only the current chapter expanded, the current step selected.
     fn open_contents(&mut self) {
+        let chapter = self.course.steps[self.idx].chapter;
+        self.expanded = BTreeSet::from([chapter]);
+        self.rebuild_contents(Row::Step(self.idx));
+        self.screen = Screen::Contents;
+    }
+
+    /// Lists every chapter heading, and the steps of the expanded chapters; selects `select`
+    /// (or its chapter's heading, if it's a step of a collapsed chapter).
+    fn rebuild_contents(&mut self, select: Row) {
         self.contents_items.clear();
-        let mut selected = 0;
         let mut chapter = usize::MAX;
         for (i, step) in self.course.steps.iter().enumerate() {
             if step.chapter != chapter {
                 chapter = step.chapter;
-                self.contents_items.push(None);
+                self.contents_items.push(Row::Chapter(chapter));
             }
-            if i == self.idx {
-                selected = self.contents_items.len();
+            if self.expanded.contains(&chapter) {
+                self.contents_items.push(Row::Step(i));
             }
-            self.contents_items.push(Some(i));
         }
-        self.contents.select(Some(selected));
-        self.screen = Screen::Contents;
+        let fallback = match select {
+            Row::Step(i) => Row::Chapter(self.course.steps[i].chapter),
+            row => row,
+        };
+        let row = self
+            .contents_items
+            .iter()
+            .position(|r| *r == select)
+            .or_else(|| self.contents_items.iter().position(|r| *r == fallback))
+            .unwrap_or(0);
+        self.contents.select(Some(row));
+    }
+
+    fn selected_row(&self) -> Row {
+        let sel = self.contents.selected().unwrap_or(0);
+        self.contents_items
+            .get(sel)
+            .copied()
+            .unwrap_or(Row::Chapter(0))
+    }
+
+    fn set_expanded(&mut self, chapter: usize, open: bool) {
+        if open {
+            self.expanded.insert(chapter);
+        } else {
+            self.expanded.remove(&chapter);
+        }
+        self.rebuild_contents(Row::Chapter(chapter));
     }
 
     fn contents_key(&mut self, key: KeyEvent) -> Action {
-        let len = self.contents_items.len() as isize;
-        let mut step = |dir: isize, times: usize| {
-            let mut sel = self.contents.selected().unwrap_or(0) as isize;
-            for _ in 0..times {
-                let mut next = sel + dir;
-                while (0..len).contains(&next) && self.contents_items[next as usize].is_none() {
-                    next += dir;
-                }
-                if (0..len).contains(&next) {
-                    sel = next;
-                }
-            }
-            self.contents.select(Some(sel as usize));
-        };
+        let last = self.contents_items.len().saturating_sub(1);
+        let sel = self.contents.selected().unwrap_or(0);
+        let mut select = |row: usize| self.contents.select(Some(row.min(last)));
         match key.code {
             KeyCode::Char('q') => return Action::Quit,
             KeyCode::Esc | KeyCode::Char('t') | KeyCode::Char('c') => self.screen = Screen::Step,
-            KeyCode::Down | KeyCode::Char('j') => step(1, 1),
-            KeyCode::Up | KeyCode::Char('k') => step(-1, 1),
-            KeyCode::PageDown | KeyCode::Char(' ') => step(1, 20),
-            KeyCode::PageUp | KeyCode::Char('b') => step(-1, 20),
-            KeyCode::Enter => {
-                let sel = self.contents.selected().unwrap_or(0);
-                if let Some(Some(i)) = self.contents_items.get(sel).copied() {
+            KeyCode::Down | KeyCode::Char('j') => select(sel + 1),
+            KeyCode::Up | KeyCode::Char('k') => select(sel.saturating_sub(1)),
+            KeyCode::PageDown | KeyCode::Char(' ') => select(sel + 20),
+            KeyCode::PageUp | KeyCode::Char('b') => select(sel.saturating_sub(20)),
+            KeyCode::Home | KeyCode::Char('g') => select(0),
+            KeyCode::End | KeyCode::Char('G') => select(last),
+            // Expand / collapse.
+            KeyCode::Right | KeyCode::Char('l') => {
+                if let Row::Chapter(c) = self.selected_row() {
+                    self.set_expanded(c, true);
+                }
+            }
+            KeyCode::Left | KeyCode::Char('h') => {
+                let c = match self.selected_row() {
+                    Row::Chapter(c) => c,
+                    Row::Step(i) => self.course.steps[i].chapter,
+                };
+                self.set_expanded(c, false);
+            }
+            KeyCode::Enter => match self.selected_row() {
+                Row::Chapter(c) => {
+                    let open = !self.expanded.contains(&c);
+                    self.set_expanded(c, open);
+                }
+                Row::Step(i) => {
                     if self.locked(i) {
                         self.message = Some((self.gate_message("Locked"), Color::Yellow));
                     } else {
@@ -542,10 +594,22 @@ impl App {
                         self.enter(i);
                     }
                 }
-            }
+            },
             _ => {}
         }
         Action::None
+    }
+
+    /// Minutes still to go in `steps` (the ones not done yet).
+    fn minutes_left(&self, steps: impl Iterator<Item = usize>) -> u32 {
+        steps
+            .filter(|&i| !self.is_done(i))
+            .map(|i| self.course.steps[i].minutes)
+            .sum()
+    }
+
+    fn chapter_steps(&self, chapter: usize) -> impl Iterator<Item = usize> + '_ {
+        (0..self.course.steps.len()).filter(move |&i| self.course.steps[i].chapter == chapter)
     }
 
     // ───────────────────────── drawing ─────────────────────────
@@ -561,7 +625,26 @@ impl App {
 
         let total = self.course.steps.len();
         let done = (0..total).filter(|&i| self.is_done(i)).count();
-        let chapter = &self.course.chapters[self.course.steps[self.idx].chapter];
+        let chapter_idx = self.course.steps[self.idx].chapter;
+        let chapter = &self.course.chapters[chapter_idx];
+        let this_step = format_minutes(self.course.steps[self.idx].minutes);
+        let chapter_left = match self.minutes_left(self.chapter_steps(chapter_idx)) {
+            0 => "done".to_string(),
+            m => format!("{} left", format_minutes(m)),
+        };
+        let course_left = format_minutes(self.minutes_left(0..total));
+        let pos = format!("· {}/{total} · {}%", self.idx + 1, done * 100 / total);
+        // As much as fits next to the chapter title, longest first.
+        let room = (header.width as usize).saturating_sub(chapter.chars().count() + 14);
+        let status = [
+            format!("{pos} · step {this_step} · chapter {chapter_left} · all {course_left} left"),
+            format!("{pos} · chapter {chapter_left} · all {course_left} left"),
+            format!("{pos} · all {course_left} left"),
+            pos.clone(),
+        ]
+        .into_iter()
+        .find(|s| s.chars().count() <= room)
+        .unwrap_or(pos);
         f.render_widget(
             Line::from(vec![
                 Span::styled(
@@ -569,14 +652,7 @@ impl App {
                     Style::new().fg(Color::Black).bg(Color::Magenta).bold(),
                 ),
                 Span::styled(format!(" {chapter} "), Style::new().bold()),
-                Span::styled(
-                    format!(
-                        "· step {}/{total} · {done} done ({}%)",
-                        self.idx + 1,
-                        done * 100 / total
-                    ),
-                    Style::new().fg(Color::DarkGray),
-                ),
+                Span::styled(status, Style::new().fg(Color::DarkGray)),
             ]),
             header,
         );
@@ -619,14 +695,20 @@ impl App {
         let mut spans = Vec::new();
         match (&self.screen, &self.course.steps[self.idx].kind) {
             (Screen::Contents, _) => {
-                spans.extend(key("↑↓", "move", true));
-                spans.extend(key("enter", "open", true));
+                spans.extend(key("↑↓/jk", "move", true));
+                spans.extend(key("enter", "open / expand", true));
+                spans.extend(key("←→/hl", "collapse / expand", true));
+                spans.extend(key("g/G", "top / bottom", true));
                 spans.extend(key("esc", "back", true));
             }
             (Screen::Step, StepKind::Read { .. }) => {
                 spans.extend(key("↑↓/jk", "scroll", true));
                 spans.extend(key("space/b", "page", true));
-                spans.extend(key("n", "next", self.page_scroll.at_end()));
+                spans.extend(key(
+                    "n",
+                    "next",
+                    self.page_scroll.at_end() || self.is_done(self.idx),
+                ));
                 spans.extend(key("p", "prev", self.idx > 0));
                 spans.extend(key("t", "contents", true));
             }
@@ -682,6 +764,8 @@ impl App {
         let s = self.page_scroll;
         let (pct, hint) = if s.at_end() {
             (100, " end of page · n to continue ")
+        } else if self.is_done(self.idx) {
+            (s.pos * 100 / s.max.max(1), " read before · n to continue ")
         } else {
             (s.pos * 100 / s.max, " scroll to the end to continue ")
         };
@@ -722,7 +806,11 @@ impl App {
             Span::styled("not submitted ", Style::new().fg(Color::DarkGray))
         };
         let focus = |on: bool| Style::new().fg(if on { Color::Cyan } else { Color::DarkGray });
-        let kind = if ex.is_milestone() { "◆ Milestone" } else { "✎ Exercise" };
+        let kind = if ex.is_milestone() {
+            "◆ Milestone"
+        } else {
+            "✎ Exercise"
+        };
         let (label, path) = if self.show_solution {
             ("Solution".to_string(), &ex.solutions[self.file_idx])
         } else {
@@ -796,28 +884,49 @@ impl App {
 
     fn draw_contents(&mut self, f: &mut Frame, area: Rect) {
         let gate = self.gate();
+        let dim = Style::new().fg(Color::DarkGray);
         let items: Vec<ListItem> = self
             .contents_items
             .iter()
-            .enumerate()
-            .map(|(k, item)| match item {
-                // A chapter header is always followed by that chapter's first step.
-                None => {
-                    let first = self.contents_items[k + 1].unwrap_or(0);
-                    let chapter = self.course.steps[first].chapter;
-                    ListItem::new(Line::styled(
-                        self.course.chapters[chapter].clone(),
-                        Style::new().fg(Color::Magenta).bold(),
-                    ))
+            .map(|row| match *row {
+                Row::Chapter(c) => {
+                    let steps: Vec<usize> = self.chapter_steps(c).collect();
+                    let done = steps.iter().filter(|&&i| self.is_done(i)).count();
+                    let left = self.minutes_left(steps.iter().copied());
+                    let total: u32 = steps.iter().map(|&i| self.course.steps[i].minutes).sum();
+                    let arrow = if self.expanded.contains(&c) {
+                        "▾"
+                    } else {
+                        "▸"
+                    };
+                    let time = if left == 0 {
+                        format!("  {done}/{} ✓", steps.len())
+                    } else if left == total {
+                        format!("  {} steps · {}", steps.len(), format_minutes(total))
+                    } else {
+                        format!("  {done}/{} · {} left", steps.len(), format_minutes(left))
+                    };
+                    let color = if left == 0 {
+                        Color::Green
+                    } else {
+                        Color::Magenta
+                    };
+                    ListItem::new(Line::from(vec![
+                        Span::styled(
+                            format!("{arrow} {}", self.course.chapters[c]),
+                            Style::new().fg(color).bold(),
+                        ),
+                        Span::styled(time, dim),
+                    ]))
                 }
-                Some(i) => {
-                    let i = *i;
+                Row::Step(i) => {
                     let step = &self.course.steps[i];
+                    let locked = self.locked_by(gate, i);
                     let (mark, color) = if self.is_done(i) {
                         ("✓", Color::Green)
                     } else if Some(i) == gate {
                         ("▶", Color::Yellow)
-                    } else if !self.locked_by(gate, i) {
+                    } else if !locked {
                         ("·", Color::Reset)
                     } else {
                         ("·", Color::DarkGray)
@@ -827,11 +936,7 @@ impl App {
                         StepKind::Task(t) if t.is_milestone() => "◆",
                         StepKind::Task(_) => "✎",
                     };
-                    let text_style = if !self.locked_by(gate, i) {
-                        Style::new()
-                    } else {
-                        Style::new().fg(Color::DarkGray)
-                    };
+                    let text_style = if locked { dim } else { Style::new() };
                     let here = if i == self.idx {
                         "  ← you are here"
                     } else {
@@ -841,16 +946,25 @@ impl App {
                         Span::styled(format!("   {mark} "), Style::new().fg(color)),
                         Span::raw(format!("{icon} ")),
                         Span::styled(step.title(), text_style),
+                        Span::styled(format!("  {}", format_minutes(step.minutes)), dim),
                         Span::styled(here, Style::new().fg(Color::Cyan)),
                     ]))
                 }
             })
             .collect();
+        let total = self.course.steps.len();
+        let all: u32 = self.course.steps.iter().map(|s| s.minutes).sum();
+        let left = self.minutes_left(0..total);
+        let title = format!(
+            " Contents · {} left of {} in all (rough estimates) ",
+            format_minutes(left),
+            format_minutes(all)
+        );
         let list = List::new(items)
             .block(
                 Block::bordered()
                     .border_type(BorderType::Rounded)
-                    .title(Span::styled(" Contents ", Style::new().bold())),
+                    .title(Span::styled(title, Style::new().bold())),
             )
             .highlight_style(
                 Style::new()
@@ -941,13 +1055,53 @@ mod tests {
     /// Opens the contents and presses Enter on step `i`.
     fn open_from_contents(app: &mut App, i: usize) {
         press(app, 't');
+        app.set_expanded(app.course.steps[i].chapter, true);
         let row = app
             .contents_items
             .iter()
-            .position(|item| *item == Some(i))
+            .position(|item| *item == Row::Step(i))
             .unwrap();
         app.contents.select(Some(row));
         app.on_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
+    }
+
+    #[test]
+    fn contents_start_collapsed() {
+        let mut app = app("collapse");
+        press(&mut app, 't');
+        let chapters = app.course.chapters.len();
+        let here = app.course.steps[app.idx].chapter;
+        let in_here = app.chapter_steps(here).count();
+        assert_eq!(app.contents_items.len(), chapters + in_here);
+        // Enter on a collapsed heading expands it, and again collapses it.
+        let row = app
+            .contents_items
+            .iter()
+            .position(|r| *r == Row::Chapter(5))
+            .unwrap();
+        app.contents.select(Some(row));
+        app.on_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(
+            app.contents_items
+                .contains(&Row::Step(app.chapter_steps(5).next().unwrap()))
+        );
+        assert_eq!(app.selected_row(), Row::Chapter(5));
+        press(&mut app, 'h');
+        assert_eq!(app.contents_items.len(), chapters + in_here);
+        // Every step has an estimate, and the course adds up to something sensible.
+        assert!(app.course.steps.iter().all(|s| s.minutes > 0));
+        println!("{}", screen(&mut app));
+    }
+
+    #[test]
+    fn a_page_read_before_needs_no_scrolling() {
+        let mut app = app("reread");
+        screen(&mut app);
+        press(&mut app, 'n');
+        assert_eq!(app.idx, 0, "an unread page still needs scrolling");
+        app.progress.done.insert(app.course.steps[0].key());
+        press(&mut app, 'n');
+        assert_eq!(app.idx, 1);
     }
 
     #[test]
@@ -979,8 +1133,15 @@ mod tests {
         screen(&mut app);
         press(&mut app, 'G');
         press(&mut app, 'n');
-        assert!(app.idx > task, "landed on {}", app.course.steps[app.idx].key());
-        assert!(matches!(app.course.steps[app.idx].kind, StepKind::Read { .. }));
+        assert!(
+            app.idx > task,
+            "landed on {}",
+            app.course.steps[app.idx].key()
+        );
+        assert!(matches!(
+            app.course.steps[app.idx].kind,
+            StepKind::Read { .. }
+        ));
         assert!(app.message.as_ref().unwrap().0.contains("Skipped"));
         // And p goes back past it, to the lesson.
         press(&mut app, 'p');
@@ -1301,7 +1462,10 @@ mod screenshots {
         key(&mut app, KeyCode::Char('h'));
         render(&mut app, 110, 34);
         let src = std::fs::read_to_string(app.exercise_file().unwrap()).unwrap();
-        let line = src.lines().position(|l| l.contains("matmul_tiled")).unwrap_or(0);
+        let line = src
+            .lines()
+            .position(|l| l.contains("matmul_tiled"))
+            .unwrap_or(0);
         app.source_scroll.pos = line.saturating_sub(2).min(app.source_scroll.max);
         shot(&mut app, "7-milestone");
     }

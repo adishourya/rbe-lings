@@ -107,7 +107,11 @@ impl Task {
 
 pub enum StepKind {
     /// A page to read: a book page or one of our lessons.
-    Read { key: String, file: PathBuf, title: String },
+    Read {
+        key: String,
+        file: PathBuf,
+        title: String,
+    },
     Task(Task),
 }
 
@@ -115,6 +119,8 @@ pub struct Step {
     pub chapter: usize,
     /// Whether the step's chapter is optional: its exercises don't gate later ones.
     pub optional: bool,
+    /// A rough estimate of the time the step takes, in minutes (see `estimate_minutes`).
+    pub minutes: u32,
     pub kind: StepKind,
 }
 
@@ -191,7 +197,10 @@ pub fn summary_pages(book: &Path) -> Result<Vec<(String, String)>> {
 fn lesson_title(file: &Path) -> String {
     fs::read_to_string(file)
         .ok()
-        .and_then(|s| s.lines().find_map(|l| l.strip_prefix("# ").map(str::to_string)))
+        .and_then(|s| {
+            s.lines()
+                .find_map(|l| l.strip_prefix("# ").map(str::to_string))
+        })
         .unwrap_or_else(|| file.display().to_string())
 }
 
@@ -212,9 +221,16 @@ fn load_milestones(root: &Path) -> Result<BTreeMap<String, Task>> {
             let cap = Path::new(CAPSTONE_DIR);
             let task = Task {
                 files: m.files.iter().map(|f| cap.join(f)).collect(),
-                solutions: m.files.iter().map(|f| cap.join("solutions").join(f)).collect(),
+                solutions: m
+                    .files
+                    .iter()
+                    .map(|f| cap.join("solutions").join(f))
+                    .collect(),
                 hint: m.hint.trim().to_string(),
-                check: Check::Milestone { crate_name: m.crate_name, test: m.test },
+                check: Check::Milestone {
+                    crate_name: m.crate_name,
+                    test: m.test,
+                },
                 title: m.title,
                 name: m.name.clone(),
             };
@@ -233,15 +249,17 @@ impl Course {
             &fs::read_to_string(root.join(COURSE_FILE)).context("reading course.toml")?,
         )
         .context("parsing course.toml")?;
-        let info: InfoFile = toml::from_str(
-            &fs::read_to_string(root.join(INFO_FILE)).context("reading info.toml")?,
-        )
-        .context("parsing info.toml")?;
+        let info: InfoFile =
+            toml::from_str(&fs::read_to_string(root.join(INFO_FILE)).context("reading info.toml")?)
+                .context("parsing info.toml")?;
 
         let book = root.join(&course.book);
         let titles: BTreeMap<String, String> = summary_pages(&book)?.into_iter().collect();
-        let exercises: BTreeMap<&str, &InfoExercise> =
-            info.exercises.iter().map(|e| (e.name.as_str(), e)).collect();
+        let exercises: BTreeMap<&str, &InfoExercise> = info
+            .exercises
+            .iter()
+            .map(|e| (e.name.as_str(), e))
+            .collect();
         let milestones = load_milestones(root)?;
 
         let mut chapters = Vec::new();
@@ -293,6 +311,7 @@ impl Course {
                 steps.push(Step {
                     chapter: ci,
                     optional: chapter.optional,
+                    minutes: estimate_minutes(root, &kind),
                     kind,
                 });
             }
@@ -343,7 +362,11 @@ impl Course {
         }
         let lessons = self.root.join(LESSONS_DIR);
         for file in md_files(&lessons) {
-            let rel = file.strip_prefix(&lessons).unwrap_or(&file).to_string_lossy().to_string();
+            let rel = file
+                .strip_prefix(&lessons)
+                .unwrap_or(&file)
+                .to_string_lossy()
+                .to_string();
             if !seen.contains_key(&format!("lesson:{rel}")) {
                 problems.push(format!("lesson {rel} is not in course.toml"));
             }
@@ -351,7 +374,10 @@ impl Course {
         let info: InfoFile = toml::from_str(&fs::read_to_string(self.root.join(INFO_FILE))?)?;
         for ex in info.exercises {
             if !seen.contains_key(&format!("exercise:{}", ex.name)) {
-                problems.push(format!("exercise {} (info.toml) is not in course.toml", ex.name));
+                problems.push(format!(
+                    "exercise {} (info.toml) is not in course.toml",
+                    ex.name
+                ));
             }
         }
         for name in load_milestones(&self.root)?.keys() {
@@ -399,5 +425,64 @@ impl Progress {
     pub fn save(&self, file: &Path) -> Result<()> {
         fs::write(file, toml::to_string(self)?)?;
         Ok(())
+    }
+}
+
+/// A rough time estimate for a step, in minutes, from its size:
+/// - a page or lesson: prose at about 180 words a minute, code at about 6 lines a minute;
+/// - an exercise: 3 minutes plus one for every 4 lines of code above its tests (comments and
+///   blank lines not counted), between 5 and 20;
+/// - a milestone: 20 minutes plus 12 for every `todo!()` left in its files (or `// TODO` in a
+///   CUDA kernel), between 30 and 240.
+pub fn estimate_minutes(root: &Path, kind: &StepKind) -> u32 {
+    let read = |p: &Path| std::fs::read_to_string(p).unwrap_or_default();
+    match kind {
+        StepKind::Read { file, .. } => {
+            let (mut words, mut code_lines, mut in_code) = (0usize, 0usize, false);
+            for line in read(file).lines() {
+                if line.trim_start().starts_with("```") {
+                    in_code = !in_code;
+                } else if in_code {
+                    code_lines += usize::from(!line.trim().is_empty());
+                } else {
+                    words += line.split_whitespace().count();
+                }
+            }
+            ((words as f32 / 180.0 + code_lines as f32 / 6.0).ceil() as u32).max(1)
+        }
+        StepKind::Task(t) => {
+            if t.is_milestone() {
+                let todos: usize = t
+                    .files
+                    .iter()
+                    .map(|f| {
+                        let text = read(&root.join(f));
+                        match f.extension().and_then(|e| e.to_str()) {
+                            Some("cu") => text.matches("// TODO").count(),
+                            _ => text.matches("todo!(").count(),
+                        }
+                    })
+                    .sum();
+                (20 + 12 * todos as u32).clamp(30, 240)
+            } else {
+                let text: String = t.files.iter().map(|f| read(&root.join(f))).collect();
+                let code = text.split("#[cfg(test)]").next().unwrap_or("");
+                let lines = code
+                    .lines()
+                    .map(str::trim)
+                    .filter(|l| !l.is_empty() && !l.starts_with("//"))
+                    .count() as u32;
+                (3 + lines / 4).clamp(5, 20)
+            }
+        }
+    }
+}
+
+/// "~6 min", "~1 h 20 min", "~85 h".
+pub fn format_minutes(m: u32) -> String {
+    match m {
+        0..60 => format!("~{m} min"),
+        60..600 if m % 60 >= 5 => format!("~{} h {} min", m / 60, (m % 60) / 5 * 5),
+        _ => format!("~{} h", (m + 30) / 60),
     }
 }

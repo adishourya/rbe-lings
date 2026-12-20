@@ -5,111 +5,151 @@
 <rect x="0" y="0" width="92.4" height="18" fill="#c084fc"/>
 <text x="0" y="13.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#18181b" font-weight="bold"> rbe-lings </text>
 <text x="92.4" y="13.5" textLength="142.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> 01 · Primitives </text>
-<text x="235.20000000000002" y="13.5" textLength="235.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· step 18/512 · 41 done (8%)</text>
+<text x="235.20000000000002" y="13.5" textLength="520.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· 36/530 · 11% · step ~10 min · chapter done · all ~107 h left</text>
 <text x="0" y="31.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">╭</text>
-<text x="8.4" y="31.5" textLength="84" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> Contents </text>
-<text x="92.4" y="31.5" textLength="831.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">──────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="8.4" y="31.5" textLength="495.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> Contents · ~107 h left of ~114 h in all (rough estimates) </text>
+<text x="504" y="31.5" textLength="420" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">─────────────────────────────────────────────────╮</text>
 <text x="0" y="49.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="49.5" textLength="907.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">00 · Hello World                                                                                            </text>
-<text x="915.6" y="49.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
+<text x="8.4" y="49.5" textLength="352.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80" font-weight="bold">▸ Start here · Rust for Python programmers</text>
+<text x="361.2" y="49.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  18/18 ✓</text>
+<text x="436.8" y="49.5" textLength="487.20000000000005" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                         │</text>
 <text x="0" y="67.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="67.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="67.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Introduction                                                                                         │</text>
+<text x="8.4" y="67.5" textLength="151.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80" font-weight="bold">▸ 00 · Hello World</text>
+<text x="159.6" y="67.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  14/14 ✓</text>
+<text x="235.20000000000002" y="67.5" textLength="688.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                                 │</text>
 <text x="0" y="85.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="85.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="85.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Hello World                                                                                          │</text>
+<text x="8.4" y="85.5" textLength="142.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80" font-weight="bold">▾ 01 · Primitives</text>
+<text x="151.20000000000002" y="85.5" textLength="58.800000000000004" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  7/7 ✓</text>
+<text x="210" y="85.5" textLength="714" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                                    │</text>
 <text x="0" y="103.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
 <text x="8.4" y="103.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="103.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Comments                                                                                             │</text>
+<text x="50.400000000000006" y="103.5" textLength="100.80000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Primitives</text>
+<text x="151.20000000000002" y="103.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  ~6 min</text>
+<text x="218.4" y="103.5" textLength="705.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                                   │</text>
 <text x="0" y="121.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
 <text x="8.4" y="121.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="121.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: hello1                                                                                     │</text>
+<text x="50.400000000000006" y="121.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Literals and operators</text>
+<text x="252" y="121.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  ~5 min</text>
+<text x="319.2" y="121.5" textLength="604.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                       │</text>
 <text x="0" y="139.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
 <text x="8.4" y="139.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="139.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Formatted print                                                                                      │</text>
+<text x="50.400000000000006" y="139.5" textLength="176.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: literals1</text>
+<text x="226.8" y="139.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  ~6 min</text>
+<text x="294" y="139.5" textLength="630" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                          │</text>
 <text x="0" y="157.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="157.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="157.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: print1                                                                                     │</text>
+<rect x="8.4" y="144" width="42" height="18" fill="#52525b"/>
+<text x="8.4" y="157.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80" font-weight="bold">   ✓ </text>
+<rect x="50.400000000000006" y="144" width="67.2" height="18" fill="#52525b"/>
+<text x="50.400000000000006" y="157.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold">≡ Tuples</text>
+<rect x="117.60000000000001" y="144" width="75.60000000000001" height="18" fill="#52525b"/>
+<text x="117.60000000000001" y="157.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-weight="bold">  ~10 min</text>
+<rect x="193.20000000000002" y="144" width="134.4" height="18" fill="#52525b"/>
+<text x="193.20000000000002" y="157.5" textLength="134.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold">  ← you are here</text>
+<rect x="327.6" y="144" width="588" height="18" fill="#52525b"/>
+<text x="915.6" y="157.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
 <text x="0" y="175.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
 <text x="8.4" y="175.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="175.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Debug                                                                                                │</text>
+<text x="50.400000000000006" y="175.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: tuples1</text>
+<text x="210" y="175.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  ~6 min</text>
+<text x="277.2" y="175.5" textLength="646.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                            │</text>
 <text x="0" y="193.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
 <text x="8.4" y="193.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="193.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: debug1                                                                                     │</text>
+<text x="50.400000000000006" y="193.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Arrays and Slices</text>
+<text x="210" y="193.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  ~9 min</text>
+<text x="277.2" y="193.5" textLength="646.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                            │</text>
 <text x="0" y="211.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
 <text x="8.4" y="211.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="211.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Display                                                                                              │</text>
+<text x="50.400000000000006" y="211.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: arrays1</text>
+<text x="210" y="211.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  ~6 min</text>
+<text x="277.2" y="211.5" textLength="646.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                            │</text>
 <text x="0" y="229.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="229.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="229.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: display1                                                                                   │</text>
+<text x="8.4" y="229.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80" font-weight="bold">▸ 02 · Custom Types</text>
+<text x="168" y="229.5" textLength="75.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  12/12 ✓</text>
+<text x="243.60000000000002" y="229.5" textLength="680.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                                │</text>
 <text x="0" y="247.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="247.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="247.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Testcase: List                                                                                       │</text>
+<text x="8.4" y="247.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 03 · Variable Bindings</text>
+<text x="210" y="247.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  8/9 · ~5 min left</text>
+<text x="369.6" y="247.5" textLength="554.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                 │</text>
 <text x="0" y="265.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="265.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="265.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: list1                                                                                      │</text>
+<text x="8.4" y="265.5" textLength="100.80000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 04 · Types</text>
+<text x="109.2" y="265.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  9 steps · ~52 min</text>
+<text x="268.8" y="265.5" textLength="655.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                             │</text>
 <text x="0" y="283.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="283.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="283.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Formatting                                                                                           │</text>
+<text x="8.4" y="283.5" textLength="142.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 05 · Conversion</text>
+<text x="151.20000000000002" y="283.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  7 steps · ~49 min</text>
+<text x="310.8" y="283.5" textLength="613.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                        │</text>
 <text x="0" y="301.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="301.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="301.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: fmt1                                                                                       │</text>
+<text x="8.4" y="301.5" textLength="184.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 06 · Flow of Control</text>
+<text x="193.20000000000002" y="301.5" textLength="142.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  37 steps · ~4 h</text>
+<text x="336" y="301.5" textLength="588" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                     │</text>
 <text x="0" y="319.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="319.5" textLength="907.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">01 · Primitives                                                                                             </text>
-<text x="915.6" y="319.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
+<text x="8.4" y="319.5" textLength="134.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 07 · Functions</text>
+<text x="142.8" y="319.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  23 steps · ~2 h 55 min</text>
+<text x="344.40000000000003" y="319.5" textLength="579.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                    │</text>
 <text x="0" y="337.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="337.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="337.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Primitives                                                                                           │</text>
+<text x="8.4" y="337.5" textLength="117.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 08 · Modules</text>
+<text x="126" y="337.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  11 steps · ~1 h 40 min</text>
+<text x="327.6" y="337.5" textLength="596.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                      │</text>
 <text x="0" y="355.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="355.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="355.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Literals and operators                                                                               │</text>
+<text x="8.4" y="355.5" textLength="193.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 09 · Crates and Cargo</text>
+<text x="201.60000000000002" y="355.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  13 steps · ~1 h 10 min</text>
+<text x="403.20000000000005" y="355.5" textLength="520.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                             │</text>
 <text x="0" y="373.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="373.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="373.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: literals1                                                                                  │</text>
+<text x="8.4" y="373.5" textLength="142.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 10 · Attributes</text>
+<text x="151.20000000000002" y="373.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  10 steps · ~54 min</text>
+<text x="319.2" y="373.5" textLength="604.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                       │</text>
 <text x="0" y="391.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<rect x="8.4" y="378" width="42" height="18" fill="#52525b"/>
-<text x="8.4" y="391.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80" font-weight="bold">   ✓ </text>
-<rect x="50.400000000000006" y="378" width="67.2" height="18" fill="#52525b"/>
-<text x="50.400000000000006" y="391.5" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold">≡ Tuples</text>
-<rect x="117.60000000000001" y="378" width="134.4" height="18" fill="#52525b"/>
-<text x="117.60000000000001" y="391.5" textLength="134.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold">  ← you are here</text>
-<rect x="252" y="378" width="663.6" height="18" fill="#52525b"/>
-<text x="915.6" y="391.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
+<text x="8.4" y="391.5" textLength="126" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 11 · Generics</text>
+<text x="134.4" y="391.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  26 steps · ~3 h 10 min</text>
+<text x="336" y="391.5" textLength="588" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                     │</text>
 <text x="0" y="409.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="409.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="409.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: tuples1                                                                                    │</text>
+<text x="8.4" y="409.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 12 · Scoping Rules</text>
+<text x="176.4" y="409.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  37 steps · ~4 h 35 min</text>
+<text x="378" y="409.5" textLength="546" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                │</text>
 <text x="0" y="427.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="427.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="427.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Arrays and Slices                                                                                    │</text>
+<text x="8.4" y="427.5" textLength="109.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 13 · Traits</text>
+<text x="117.60000000000001" y="427.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  20 steps · ~3 h 10 min</text>
+<text x="319.2" y="427.5" textLength="604.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                       │</text>
 <text x="0" y="445.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="445.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="445.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: arrays1                                                                                    │</text>
+<text x="8.4" y="445.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 14 · macro_rules!</text>
+<text x="168" y="445.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  15 steps · ~1 h 20 min</text>
+<text x="369.6" y="445.5" textLength="554.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                 │</text>
 <text x="0" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="463.5" textLength="907.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">02 · Custom Types                                                                                           </text>
-<text x="915.6" y="463.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
+<text x="8.4" y="463.5" textLength="176.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 15 · Error Handling</text>
+<text x="184.8" y="463.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  38 steps · ~4 h 45 min</text>
+<text x="386.40000000000003" y="463.5" textLength="537.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                               │</text>
 <text x="0" y="481.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="481.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="481.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Custom Types                                                                                         │</text>
+<text x="8.4" y="481.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 16 · Std Library Types</text>
+<text x="210" y="481.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  26 steps · ~3 h 35 min</text>
+<text x="411.6" y="481.5" textLength="512.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                            │</text>
 <text x="0" y="499.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="499.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="499.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Structures                                                                                           │</text>
+<text x="8.4" y="499.5" textLength="126" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 17 · Std Misc</text>
+<text x="134.4" y="499.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  30 steps · ~3 h 40 min</text>
+<text x="336" y="499.5" textLength="588" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                     │</text>
 <text x="0" y="517.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="517.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="517.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: structs1                                                                                   │</text>
+<text x="8.4" y="517.5" textLength="117.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 18 · Testing</text>
+<text x="126" y="517.5" textLength="193.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  8 steps · ~1 h 15 min</text>
+<text x="319.2" y="517.5" textLength="604.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                                       │</text>
 <text x="0" y="535.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="535.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="535.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">≡ Enums                                                                                                │</text>
+<text x="8.4" y="535.5" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 19 · Unsafe Operations</text>
+<text x="210" y="535.5" textLength="193.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  4 steps · ~1 h 25 min</text>
+<text x="403.20000000000005" y="535.5" textLength="520.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                             │</text>
 <text x="0" y="553.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">│</text>
-<text x="8.4" y="553.5" textLength="42" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#4ade80">   ✓ </text>
-<text x="50.400000000000006" y="553.5" textLength="873.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">✎ Exercise: enums1                                                                                     │</text>
+<text x="8.4" y="553.5" textLength="243.60000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#c084fc" font-weight="bold">▸ 20 · Compatibility and Meta</text>
+<text x="252" y="553.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">  7 steps · ~40 min</text>
+<text x="411.6" y="553.5" textLength="512.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">                                                            │</text>
 <text x="0" y="571.5" textLength="924" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8">╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
-<text x="0" y="607.5" textLength="25.200000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> ↑↓</text>
-<text x="25.200000000000003" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> move </text>
-<text x="75.60000000000001" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> enter</text>
-<text x="126" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> open </text>
-<text x="176.4" y="607.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> esc</text>
-<text x="210" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> back </text>
-<text x="260.40000000000003" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> q</text>
-<text x="277.2" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> quit </text>
+<text x="0" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> ↑↓/jk</text>
+<text x="50.400000000000006" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> move </text>
+<text x="100.80000000000001" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> enter</text>
+<text x="151.20000000000002" y="607.5" textLength="126" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> open / expand </text>
+<text x="277.2" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> ←→/hl</text>
+<text x="327.6" y="607.5" textLength="159.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> collapse / expand </text>
+<text x="487.20000000000005" y="607.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> g/G</text>
+<text x="520.8000000000001" y="607.5" textLength="117.60000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> top / bottom </text>
+<text x="638.4" y="607.5" textLength="33.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> esc</text>
+<text x="672" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> back </text>
+<text x="722.4" y="607.5" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> q</text>
+<text x="739.2" y="607.5" textLength="50.400000000000006" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#a1a1aa"> quit </text>
 </g>
 </svg>

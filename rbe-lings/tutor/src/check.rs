@@ -72,7 +72,11 @@ fn check_milestone(workspace: &Path, crate_name: &str, test: &str) -> CheckResul
         return CheckResult { ok: false, output };
     }
     let run = cargo(workspace, &["test", "-p", crate_name, "--test", test]);
-    let text = if run.stdout.is_empty() { run.all() } else { run.stdout };
+    let text = if run.stdout.is_empty() {
+        run.all()
+    } else {
+        run.stdout
+    };
     section(&mut output, &format!("milestone tests ({test})"), &text);
     if !run.ok {
         return CheckResult { ok: false, output };
@@ -84,7 +88,10 @@ fn check_milestone(workspace: &Path, crate_name: &str, test: &str) -> CheckResul
             return CheckResult { ok: false, output };
         }
     }
-    CheckResult { ok: true, output: format!("✓ Milestone passed.\n\n{output}") }
+    CheckResult {
+        ok: true,
+        output: format!("✓ Milestone passed.\n\n{output}"),
+    }
 }
 
 /// Build, test, clippy, run. Output shows what matters for the stage that failed (or, on

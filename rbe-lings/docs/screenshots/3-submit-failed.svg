@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="92.4" height="18" fill="#c084fc"/>
 <text x="0" y="13.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#18181b" font-weight="bold"> rbe-lings </text>
 <text x="92.4" y="13.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> 12 · Scoping Rules </text>
-<text x="260.40000000000003" y="13.5" textLength="235.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· step 193/512 · 0 done (0%)</text>
+<text x="260.40000000000003" y="13.5" textLength="613.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· 211/530 · 0% · step ~9 min · chapter ~4 h 35 min left · all ~114 h left</text>
 <text x="0" y="31.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">╭</text>
 <text x="8.4" y="31.5" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b" font-weight="bold"> ✎ Exercise borrow3 </text>
 <text x="176.4" y="31.5" textLength="268.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">exercises/12_scoping/borrow3.rs </text>

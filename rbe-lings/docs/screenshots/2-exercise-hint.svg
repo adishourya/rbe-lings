@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="92.4" height="18" fill="#c084fc"/>
 <text x="0" y="13.5" textLength="92.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#18181b" font-weight="bold"> rbe-lings </text>
 <text x="92.4" y="13.5" textLength="151.20000000000002" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d4d4d8" font-weight="bold"> 00 · Hello World </text>
-<text x="243.60000000000002" y="13.5" textLength="226.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· step 14/512 · 0 done (0%)</text>
+<text x="243.60000000000002" y="13.5" textLength="604.8000000000001" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">· 32/530 · 0% · step ~9 min · chapter ~1 h 35 min left · all ~114 h left</text>
 <text x="0" y="31.5" textLength="8.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee">╭</text>
 <text x="8.4" y="31.5" textLength="142.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#22d3ee" font-weight="bold"> ✎ Exercise fmt1 </text>
 <text x="151.20000000000002" y="31.5" textLength="344.40000000000003" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#52525b">exercises/00_hello/fmt1.rs not submitted </text>
