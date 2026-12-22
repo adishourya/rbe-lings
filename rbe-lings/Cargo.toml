@@ -474,6 +474,8 @@ bin = [
   { name = "primer_strings1_sol", path = "solutions/primer/primer_strings1.rs" },
   { name = "primer_option1", path = "exercises/primer/primer_option1.rs" },
   { name = "primer_option1_sol", path = "solutions/primer/primer_option1.rs" },
+  { name = "struct_or_enum1", path = "exercises/02_custom_types/struct_or_enum1.rs" },
+  { name = "struct_or_enum1_sol", path = "solutions/02_custom_types/struct_or_enum1.rs" },
 ]
 
 [package]

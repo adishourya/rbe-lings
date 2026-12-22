@@ -1,5 +1,20 @@
 # How a GPU runs code
 
+**This chapter is optional and needs an NVIDIA GPU.** It repeats the last chapter's exercises in
+CUDA, NVIDIA's own system, which gives you lower-level control. Without an NVIDIA card you've already
+finished the course: nothing here is needed for anything else.
+
+If you've done the last chapter, most of this is new words for things you know:
+
+| wgpu / WGSL | CUDA |
+| --- | --- |
+| invocation | thread |
+| workgroup | block |
+| dispatch | launch (of a grid) |
+| `var<workgroup>` | `__shared__` |
+| `workgroupBarrier()` | `__syncthreads()` |
+| queue | stream |
+
 A CPU core is built to run *one* thread as fast as possible: deep pipelines, branch prediction,
 big caches, out-of-order execution. A GPU spends its transistors the other way: thousands of
 simple lanes that each run slowly, but all at once. An RTX 4070 Laptop GPU has 36 *streaming

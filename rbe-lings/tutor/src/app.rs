@@ -1,7 +1,7 @@
 //! The tutor's state machine: read a page → try the exercise → submit → next.
 
 use crate::check::{self, CheckResult};
-use crate::course::{Course, Progress, StepKind, format_minutes};
+use crate::course::{Course, Progress, StepKind, format_minutes, split_note};
 use crate::markdown;
 use crate::reset;
 use ratatui::Frame;
@@ -209,9 +209,18 @@ impl App {
         self.confirm_reset = false;
         self.file_idx = 0;
         match &self.course.steps[idx].kind {
-            StepKind::Read { file, .. } => {
+            StepKind::Read { file, note, .. } => {
                 self.page = match std::fs::read_to_string(file) {
-                    Ok(md) => markdown::render(&md),
+                    Ok(md) => {
+                        let note = note
+                            .as_ref()
+                            .and_then(|n| std::fs::read_to_string(n).ok())
+                            .unwrap_or_default();
+                        match split_note(&note) {
+                            Some((before, after)) => markdown::render_with_note(&md, before, after),
+                            None => markdown::render(&md),
+                        }
+                    }
                     Err(e) => vec![Line::from(format!(
                         "⚠ rbe couldn't read {}: {e}",
                         file.display()
@@ -1002,6 +1011,7 @@ fn colour_output(text: &str) -> Vec<Line<'static>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::course::Check;
     use ratatui::Terminal;
     use ratatui::backend::TestBackend;
     use ratatui::crossterm::event::KeyEvent;
@@ -1260,6 +1270,66 @@ mod tests {
     }
 
     #[test]
+    fn tables_line_up_and_fit() {
+        let md = "| a | long heading |\n| --- | --- |\n| `code` | x |\n| b | y |\n";
+        let text: Vec<String> = markdown::render(md).iter().map(|l| l.to_string()).collect();
+        assert_eq!(
+            text,
+            [
+                "a    │ long heading",
+                "─────┼─────────────",
+                "code │ x",
+                "b    │ y"
+            ]
+        );
+        // The rule under a heading row is as wide as the table: it must fit on a page.
+        let mut app = app("tables");
+        for i in 0..app.course.steps.len() {
+            if matches!(app.course.steps[i].kind, StepKind::Read { .. }) {
+                app.enter(i);
+                for l in app.page.iter().filter(|l| l.to_string().contains("─┼─")) {
+                    let key = app.course.steps[i].key();
+                    assert!(l.width() <= READ_WIDTH as usize - 4, "{key}: {}", l.width());
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn notes_wrap_the_book_page() {
+        let mut app = app("notes");
+        let enums = step_key(&app, "read:custom_types/enum.md");
+        app.enter(enums);
+        let text: Vec<String> = app.page.iter().map(|l| l.to_string()).collect();
+        let find = |s: &str| {
+            text.iter()
+                .position(|l| l.contains(s))
+                .unwrap_or_else(|| panic!("no {s:?} in the page"))
+        };
+        let idea = find("Before you read");
+        let book = find("━━ Rust by Example ━━");
+        let page = find("enum WebEvent");
+        let why = find("When to use it, C, and why");
+        assert!(idea < book && book < page && page < why);
+        assert!(!text.iter().any(|l| l.contains("<!--")));
+        // A page without a note is shown as it always was.
+        let plain = step_key(&app, "read:hello/comment.md");
+        app.enter(plain);
+        assert!(!app.page.iter().any(|l| l.to_string().contains("━━")));
+    }
+
+    #[test]
+    fn only_the_cuda_chapter_needs_an_nvidia_gpu() {
+        let app = app("any-hardware");
+        for step in &app.course.steps {
+            if let StepKind::Task(t) = &step.kind {
+                let cuda = matches!(&t.check, Check::Milestone { crate_name, .. } if crate_name == "rbe-gpu");
+                assert!(!cuda || step.optional, "{} must be optional", t.name);
+            }
+        }
+    }
+
+    #[test]
     fn markdown_hides_mdbook_lines_and_numbers_links() {
         let md = "# T\n\nSee [the docs](https://x.y) and [again](https://x.y).\n\n```rust,editable\n# fn hidden() {}\nfn main() {}\n```\n";
         let text: Vec<String> = markdown::render(md).iter().map(|l| l.to_string()).collect();
@@ -1451,7 +1521,7 @@ mod screenshots {
         key(&mut app, KeyCode::Esc);
         app.screen = Screen::Step;
 
-        // 6. A lesson of our own (chapters 21-28), on a code example.
+        // 6. A lesson of our own (chapters 21-30), on a code example.
         app.enter(step(&app, "lesson:22_unsafe_memory/06_myvec.md"));
         render(&mut app, 110, 34);
         app.page_scroll.pos = 20.min(app.page_scroll.max);

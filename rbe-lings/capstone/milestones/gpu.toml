@@ -1,4 +1,5 @@
-title = "28 · Capstone: GPU Kernels with CUDA"
+title = "30 · Optional: The Same in CUDA (NVIDIA only)"
+optional = true
 
 [[milestone]]
 name = "gpu_m1"
@@ -7,7 +8,7 @@ crate = "rbe-gpu"
 dir = "gpu"
 test = "m1_memory"
 files = ["gpu/src/device.rs", "gpu/src/tensor.rs"]
-lessons = ["lessons/28_gpu/01_gpu_model.md", "lessons/28_gpu/02_context_memory.md"]
+lessons = ["lessons/30_cuda/01_gpu_model.md", "lessons/30_cuda/02_context_memory.md"]
 hint = """If the tests say CUDA is not available, read capstone/gpu/README.md first (setup).
 `Gpu::new`: `check_cuda()?`, then `CudaContext::new(0)?` and `ctx.default_stream()`.
 `from_host` compares `data.len()` with `numel(shape)` before `gpu.stream().clone_htod(data)?`;
@@ -21,7 +22,7 @@ crate = "rbe-gpu"
 dir = "gpu"
 test = "m2_elementwise"
 files = ["gpu/kernels/elementwise.cu", "gpu/src/ops.rs", "gpu/src/device.rs"]
-lessons = ["lessons/28_gpu/03_kernels.md"]
+lessons = ["lessons/30_cuda/03_kernels.md"]
 hint = """Kernel: `unsigned int i = blockIdx.x * blockDim.x + threadIdx.x; if (i < n) out[i] = ...;`
 `compile`: options `vec![format!("--gpu-architecture=compute_{major}{minor}")]`, then `load_module`.
 Launch: `let mut l = gpu.stream().launch_builder(&f); l.arg(a.data()).arg(out.data_mut()).arg(&n);`
@@ -35,7 +36,7 @@ crate = "rbe-gpu"
 dir = "gpu"
 test = "m3_reduce"
 files = ["gpu/kernels/reduce.cu", "gpu/src/reduce.rs"]
-lessons = ["lessons/28_gpu/04_reduction.md"]
+lessons = ["lessons/30_cuda/04_reduction.md"]
 hint = """Load `cache[tid] = i < n ? x[i] : 0.0f`, sync, then halve `stride` from blockDim.x / 2,
 with `__syncthreads()` *outside* the `if (tid < stride)`. Thread 0 writes `partial[blockIdx.x]`.
 On the host, set `shared_mem_bytes: REDUCE_BLOCK * 4` and loop: launch on the latest partials
@@ -49,7 +50,7 @@ crate = "rbe-gpu"
 dir = "gpu"
 test = "m4_matmul_naive"
 files = ["gpu/kernels/matmul.cu", "gpu/src/matmul.rs"]
-lessons = ["lessons/28_gpu/05_matmul.md"]
+lessons = ["lessons/30_cuda/05_matmul.md"]
 hint = """Shapes: `match (a.shape(), b.shape()) { (&[m, k], &[k2, n]) if k == k2 => ..., _ => Err(..) }`.
 Grid `(n.div_ceil(TILE), m.div_ceil(TILE), 1)`, block `(TILE, TILE, 1)`: x is the column, y the row.
 In the kernel, a[row][p] is `a[row * k + p]` and b[p][col] is `b[p * n + col]`.
@@ -63,7 +64,7 @@ crate = "rbe-gpu"
 dir = "gpu"
 test = "m5_matmul_tiled"
 files = ["gpu/kernels/matmul.cu", "gpu/src/matmul.rs"]
-lessons = ["lessons/28_gpu/06_tiling.md"]
+lessons = ["lessons/30_cuda/06_tiling.md"]
 hint = """Per step t: `as[ty][tx] = (row < m && t*TILE+tx < k) ? a[row*k + t*TILE+tx] : 0`, and the
 same for `bs[ty][tx]` from b[t*TILE+ty][col]; sync; `acc += as[ty][p] * bs[p][tx]` for p < TILE;
 sync again. No early return: only the final store checks `row < m && col < n`.
@@ -77,7 +78,7 @@ crate = "rbe-gpu"
 dir = "gpu"
 test = "m6_backend"
 files = ["gpu/src/backend.rs"]
-lessons = ["lessons/28_gpu/07_backends.md"]
+lessons = ["lessons/30_cuda/07_backends.md"]
 hint = """`Cuda`'s methods are one-liners: `ops::add(&self.gpu, a, b)`, `matmul::matmul_tiled(..)`, ...
 `Cpu` uses iterators: `a.data.iter().zip(&b.data).map(|(x, y)| x + y).collect()`, and returns
 `GpuError::Shape` for the same bad shapes as the GPU functions (reuse the slice-pattern match).
@@ -90,7 +91,7 @@ crate = "rbe-gpu"
 dir = "gpu"
 test = "m7_interop"
 files = ["gpu/src/interop.rs"]
-lessons = ["lessons/28_gpu/08_interop.md"]
+lessons = ["lessons/30_cuda/08_interop.md"]
 hint = """A view's buffer isn't in logical order: `t.as_slice()` is `Some` only when it is.
 Otherwise upload `t.to_vec()`, which walks the strides. Either way, keep `t.shape()`.
 `to_tensor`: `Tensor::from_vec(self.to_host(), self.shape())`.

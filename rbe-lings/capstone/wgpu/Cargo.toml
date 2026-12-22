@@ -1,0 +1,20 @@
+[package]
+name = "rbe-wgpu"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# One API over Vulkan (Linux, Windows, Android), Metal (macOS) and Direct3D 12 (Windows).
+wgpu = "31"
+# Views `&[f32]` as `&[u8]`, and back, without copying.
+bytemuck = "1"
+# Waits for a future without an async runtime: wgpu's setup calls are async.
+pollster = "0.4"
+
+# Milestone 5 moves rbe-tensor tensors to and from the GPU.
+rbe-tensor = { path = "../tensor" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Used to find the Vulkan loader outside the library path (src/vulkan_lib.rs); wgpu uses it too.
+libloading = "0.8"

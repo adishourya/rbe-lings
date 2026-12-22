@@ -10,6 +10,10 @@ use std::path::{Path, PathBuf};
 const COURSE_FILE: &str = "course.toml";
 const INFO_FILE: &str = "info.toml";
 const LESSONS_DIR: &str = "lessons";
+/// Our notes around book pages: `notes/<page>` goes with the book's `<page>`.
+const NOTES_DIR: &str = "notes";
+/// The line in a note where the book page goes.
+const NOTE_PAGE_MARK: &str = "<!-- page -->";
 const CAPSTONE_DIR: &str = "capstone";
 pub const PROGRESS_FILE: &str = ".rbe-progress.toml";
 
@@ -110,6 +114,9 @@ pub enum StepKind {
     Read {
         key: String,
         file: PathBuf,
+        /// Our note on a book page, if there is one: why the idea exists, when to use it, and how
+        /// it compares with C.
+        note: Option<PathBuf>,
         title: String,
     },
     Task(Task),
@@ -271,6 +278,7 @@ impl Course {
                     (Some(path), None, None, None) => StepKind::Read {
                         key: format!("read:{path}"),
                         file: book.join(path),
+                        note: Some(root.join(NOTES_DIR).join(path)).filter(|n| n.is_file()),
                         title: titles.get(path).cloned().unwrap_or_else(|| path.clone()),
                     },
                     (None, Some(path), None, None) => {
@@ -279,6 +287,7 @@ impl Course {
                             key: format!("lesson:{path}"),
                             title: lesson_title(&file),
                             file,
+                            note: None,
                         }
                     }
                     (None, None, Some(name), None) => {
@@ -371,6 +380,20 @@ impl Course {
                 problems.push(format!("lesson {rel} is not in course.toml"));
             }
         }
+        let notes = self.root.join(NOTES_DIR);
+        for file in md_files(&notes) {
+            let rel = file
+                .strip_prefix(&notes)
+                .unwrap_or(&file)
+                .to_string_lossy()
+                .to_string();
+            if !seen.contains_key(&format!("read:{rel}")) {
+                problems.push(format!("note {rel} has no book page in course.toml"));
+            }
+            if split_note(&fs::read_to_string(&file)?).is_none() {
+                problems.push(format!("note {rel} has no `{NOTE_PAGE_MARK}` line"));
+            }
+        }
         let info: InfoFile = toml::from_str(&fs::read_to_string(self.root.join(INFO_FILE))?)?;
         for ex in info.exercises {
             if !seen.contains_key(&format!("exercise:{}", ex.name)) {
@@ -387,6 +410,12 @@ impl Course {
         }
         Ok(problems)
     }
+}
+
+/// A note's two halves: what to show before the book page, and after it.
+pub fn split_note(note: &str) -> Option<(&str, &str)> {
+    note.split_once(NOTE_PAGE_MARK)
+        .map(|(before, after)| (before.trim(), after.trim()))
 }
 
 fn md_files(dir: &Path) -> Vec<PathBuf> {
@@ -429,17 +458,18 @@ impl Progress {
 }
 
 /// A rough time estimate for a step, in minutes, from its size:
-/// - a page or lesson: prose at about 180 words a minute, code at about 6 lines a minute;
+/// - a page (with our note on it) or lesson: prose at about 180 words a minute, code at about 6 lines a minute;
 /// - an exercise: 3 minutes plus one for every 4 lines of code above its tests (comments and
 ///   blank lines not counted), between 5 and 20;
 /// - a milestone: 20 minutes plus 12 for every `todo!()` left in its files (or `// TODO` in a
-///   CUDA kernel), between 30 and 240.
+///   GPU kernel), between 30 and 240.
 pub fn estimate_minutes(root: &Path, kind: &StepKind) -> u32 {
     let read = |p: &Path| std::fs::read_to_string(p).unwrap_or_default();
     match kind {
-        StepKind::Read { file, .. } => {
+        StepKind::Read { file, note, .. } => {
+            let text = read(file) + "\n" + &note.as_deref().map(read).unwrap_or_default();
             let (mut words, mut code_lines, mut in_code) = (0usize, 0usize, false);
-            for line in read(file).lines() {
+            for line in text.lines() {
                 if line.trim_start().starts_with("```") {
                     in_code = !in_code;
                 } else if in_code {
@@ -458,7 +488,7 @@ pub fn estimate_minutes(root: &Path, kind: &StepKind) -> u32 {
                     .map(|f| {
                         let text = read(&root.join(f));
                         match f.extension().and_then(|e| e.to_str()) {
-                            Some("cu") => text.matches("// TODO").count(),
+                            Some("cu" | "wgsl") => text.matches("// TODO").count(),
                             _ => text.matches("todo!(").count(),
                         }
                     })

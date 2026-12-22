@@ -1,0 +1,44 @@
+title = "28 · Capstone: Parallel Programming on Any CPU"
+
+[[milestone]]
+name = "par_m1"
+title = "Split the work: a parallel map"
+crate = "rbe-parallel"
+dir = "parallel"
+test = "m1_map"
+files = ["parallel/src/map.rs"]
+lessons = ["lessons/28_parallel/01_why_parallel.md", "lessons/28_parallel/02_split_the_work.md"]
+hint = """`thread::scope(|s| for chunk in items.chunks_mut(len) { s.spawn(move || ...); })`.
+Write `let f = &f;` first, so each `move` closure copies the reference instead of taking `f`.
+For `par_map`, collect the handles into a `Vec` *before* joining any: iterators are lazy, so
+`.map(spawn).map(join)` starts one thread, waits for it, then starts the next.
+https://doc.rust-lang.org/std/thread/fn.scope.html"""
+
+[[milestone]]
+name = "par_m2"
+title = "Many threads, one answer: reduce"
+crate = "rbe-parallel"
+dir = "parallel"
+test = "m2_reduce"
+files = ["parallel/src/reduce.rs"]
+lessons = ["lessons/28_parallel/03_reduce.md"]
+hint = """Each thread does `let mut acc = identity();`, calls `fold(&mut acc, item)` in a loop and returns
+`acc`; the caller joins them in order and calls `combine(&mut total, part)`.
+`let (identity, fold) = (&identity, &fold);` first lets the `move` closures share them.
+Shared histogram: `let shared = &counts;`, then `shared[p as usize].fetch_add(1, Ordering::Relaxed)`,
+and after the scope `counts.map(AtomicU64::into_inner)`.
+https://doc.rust-lang.org/std/sync/atomic/type.AtomicU64.html"""
+
+[[milestone]]
+name = "par_m3"
+title = "Uneven work: draw the Mandelbrot set"
+crate = "rbe-parallel"
+dir = "parallel"
+test = "m3_dynamic"
+files = ["parallel/src/dynamic.rs"]
+lessons = ["lessons/28_parallel/04_uneven_work.md"]
+hint = """The worker: `loop { let job = next.fetch_add(1, Relaxed); if job >= jobs { return done; } ... }`.
+It only borrows `next` and `f`, so the closure is `Copy` and every thread can run it: `s.spawn(worker)`.
+Join, collect all the `(job, result)` pairs, `sort_unstable_by_key(|&(job, _)| job)`, drop the job.
+To see the picture: `cargo test --release -p rbe-parallel --test m3_dynamic -- --nocapture`
+https://doc.rust-lang.org/std/sync/atomic/type.AtomicUsize.html"""

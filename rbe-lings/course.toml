@@ -68,6 +68,7 @@ steps = [
   { exercise = "structs1" },
   { read = "custom_types/enum.md" },  # Enums
   { exercise = "enums1" },
+  { exercise = "struct_or_enum1" },
   { read = "custom_types/enum/enum_use.md" },  # use
   { read = "custom_types/enum/c_like.md" },  # C-like
   { exercise = "enums2" },
@@ -667,21 +668,50 @@ steps = [
 ]
 
 [[chapter]]
-title = "28 · Capstone: GPU Kernels with CUDA"
+title = "28 · Capstone: Parallel Programming on Any CPU"
 steps = [
-  { lesson = "28_gpu/01_gpu_model.md" },
-  { lesson = "28_gpu/02_context_memory.md" },
+  { lesson = "28_parallel/01_why_parallel.md" },
+  { lesson = "28_parallel/02_split_the_work.md" },
+  { milestone = "par_m1" },
+  { lesson = "28_parallel/03_reduce.md" },
+  { milestone = "par_m2" },
+  { lesson = "28_parallel/04_uneven_work.md" },
+  { milestone = "par_m3" },
+]
+
+[[chapter]]
+title = "29 · Capstone: GPU Kernels on Any GPU"
+steps = [
+  { lesson = "29_any_gpu/01_any_gpu.md" },
+  { lesson = "29_any_gpu/02_buffers.md" },
+  { milestone = "wgpu_m1" },
+  { lesson = "29_any_gpu/03_kernels.md" },
+  { milestone = "wgpu_m2" },
+  { lesson = "29_any_gpu/04_reduction.md" },
+  { milestone = "wgpu_m3" },
+  { lesson = "29_any_gpu/05_matmul.md" },
+  { milestone = "wgpu_m4" },
+  { lesson = "29_any_gpu/06_your_tensors.md" },
+  { milestone = "wgpu_m5" },
+]
+
+[[chapter]]
+title = "30 · Optional: The Same in CUDA (NVIDIA only)"
+optional = true
+steps = [
+  { lesson = "30_cuda/01_gpu_model.md" },
+  { lesson = "30_cuda/02_context_memory.md" },
   { milestone = "gpu_m1" },
-  { lesson = "28_gpu/03_kernels.md" },
+  { lesson = "30_cuda/03_kernels.md" },
   { milestone = "gpu_m2" },
-  { lesson = "28_gpu/04_reduction.md" },
+  { lesson = "30_cuda/04_reduction.md" },
   { milestone = "gpu_m3" },
-  { lesson = "28_gpu/05_matmul.md" },
+  { lesson = "30_cuda/05_matmul.md" },
   { milestone = "gpu_m4" },
-  { lesson = "28_gpu/06_tiling.md" },
+  { lesson = "30_cuda/06_tiling.md" },
   { milestone = "gpu_m5" },
-  { lesson = "28_gpu/07_backends.md" },
+  { lesson = "30_cuda/07_backends.md" },
   { milestone = "gpu_m6" },
-  { lesson = "28_gpu/08_interop.md" },
+  { lesson = "30_cuda/08_interop.md" },
   { milestone = "gpu_m7" },
 ]

@@ -14,6 +14,34 @@ pub fn render(md: &str) -> Vec<Line<'static>> {
     r.finish()
 }
 
+/// A book page between the two halves of our note on it. A coloured rule marks each half, so it's
+/// clear which words are the book's and which are the course's.
+pub fn render_with_note(page: &str, before: &str, after: &str) -> Vec<Line<'static>> {
+    let rule = |title: &str| {
+        Line::from(Span::styled(
+            format!("━━ {title} ━━"),
+            Style::new().fg(Color::Magenta).bold(),
+        ))
+    };
+    let mut lines = Vec::new();
+    for (title, md) in [
+        ("Before you read: the idea", before),
+        ("Rust by Example", page),
+        ("When to use it, C, and why Rust does it this way", after),
+    ] {
+        if md.is_empty() {
+            continue;
+        }
+        if !lines.is_empty() {
+            lines.push(Line::default());
+        }
+        lines.push(rule(title));
+        lines.push(Line::default());
+        lines.extend(render(md));
+    }
+    lines
+}
+
 /// Highlighted, line-numbered Rust source (for exercise files).
 pub fn source(code: &str) -> Vec<Line<'static>> {
     let mut hl = RustHighlighter::default();
@@ -45,6 +73,8 @@ struct Renderer {
     code: Option<(String, String)>,
     links: Vec<String>,
     open_links: Vec<String>,
+    /// The rows of the table being read, each a list of cells.
+    table: Vec<Vec<Line<'static>>>,
 }
 
 impl Renderer {
@@ -123,6 +153,40 @@ impl Renderer {
         }
         self.lines.push(Line::from(Span::styled("╰─", frame)));
         self.lines.push(Line::default());
+    }
+
+    /// Writes out the finished table with its columns lined up, and a rule under the heading row.
+    fn table(&mut self) {
+        let rows = std::mem::take(&mut self.table);
+        let columns = rows.iter().map(Vec::len).max().unwrap_or(0);
+        let widths: Vec<usize> = (0..columns)
+            .map(|c| {
+                let cells = rows.iter().filter_map(|r| r.get(c));
+                cells.map(Line::width).max().unwrap_or(0)
+            })
+            .collect();
+        for (i, row) in rows.into_iter().enumerate() {
+            let mut spans = Vec::new();
+            for (c, (cell, width)) in row.into_iter().zip(&widths).enumerate() {
+                if c > 0 {
+                    spans.push(Span::styled(" │ ", dim()));
+                }
+                let pad = width - cell.width();
+                spans.extend(cell.spans.into_iter().map(|s| match i {
+                    0 => s.patch_style(Style::new().add_modifier(Modifier::BOLD)),
+                    _ => s,
+                }));
+                if c + 1 < columns {
+                    spans.push(Span::raw(" ".repeat(pad)));
+                }
+            }
+            self.lines.push(Line::from(spans));
+            if i == 0 {
+                let rule: Vec<String> = widths.iter().map(|w| "─".repeat(*w)).collect();
+                self.lines
+                    .push(Line::from(Span::styled(rule.join("─┼─"), dim())));
+            }
+        }
     }
 
     fn event(&mut self, event: Event) {
@@ -225,7 +289,7 @@ impl Renderer {
                 self.text("[image: ");
                 self.open_links.push(dest_url.to_string());
             }
-            Tag::TableCell => self.text("│ "),
+            Tag::TableHead | Tag::TableRow => self.table.push(Vec::new()),
             _ => {}
         }
     }
@@ -277,9 +341,14 @@ impl Renderer {
                 };
                 self.spans.push(Span::styled(format!("[{n}]"), dim()));
             }
-            TagEnd::TableHead | TagEnd::TableRow => self.flush(),
+            TagEnd::TableCell => {
+                let cell = Line::from(std::mem::take(&mut self.spans));
+                if let Some(row) = self.table.last_mut() {
+                    row.push(cell);
+                }
+            }
             TagEnd::Table => {
-                self.flush();
+                self.table();
                 self.blank();
             }
             _ => {}

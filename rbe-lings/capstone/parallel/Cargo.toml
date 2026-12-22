@@ -1,0 +1,9 @@
+[package]
+name = "rbe-parallel"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+# No dependencies on purpose: everything here is `std::thread` and `std::sync::atomic`, so it runs
+# on any computer.
+[dependencies]

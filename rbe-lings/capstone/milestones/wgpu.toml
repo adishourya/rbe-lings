@@ -1,0 +1,70 @@
+title = "29 · Capstone: GPU Kernels on Any GPU"
+
+[[milestone]]
+name = "wgpu_m1"
+title = "Open your GPU and use its memory"
+crate = "rbe-wgpu"
+dir = "wgpu"
+test = "m1_buffers"
+files = ["wgpu/src/device.rs", "wgpu/src/tensor.rs"]
+lessons = ["lessons/29_any_gpu/01_any_gpu.md", "lessons/29_any_gpu/02_buffers.md"]
+hint = """If the tests say there's no usable GPU, read capstone/wgpu/README.md first.
+In `device.rs` do only `Gpu::new` for now; `dispatch` is the next milestone. `block_on` the
+`request_device(&DeviceDescriptor { required_limits: adapter.limits(), ..Default::default() })`.
+`to_host`: staging buffer, copy, submit, `map_async`, `gpu.synchronize()`, then
+`bytemuck::cast_slice::<u8, f32>(&bytes)[..self.len()].to_vec()`.
+https://docs.rs/wgpu/latest/wgpu/struct.Buffer.html#mapping-buffers"""
+
+[[milestone]]
+name = "wgpu_m2"
+title = "First kernels: add, scale, relu"
+crate = "rbe-wgpu"
+dir = "wgpu"
+test = "m2_elementwise"
+files = ["wgpu/shaders/binary.wgsl", "wgpu/shaders/unary.wgsl", "wgpu/src/device.rs", "wgpu/src/ops.rs"]
+lessons = ["lessons/29_any_gpu/03_kernels.md"]
+hint = """Kernel: `let i = id.x; if i < params.n { out[i] = a[i] + b[i]; }`.
+`dispatch`: the compute pass borrows the encoder, so put it in its own `{ }` block; then
+`self.queue.submit([encoder.finish()])`. `groups_1d` is `n.div_ceil(GROUP)` plus `check_groups`.
+`scale` passes `alpha.to_bits()` as the second param.
+https://docs.rs/wgpu/latest/wgpu/struct.ComputePass.html"""
+
+[[milestone]]
+name = "wgpu_m3"
+title = "A parallel sum: tree reduction on the GPU"
+crate = "rbe-wgpu"
+dir = "wgpu"
+test = "m3_reduce"
+files = ["wgpu/shaders/reduce.wgsl", "wgpu/src/reduce.rs"]
+lessons = ["lessons/29_any_gpu/04_reduction.md"]
+hint = """`for (var stride = SIZE / 2; stride > 0; stride /= 2) { if me < stride { ... } workgroupBarrier(); }`
+with the barrier *outside* the `if`. Invocation 0 writes `out[group.x] = cache[0]`.
+In Rust, write a helper for one pass (n values in, `n.div_ceil(GROUP)` out) and call it until the
+result has one element.
+https://www.w3.org/TR/WGSL/#sync-builtin-functions"""
+
+[[milestone]]
+name = "wgpu_m4"
+title = "Matrix multiplication, naive and tiled"
+crate = "rbe-wgpu"
+dir = "wgpu"
+test = "m4_matmul"
+files = ["wgpu/shaders/matmul.wgsl", "wgpu/src/matmul.rs"]
+lessons = ["lessons/29_any_gpu/05_matmul.md"]
+hint = """Shapes: `match (a.shape(), b.shape()) { (&[m, k], &[k2, n]) if k == k2 => ..., _ => Err(..) }`.
+Workgroups: `[n.div_ceil(TILE), m.div_ceil(TILE), 1]`: x is the column, y the row.
+Tiled: `a_tile[ty][tx]` is a[row][start + tx], `b_tile[ty][tx]` is b[start + ty][col], 0 outside.
+Barrier, `acc += a_tile[ty][p] * b_tile[p][tx]`, barrier. Only the final store checks the bounds.
+https://www.w3.org/TR/WGSL/#address-spaces-workgroup"""
+
+[[milestone]]
+name = "wgpu_m5"
+title = "Your tensors on your GPU"
+crate = "rbe-wgpu"
+dir = "wgpu"
+test = "m5_interop"
+files = ["wgpu/src/interop.rs"]
+lessons = ["lessons/29_any_gpu/06_your_tensors.md"]
+hint = """A view's buffer isn't in logical order: `t.as_slice()` is `Some` only when it is.
+Otherwise upload `t.to_vec()`, which walks the strides. Either way, keep `t.shape()`.
+`to_tensor`: `Tensor::from_vec(self.to_host(gpu), self.shape())`."""

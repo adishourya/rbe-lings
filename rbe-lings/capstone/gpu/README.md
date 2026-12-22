@@ -1,6 +1,7 @@
 # rbe-gpu: GPU kernels with CUDA
 
-Part 4 of the capstone. You write CUDA C kernels (`kernels/*.cu`, compiled at run time by NVRTC)
+Part 6 of the capstone, and optional: it needs an NVIDIA GPU. The same exercises for any GPU are in
+[`capstone/wgpu`](../wgpu/README.md). You write CUDA C kernels (`kernels/*.cu`, compiled at run time by NVRTC)
 and the Rust host code that launches them through [cudarc](https://docs.rs/cudarc).
 
 | Milestone | Test | You edit |

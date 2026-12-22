@@ -66,7 +66,7 @@ call `contiguous()` first (free when they already are).
 
 The next step, which you can try once the test passes, is *blocking* (tiling): compute the
 product in tiles of, say, 64 × 64 so the working set fits in L1/L2. Fast BLAS libraries go much
-further, with hand-written kernels per CPU; part 4 moves the same problem to a GPU.
+further, with hand-written kernels per CPU; the GPU chapters move the same problem to a GPU.
 
 ## 3. In parallel with rayon
 

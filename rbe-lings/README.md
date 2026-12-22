@@ -3,7 +3,8 @@
 A terminal course through [Rust by Example](https://doc.rust-lang.org/rust-by-example/) (RBE):
 read every page of the book in the terminal, and after each one, solve a small exercise on it
 before moving on. Then four chapters beyond the book, and a capstone where you build an allocator,
-a tensor library, autograd and CUDA kernels from scratch. Exercises use the [rustlings](https://github.com/rust-lang/rustlings) format,
+a tensor library, autograd, multi-threaded code and GPU kernels from scratch. It all runs on any
+computer; only an optional last chapter needs an NVIDIA GPU. Exercises use the [rustlings](https://github.com/rust-lang/rustlings) format,
 so `rustlings dev check` can validate them.
 
 ## Setup
@@ -20,7 +21,9 @@ toolchain, so the exercises behave the same on every machine.
 `rbe` walks you through the course in order:
 
 1. **Read**: the RBE page (or, from chapter 21 on, a lesson of this course) is rendered in the
-   terminal. Scroll to the end, then `n` moves on.
+   terminal. Pages that introduce a new idea come with our own notes: the idea in plain words before
+   the page, and after it when to use it (a struct or an enum?), how C does it, and why Rust's
+   authors chose something else. Scroll to the end, then `n` moves on.
 2. **Try the exercise** that practises that page: `e` opens it in `$VISUAL`/`$EDITOR` (or edit it
    in another window; `rbe` notices the change).
 3. **Submit** with `s`: `rbe` builds the exercise, runs its tests, runs clippy and runs the
@@ -53,12 +56,17 @@ starts over.
 | Start here (optional) | Rust for Python programmers: the quirks the book takes for granted (expressions and `;`, loops, `::` and `use`, macros, `String` vs `&str`, traits, `Option`/`Result`, ownership), each next to its Python equivalent |
 | I · Rust by Example | 00 hello · 01 primitives · 02 custom types · 03 variable bindings · 04 types · 05 conversion · 06 flow control · 07 functions & closures · 08 modules · 09 crates & cargo · 10 attributes · 11 generics · 12 scoping (ownership, borrowing, lifetimes) · 13 traits · 14 `macro_rules!` · 15 error handling · 16 std types · 17 std misc · 18 testing · 19 unsafe · 20 compatibility & meta |
 | II · Beyond the book | 21 smart pointers & concurrency · 22 unsafe & raw memory · 23 advanced traits & types · 24 async & proc macros |
-| III · Capstone (`capstone/`) | `alloc` (arena and free-list allocators, `GlobalAlloc`) → `tensor` (strided tensors on that allocator) → `autograd` → `gpu` (CUDA backend via cudarc) |
+| III · Capstone (`capstone/`) | `alloc` (arena and free-list allocators, `GlobalAlloc`) → `tensor` (strided tensors on that allocator) → `autograd` → `parallel` (CPU threads, std only) → `wgpu` (GPU kernels for any GPU, or none) → `gpu` (optional: the same in CUDA) |
 
-All of it is written: 197 book pages and 74 lessons, 237 exercises and 22 capstone milestones.
+All of it is written: 197 book pages (77 with notes) and 84 lessons, 238 exercises and 30 capstone milestones.
 
-The GPU part needs an NVIDIA GPU, its driver, and NVRTC (CUDA's runtime compiler). The crate
-finds both in the usual places on its own; see [capstone/gpu/README.md](capstone/gpu/README.md).
+## Hardware
+
+| Chapter | Runs on |
+|---------|---------|
+| 28 parallel programming | any CPU |
+| 29 GPU kernels | NVIDIA, AMD, Intel, Apple and other GPUs, through Vulkan, Metal or Direct3D 12. Without a GPU, a software driver runs the kernels on the CPU. On Linux that may need a package: see [capstone/wgpu/README.md](capstone/wgpu/README.md) |
+| 30 CUDA (optional) | NVIDIA GPUs only, with the driver and NVRTC: see [capstone/gpu/README.md](capstone/gpu/README.md) |
 
 ## Layout
 
@@ -66,11 +74,12 @@ finds both in the usual places on its own; see [capstone/gpu/README.md](capstone
 course.toml         the course: every book page and lesson in order, each exercise or milestone
                     after the page it practises
 info.toml           exercise metadata and hints (rustlings format)
-lessons/NN_topic    our own reading pages for chapters 21-28 (markdown)
+lessons/NN_topic    our own reading pages for the primer and chapters 21-30 (markdown)
+notes/              our notes on book pages, same paths as in the book's src/
 exercises/NN_topic  what the learner edits; README.md in each dir links the pages
 solutions/NN_topic  reference solutions, same file names
 Cargo.toml          bin list, generated: don't edit by hand (its [dependencies] are kept)
-capstone/           cargo workspace: alloc, tensor, tensor-derive, autograd, gpu
+capstone/           cargo workspace: alloc, tensor, tensor-derive, autograd, parallel, wgpu, gpu
   milestones/*.toml one file per part: each milestone's crate, test file, files, lessons, hint
   solutions/        reference versions of every file a milestone edits
 tools/              validate and merge new exercises, lessons and milestones
@@ -98,6 +107,14 @@ For a single exercise:
    that every exercise fails before it's solved and every solution passes
    `cargo clippy --profile test -- -D warnings`.
 
+## Adding notes to a book page
+
+Write `notes/<page>.md`, with the same path as the page in `../src`. Whatever comes before the line
+`<!-- page -->` is shown above the book page, and the rest below it. Above: the idea in a few
+sentences, without Rust the reader doesn't know yet. Below: when to use it, how C does it (and Python
+where that helps), and why Rust differs. The book's own files stay as they are. `rbe verify` checks
+that every note belongs to a page.
+
 ## Adding capstone milestones
 
 Write the crate's starting files (compiling, with `todo!()` where the learner works), a test file
@@ -106,7 +123,7 @@ entry in `capstone/milestones/<part>.toml`. Then:
 
 ```sh
 python3 tools/validate_capstone.py capstone/milestones/<part>.toml   # start fails, solutions pass
-python3 tools/add_capstone.py capstone/milestones/{alloc,tensor,autograd,gpu}.toml
+python3 tools/add_capstone.py capstone/milestones/{alloc,tensor,autograd,parallel,wgpu,gpu}.toml
 rbe verify
 ```
 

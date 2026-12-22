@@ -2170,3 +2170,13 @@ hint = """
 `menu.get(item).copied().unwrap_or(0)` is `d.get(k, 0)`.
 In `combo`, add `?` after both `get`s: then `pa` and `pb` are plain `&u32`s.
 https://doc.rust-lang.org/rust-by-example/error/option_unwrap/question_mark.html"""
+
+[[exercises]]
+name = "struct_or_enum1"
+dir = "02_custom_types"
+hint = """
+"And" is a struct, "or" is an enum. A variant with named fields: `OnItsWay { courier: String, days_left: u32 },`.
+In the `match`, `State::OnItsWay { courier, days_left } => format!(...)` gives you both fields.
+`if let State::OnItsWay { days_left, .. } = &mut parcel.state { ... }`: `..` skips the courier.
+`saturating_sub(1)` stops at 0, where `- 1` would panic.
+https://doc.rust-lang.org/rust-by-example/custom_types/enum.html"""

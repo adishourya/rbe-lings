@@ -4,7 +4,7 @@ In this part of the capstone you build `rbe-tensor`, a small n-dimensional array
 spirit of NumPy's `ndarray` or PyTorch's `Tensor`. Over six milestones it grows from "a `Vec`
 with a shape" to views that never copy, broadcasting arithmetic, reductions, a parallel matrix
 multiply and a derive macro. Part 3 builds automatic differentiation on top of it, and the GPU
-part moves its matmul to CUDA.
+chapters run its matmul on your graphics hardware.
 
 1. `tensor/src/tensor.rs`: the memory layout (shape, strides, offset), indexing.
 2. `tensor/src/view.rs`: zero-copy views over a shared `Arc<[T]>` buffer.
