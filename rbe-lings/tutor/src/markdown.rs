@@ -1,6 +1,7 @@
 //! Rendering a Rust by Example page (CommonMark plus mdbook code-block flags) to terminal lines.
 
 use crate::highlight::RustHighlighter;
+use crate::theme;
 use pulldown_cmark::{CodeBlockKind, Event, HeadingLevel, Options, Parser, Tag, TagEnd};
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
@@ -20,7 +21,7 @@ pub fn render_with_note(page: &str, before: &str, after: &str) -> Vec<Line<'stat
     let rule = |title: &str| {
         Line::from(Span::styled(
             format!("━━ {title} ━━"),
-            Style::new().fg(Color::Magenta).bold(),
+            Style::new().fg(theme::accent()).bold(),
         ))
     };
     let mut lines = Vec::new();
@@ -45,7 +46,7 @@ pub fn render_with_note(page: &str, before: &str, after: &str) -> Vec<Line<'stat
 /// Highlighted, line-numbered Rust source (for exercise files).
 pub fn source(code: &str) -> Vec<Line<'static>> {
     let mut hl = RustHighlighter::default();
-    let gutter = Style::new().fg(Color::DarkGray);
+    let gutter = Style::new().fg(theme::dim());
     code.lines()
         .enumerate()
         .map(|(i, l)| {
@@ -57,7 +58,41 @@ pub fn source(code: &str) -> Vec<Line<'static>> {
 }
 
 fn dim() -> Style {
-    Style::new().fg(Color::DarkGray)
+    Style::new().fg(theme::dim())
+}
+
+/// The text of a box is this wide at most: a page is 96 wide, less the bar.
+const BOX_WIDTH: usize = 92;
+
+/// Breaks a line between words.
+fn wrap(spans: Vec<Span<'static>>, width: usize) -> Vec<Vec<Span<'static>>> {
+    let mut lines = vec![Vec::new()];
+    let mut used = 0;
+    // A word may consist of several spans, like `code` followed by a full stop.
+    let mut word: Vec<Span<'static>> = Vec::new();
+    let mut place = |word: &mut Vec<Span<'static>>, used: &mut usize| {
+        let len: usize = word.iter().map(Span::width).sum();
+        let text: usize = word
+            .iter()
+            .map(|s| Span::raw(s.content.trim_end()).width())
+            .sum();
+        if *used > 0 && *used + text > width {
+            lines.push(Vec::new());
+            *used = 0;
+        }
+        *used += len;
+        lines.last_mut().unwrap().append(word);
+    };
+    for span in spans {
+        for piece in span.content.split_inclusive(' ') {
+            word.push(Span::styled(piece.to_string(), span.style));
+            if piece.ends_with(' ') {
+                place(&mut word, &mut used);
+            }
+        }
+    }
+    place(&mut word, &mut used);
+    lines
 }
 
 #[derive(Default)]
@@ -69,6 +104,8 @@ struct Renderer {
     lists: Vec<Option<u64>>,
     pending_bullet: Option<String>,
     quote_depth: usize,
+    /// A box (`> **Curious?** ...`) has its own colour, by its first words.
+    quote_color: Option<Color>,
     /// `Some((lang, buffer))` while inside a code block.
     code: Option<(String, String)>,
     links: Vec<String>,
@@ -89,11 +126,11 @@ impl Renderer {
         if self.quote_depth > 0 {
             prefix.push(Span::styled(
                 "▎ ".repeat(self.quote_depth),
-                Style::new().fg(Color::Blue),
+                Style::new().fg(self.quote_color.unwrap_or(theme::cool())),
             ));
         }
         if let Some(bullet) = self.pending_bullet.take() {
-            prefix.push(Span::styled(bullet, Style::new().fg(Color::Yellow)));
+            prefix.push(Span::styled(bullet, Style::new().fg(theme::gold())));
         } else if !self.lists.is_empty() {
             prefix.push(Span::raw("  ".repeat(self.lists.len())));
         }
@@ -102,6 +139,15 @@ impl Renderer {
 
     fn flush(&mut self) {
         if self.spans.is_empty() && self.pending_bullet.is_none() {
+            return;
+        }
+        if self.quote_depth > 0 {
+            // Wrapped here, so that every line of a box gets its bar.
+            for spans in wrap(std::mem::take(&mut self.spans), BOX_WIDTH) {
+                let mut line = self.prefix();
+                line.extend(spans);
+                self.lines.push(Line::from(line));
+            }
             return;
         }
         let mut spans = self.prefix();
@@ -116,6 +162,19 @@ impl Renderer {
     }
 
     fn text(&mut self, text: &str) {
+        if self.quote_depth > 0 && self.spans.is_empty() && self.quote_color.is_none() {
+            self.quote_color = match text {
+                "Curious?" => Some(theme::gold()),
+                "Footgun" => Some(theme::bad()),
+                "In C" | "In Python" => Some(theme::info()),
+                _ => None,
+            };
+            if let Some(color) = self.quote_color {
+                let style = Style::new().fg(color).bold();
+                self.spans.push(Span::styled(text.to_string(), style));
+                return;
+            }
+        }
         let style = self.style();
         self.spans.push(Span::styled(text.to_string(), style));
     }
@@ -127,24 +186,34 @@ impl Renderer {
             .filter(|f| !f.is_empty())
             .collect();
         let is_rust = flags.first().is_none_or(|f| *f == "rust");
+        let is_c = flags.first() == Some(&"c");
         let mut label = flags.first().copied().unwrap_or("code").to_string();
+        if is_c {
+            label = "C".into();
+        }
         if flags.contains(&"compile_fail") {
             label.push_str(" · does not compile (on purpose)");
         } else if flags.contains(&"should_panic") {
             label.push_str(" · panics (on purpose)");
+        } else if flags.contains(&"wrong") {
+            label.push_str(" · compiles, but it's wrong");
         }
-        let frame = dim();
+        let frame = if flags.contains(&"wrong") {
+            Style::new().fg(theme::bad())
+        } else {
+            dim()
+        };
         self.lines
             .push(Line::from(Span::styled(format!("╭─ {label}"), frame)));
-        let mut hl = RustHighlighter::default();
+        let mut hl = RustHighlighter::for_language(is_c);
         for line in code.lines() {
             // mdbook hides Rust lines starting with `# ` (boilerplate around an example).
             let trimmed = line.trim_start();
-            if is_rust && (trimmed == "#" || trimmed.starts_with("# ")) {
+            if (is_rust || is_c) && (trimmed == "#" || trimmed.starts_with("# ")) {
                 continue;
             }
             let mut spans = vec![Span::styled("│ ", frame)];
-            if is_rust {
+            if is_rust || is_c {
                 spans.extend(hl.line(line));
             } else {
                 spans.push(Span::styled(line.to_string(), Style::new().fg(Color::Gray)));
@@ -206,7 +275,7 @@ impl Renderer {
             Event::End(tag) => self.end(tag),
             Event::Text(t) => self.text(&t),
             Event::Code(t) => {
-                let style = self.style().patch(Style::new().fg(Color::Yellow));
+                let style = self.style().patch(Style::new().fg(theme::gold()));
                 self.spans.push(Span::styled(t.to_string(), style));
             }
             Event::SoftBreak => self.text(" "),
@@ -234,10 +303,10 @@ impl Renderer {
                 self.blank();
                 let style = match level {
                     HeadingLevel::H1 => Style::new()
-                        .fg(Color::Magenta)
+                        .fg(theme::accent())
                         .add_modifier(Modifier::BOLD | Modifier::UNDERLINED),
-                    HeadingLevel::H2 => Style::new().fg(Color::Cyan).add_modifier(Modifier::BOLD),
-                    _ => Style::new().fg(Color::Blue).add_modifier(Modifier::BOLD),
+                    HeadingLevel::H2 => Style::new().fg(theme::info()).add_modifier(Modifier::BOLD),
+                    _ => Style::new().fg(theme::cool()).add_modifier(Modifier::BOLD),
                 };
                 self.styles.push(style);
             }
@@ -280,7 +349,7 @@ impl Renderer {
             Tag::Link { dest_url, .. } => {
                 self.styles.push(
                     Style::new()
-                        .fg(Color::LightBlue)
+                        .fg(theme::cool())
                         .add_modifier(Modifier::UNDERLINED),
                 );
                 self.open_links.push(dest_url.to_string());
@@ -311,6 +380,7 @@ impl Renderer {
                 self.flush();
                 self.quote_depth = self.quote_depth.saturating_sub(1);
                 if self.quote_depth == 0 {
+                    self.quote_color = None;
                     self.blank();
                 }
             }
@@ -374,5 +444,35 @@ impl Renderer {
             self.lines.pop();
         }
         self.lines
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn c_programs_are_marked_and_hide_their_includes() {
+        let shown: Vec<String> = render("```c,wrong,quiet\nint x;\n# #include <stdio.h>\n```\n")
+            .iter()
+            .map(|l| l.to_string())
+            .collect();
+        assert_eq!(shown[0], "╭─ C · compiles, but it's wrong");
+        assert_eq!(shown[1], "│ int x;");
+        assert_eq!(shown[2], "╰─");
+    }
+
+    #[test]
+    fn every_line_of_a_box_has_its_bar() {
+        let md = format!(
+            "> **Curious?** {}`code`, and more.\n",
+            "some words ".repeat(20)
+        );
+        let lines = render(&md);
+        assert!(lines.len() > 1);
+        for line in &lines {
+            assert!(line.to_string().starts_with("▎ "), "{line}");
+            assert!(line.width() <= BOX_WIDTH + 2, "{line}");
+        }
     }
 }

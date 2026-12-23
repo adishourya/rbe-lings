@@ -1,5 +1,5 @@
 Three things that Python calls "a list" are separate in Rust: an **array** `[i32; 5]` has a fixed
-length known while compiling, a **`Vec`** can grow (chapter 16), and a **slice** `&[i32]` is a view
+length known while compiling, a **`Vec`** can grow (chapter 7), and a **slice** `&[i32]` is a view
 of some elements of either.
 
 <!-- page -->

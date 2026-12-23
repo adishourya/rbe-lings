@@ -55,9 +55,39 @@ struct InfoFile {
 struct InfoExercise {
     name: String,
     dir: Option<String>,
+    /// The files of an exercise that has several, in the directory named after it. The first one
+    /// is the crate root.
+    #[serde(default)]
+    files: Vec<String>,
+    /// The exercise is a package of its own: where its Cargo.toml is, in that directory.
+    package: Option<String>,
     #[serde(default = "yes")]
     test: bool,
+    /// The tests are in `checks/`, out of the learner's sight: tests aren't taught yet.
+    #[serde(default)]
+    hidden_tests: bool,
     hint: String,
+    #[serde(flatten)]
+    rules: Rules,
+}
+
+/// What an exercise asks for besides building and running without a panic. Before
+/// tests are taught, exercises are checked by what they print.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Rules {
+    /// Must be in the code (comments don't count), as often as it's listed.
+    pub require: Vec<String>,
+    /// Must not be in the code.
+    pub forbid: Vec<String>,
+    /// The program must print this.
+    pub expect: Option<String>,
+    /// The program must not print this.
+    pub avoid: Option<String>,
+    /// `expect` is an answer: don't show it.
+    pub quiz: bool,
+    /// What to say when `require`, `forbid` or `avoid` isn't met.
+    pub rule: Option<String>,
 }
 
 fn yes() -> bool {
@@ -85,7 +115,9 @@ struct MilestoneDef {
 #[derive(Clone)]
 pub enum Check {
     /// A single-file exercise: a bin of the exercises package.
-    Exercise { test: bool },
+    Exercise { test: bool, hidden: bool },
+    /// An exercise that's a whole package, with its own Cargo.toml in this directory.
+    Package { dir: PathBuf },
     /// A capstone milestone: a test file of a crate in the capstone workspace.
     Milestone { crate_name: String, test: String },
 }
@@ -101,6 +133,7 @@ pub struct Task {
     pub solutions: Vec<PathBuf>,
     pub hint: String,
     pub check: Check,
+    pub rules: Rules,
 }
 
 impl Task {
@@ -206,7 +239,7 @@ fn lesson_title(file: &Path) -> String {
         .ok()
         .and_then(|s| {
             s.lines()
-                .find_map(|l| l.strip_prefix("# ").map(str::to_string))
+                .find_map(|l| l.strip_prefix("# ").map(|t| t.replace('`', "")))
         })
         .unwrap_or_else(|| file.display().to_string())
 }
@@ -238,6 +271,7 @@ fn load_milestones(root: &Path) -> Result<BTreeMap<String, Task>> {
                     crate_name: m.crate_name,
                     test: m.test,
                 },
+                rules: Rules::default(),
                 title: m.title,
                 name: m.name.clone(),
             };
@@ -294,17 +328,36 @@ impl Course {
                         let ex = exercises.get(name.as_str()).with_context(|| {
                             format!("course.toml names exercise `{name}`, which info.toml lacks")
                         })?;
-                        let rel = match &ex.dir {
-                            Some(dir) => PathBuf::from(dir).join(format!("{name}.rs")),
-                            None => PathBuf::from(format!("{name}.rs")),
+                        let dir = PathBuf::from(ex.dir.as_deref().unwrap_or(""));
+                        let files: Vec<PathBuf> = if ex.files.is_empty() {
+                            vec![dir.join(format!("{name}.rs"))]
+                        } else {
+                            ex.files.iter().map(|f| dir.join(name).join(f)).collect()
                         };
+                        let under =
+                            |top: &str| files.iter().map(|f| Path::new(top).join(f)).collect();
                         StepKind::Task(Task {
                             name: name.clone(),
                             title: name.clone(),
-                            files: vec![Path::new("exercises").join(&rel)],
-                            solutions: vec![Path::new("solutions").join(&rel)],
+                            files: under("exercises"),
+                            solutions: under("solutions"),
                             hint: ex.hint.trim().to_string(),
-                            check: Check::Exercise { test: ex.test },
+                            check: match &ex.package {
+                                Some(sub) => Check::Package {
+                                    // `components` drops the `.` of a package at the top.
+                                    dir: Path::new("exercises")
+                                        .join(&dir)
+                                        .join(name)
+                                        .join(sub)
+                                        .components()
+                                        .collect(),
+                                },
+                                None => Check::Exercise {
+                                    test: ex.test,
+                                    hidden: ex.hidden_tests,
+                                },
+                            },
+                            rules: ex.rules.clone(),
                         })
                     }
                     (None, None, None, Some(name)) => {
@@ -434,7 +487,7 @@ fn md_files(dir: &Path) -> Vec<PathBuf> {
     out
 }
 
-#[derive(Serialize, Deserialize, Default)]
+#[derive(Clone, Serialize, Deserialize, Default)]
 pub struct Progress {
     /// Key of the step the learner was on.
     pub at: Option<String>,

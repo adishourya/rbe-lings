@@ -11,7 +11,7 @@
 use std::cell::RefCell;
 
 // Treat `Noisy` as given. (`&RefCell<...>` lets many values append to one `Vec`; `'a` is a
-// lifetime, which this chapter explains in a few pages, and `RefCell` comes in chapter 21.)
+// lifetime, which this chapter explains in a few pages, and `RefCell` comes in chapter 14.)
 struct Noisy<'a> {
     name: &'static str,
     log: &'a RefCell<Vec<&'static str>>,

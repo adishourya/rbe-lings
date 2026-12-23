@@ -1,6 +1,6 @@
 # What `unsafe` promises
 
-Chapter 19 showed *what* needs `unsafe`: dereferencing raw pointers, calling `unsafe fn`s,
+Chapter 16 showed *what* needs `unsafe`: dereferencing raw pointers, calling `unsafe fn`s,
 reading unions, accessing `static mut`, implementing `unsafe trait`s. This chapter is about what
 you are *promising* when you write it, because from here on you'll build data structures that
 the compiler can't check for you.

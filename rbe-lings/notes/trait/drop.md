@@ -1,5 +1,5 @@
 `Drop` lets you say what has to happen when a value goes: close a file, return a connection. It's
-the "cleaning up by itself" of chapter 12, seen from the inside.
+the "cleaning up by itself" of chapter 4, seen from the inside.
 
 <!-- page -->
 

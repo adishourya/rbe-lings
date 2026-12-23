@@ -1,0 +1,6 @@
+# Nothing to change here. The package is called "shop", so that's the name of the library.
+
+[package]
+name = "shop"
+version = "0.1.0"
+edition = "2024"

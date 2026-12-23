@@ -9,7 +9,7 @@ Rarely, and you can safely skip it on a first reading. Two real uses:
 
 - **Labels.** `Length<Metres>` and `Length<Feet>`: both only a number, but you can't add them
   together. That's on the next page.
-- **Raw pointers.** If you build your own `Vec` (chapter 22), it tells the compiler that you own the
+- **Raw pointers.** If you build your own `Vec` (chapter 18), it tells the compiler that you own the
   elements behind the pointer.
 
 ### Why Rust does it this way

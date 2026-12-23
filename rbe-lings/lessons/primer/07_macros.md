@@ -56,7 +56,7 @@ names like `{x}` only work for plain variables; for `{self.x}` or `{a + b}` writ
 - `todo!()`: "not written yet"; panics if reached. Many exercises start with it.
 - `write!(f, ...)`: like `format!`, but writes into `f`. You'll use it for `Display`.
 
-## Writing one (chapter 14) is pattern matching on code
+## Writing one (chapter 16) is pattern matching on code
 
 Writing macros looks daunting, but a `macro_rules!` macro is a `match` whose patterns match
 *code* instead of values:
@@ -83,7 +83,7 @@ fn main() {
 
 `$x:expr` means "match one expression and call it `$x`". The arm on the right is the code
 that gets pasted in. `$(...),+` means "one or more, separated by commas". That is most of it.
-Until chapter 14, just remember: `!` = macro, and you call it like a function.
+Until chapter 16, just remember: `!` = macro, and you call it like a function.
 
 ## Where the book covers this
 

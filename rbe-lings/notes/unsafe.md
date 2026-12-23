@@ -18,4 +18,4 @@ extra carefully, with a safe outside. If something goes wrong in memory, you onl
 there.
 
 A common misunderstanding: `unsafe` doesn't switch anything off. The borrow checker keeps working.
-You only get a few extra powers, such as following a raw pointer. Chapter 22 goes into this.
+You only get a few extra powers, such as following a raw pointer. Chapter 18 goes into this.

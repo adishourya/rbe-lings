@@ -1,6 +1,6 @@
 # rbe-tensor
 
-Part 2 of the capstone (chapter 26 in the tutor): an n-dimensional strided tensor library.
+Part 2 of the capstone (chapter 22 in the tutor): an n-dimensional strided tensor library.
 `rbe-tensor-derive` (in `../tensor-derive`) holds its `#[derive(Dims)]` proc macro.
 
 | milestone | you edit | test |

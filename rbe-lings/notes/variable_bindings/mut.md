@@ -27,4 +27,4 @@ when reading, you only need to keep an eye on the few that are marked.
 
 There's a deeper reason. In Rust, whether something may change is tied to who else can see it.
 `&mut` means "I may change this, and nobody else is looking at it right now". The whole of
-borrowing, in chapter 12, is built on that.
+borrowing, in chapter 4, is built on that.

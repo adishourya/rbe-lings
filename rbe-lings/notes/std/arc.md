@@ -8,7 +8,7 @@ threads do it at the same time.
 - `Rc` within one thread.
 - `Arc` when threads share it. To change it as well: `Arc<Mutex<T>>`.
 - Neither, if the threads finish before your function does. `thread::scope` lets them simply borrow
-  (chapter 21).
+  (chapter 17).
 
 ### Why are there two?
 

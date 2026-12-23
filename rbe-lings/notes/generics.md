@@ -33,4 +33,4 @@ checks when somebody uses the template, and an error then points deep into a lib
 checks the generic function by itself, so you have to say up front what `T` must be able to do.
 Those are *bounds*, a few pages on.
 
-The price: longer compile times and bigger programs. If that matters, there's `dyn` (chapter 13).
+The price: longer compile times and bigger programs. If that matters, there's `dyn` (chapter 14).

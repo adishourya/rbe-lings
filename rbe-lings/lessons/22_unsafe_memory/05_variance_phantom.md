@@ -3,7 +3,7 @@
 A struct built on raw pointers has lost information the compiler normally reads off its fields:
 `struct MyVec<T> { ptr: *mut T, cap: usize, len: usize }` doesn't *say* that it owns `T`s, or
 how its type parameters relate to lifetimes. Three compiler analyses depend on that information:
-variance, auto traits (`Send`/`Sync`, chapter 21), and drop check. `PhantomData` is how you
+variance, auto traits (`Send`/`Sync`, chapter 17), and drop check. `PhantomData` is how you
 tell the compiler what your raw pointers mean.
 
 ## Variance

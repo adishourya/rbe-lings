@@ -42,7 +42,7 @@ crate `s`".
 
 ## Why `use std::fmt;` and then `fmt::Display`?
 
-Chapter 00's Display page writes:
+The Display page writes:
 
 ```rust
 use std::fmt;

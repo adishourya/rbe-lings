@@ -1,6 +1,6 @@
 # rbe-autograd
 
-Part 3 of the capstone (chapter 27 in the tutor): reverse-mode automatic differentiation, first
+Part 3 of the capstone (chapter 23 in the tutor): reverse-mode automatic differentiation, first
 on scalars, then on `rbe-tensor` tensors, ending with a small MLP trained to compute XOR.
 
 | milestone | you edit | test |

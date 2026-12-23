@@ -2,7 +2,7 @@
 
 **The quirk:** there are no classes. Data goes in a `struct`, methods go in a separate `impl`
 block, and shared behaviour is a *trait*. `Display` and `Debug` are traits: Rust's `__str__`
-and `__repr__`. Chapter 00 asks you to implement `Display` before it explains any of this.
+and `__repr__`. The page on Display asks you to implement `Display` before it explains any of this.
 
 ## class → struct + impl
 

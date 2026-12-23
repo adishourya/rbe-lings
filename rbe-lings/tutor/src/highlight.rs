@@ -1,5 +1,6 @@
 //! A small, line-based Rust syntax highlighter: good enough for book examples and exercises.
 
+use crate::theme;
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::Span;
 
@@ -17,11 +18,26 @@ fn style(color: Color) -> Style {
 #[derive(Default)]
 pub struct RustHighlighter {
     in_block_comment: bool,
+    /// C is close enough: only the keywords and lines like `#define` differ.
+    c: bool,
 }
 
+const C_KEYWORDS: &[&str] = &[
+    "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum",
+    "float", "for", "goto", "if", "int", "long", "return", "short", "signed", "sizeof", "static",
+    "struct", "switch", "typedef", "union", "unsigned", "void", "while",
+];
+
 impl RustHighlighter {
+    pub fn for_language(c: bool) -> RustHighlighter {
+        RustHighlighter {
+            c,
+            ..RustHighlighter::default()
+        }
+    }
+
     pub fn line(&mut self, src: &str) -> Vec<Span<'static>> {
-        let comment = style(Color::DarkGray).add_modifier(Modifier::ITALIC);
+        let comment = style(theme::dim()).add_modifier(Modifier::ITALIC);
         let chars: Vec<char> = src.chars().collect();
         let n = chars.len();
         let mut spans = Vec::new();
@@ -66,7 +82,7 @@ impl RustHighlighter {
                     j += if chars[j] == '\\' { 2 } else { 1 };
                 }
                 let to = (j + 1).min(n);
-                push(&mut spans, &mut plain, take(i, to), style(Color::Green));
+                push(&mut spans, &mut plain, take(i, to), style(theme::good()));
                 i = to;
                 continue;
             }
@@ -80,26 +96,27 @@ impl RustHighlighter {
                     None
                 };
                 if let Some(j) = close {
-                    push(&mut spans, &mut plain, take(i, j + 1), style(Color::Green));
+                    push(&mut spans, &mut plain, take(i, j + 1), style(theme::good()));
                     i = j + 1;
                 } else {
                     let mut j = i + 1;
                     while j < n && (chars[j].is_alphanumeric() || chars[j] == '_') {
                         j += 1;
                     }
-                    push(
-                        &mut spans,
-                        &mut plain,
-                        take(i, j),
-                        style(Color::LightMagenta),
-                    );
+                    push(&mut spans, &mut plain, take(i, j), style(theme::accent()));
                     i = j;
                 }
                 continue;
             }
+            if self.c && c == '#' && plain.trim().is_empty() {
+                let to = (i + 1..n).find(|&j| !chars[j].is_alphabetic()).unwrap_or(n);
+                push(&mut spans, &mut plain, take(i, to), style(theme::cool()));
+                i = to;
+                continue;
+            }
             if c == '#' && matches!(next, Some('[') | Some('!')) {
                 let to = (i..n).find(|&j| chars[j] == ']').map_or(n, |j| j + 1);
-                push(&mut spans, &mut plain, take(i, to), style(Color::LightBlue));
+                push(&mut spans, &mut plain, take(i, to), style(theme::cool()));
                 i = to;
                 continue;
             }
@@ -112,7 +129,7 @@ impl RustHighlighter {
                     }
                     j += 1;
                 }
-                push(&mut spans, &mut plain, take(i, j), style(Color::LightRed));
+                push(&mut spans, &mut plain, take(i, j), style(theme::bad()));
                 i = j;
                 continue;
             }
@@ -123,21 +140,17 @@ impl RustHighlighter {
                 }
                 let word = take(i, j);
                 if chars.get(j) == Some(&'!') {
-                    push(
-                        &mut spans,
-                        &mut plain,
-                        take(i, j + 1),
-                        style(Color::LightCyan),
-                    );
+                    push(&mut spans, &mut plain, take(i, j + 1), style(theme::info()));
                     i = j + 1;
                     continue;
                 }
-                let st = if KEYWORDS.contains(&word.as_str()) {
-                    Some(style(Color::Magenta).add_modifier(Modifier::BOLD))
+                let keywords = if self.c { C_KEYWORDS } else { KEYWORDS };
+                let st = if keywords.contains(&word.as_str()) {
+                    Some(style(theme::accent()).add_modifier(Modifier::BOLD))
                 } else if word.starts_with(|c: char| c.is_uppercase()) {
-                    Some(style(Color::Yellow))
+                    Some(style(theme::gold()))
                 } else if chars.get(j) == Some(&'(') {
-                    Some(style(Color::Blue))
+                    Some(style(theme::cool()))
                 } else {
                     None
                 };

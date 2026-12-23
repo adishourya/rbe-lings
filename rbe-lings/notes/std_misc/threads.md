@@ -5,7 +5,7 @@ waits for it.
 
 ### When to use it
 
-- **Much to calculate**: split it over the cores. Chapter 28 is entirely about this and works on
+- **Much to calculate**: split it over the cores. Chapter 24 is entirely about this and works on
   every computer.
 - **Something slow in the background**, while the rest goes on.
 - For *thousands* of things that mostly wait, such as network connections, there's `async` (chapter

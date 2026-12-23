@@ -1,6 +1,6 @@
 # rbe-alloc: memory allocators
 
-Part 1 of the capstone (chapter 25 in the `rbe` tutor). You build four allocators, each a bit
+Part 1 of the capstone (chapter 21 in the `rbe` tutor). You build four allocators, each a bit
 more general, and finish by running real programs on your own `#[global_allocator]`.
 
 | Milestone | You edit | Test | What |

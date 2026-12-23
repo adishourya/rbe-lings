@@ -30,4 +30,4 @@ int first(struct Node *list) {
 - **No `free`.** Every `Box` has one owner. When the list goes, each node frees the next.
 
 One owner per node is also why a *doubly* linked list is hard in Rust: each node would have two.
-That's a known price of the ownership rules. Chapters 21 and 22 show ways to do it.
+That's a known price of the ownership rules. Chapters 17 and 18 show ways to do it.

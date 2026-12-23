@@ -6,12 +6,17 @@ mod course;
 mod highlight;
 mod markdown;
 mod reset;
+mod save;
+mod stats;
+mod theme;
+#[cfg(test)]
+mod validate;
 
 use anyhow::Result;
 use app::{Action, App};
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
 use std::process::Command;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 const USAGE: &str = "usage: rbe [verify | reset]
   (no args)  start the tutor where you left off
@@ -38,8 +43,15 @@ fn main() -> Result<()> {
             std::process::exit(1);
         }
         Some("reset") => {
-            let _ = std::fs::remove_file(root.join(course::PROGRESS_FILE));
-            println!("Progress reset.");
+            let file = root.join(course::PROGRESS_FILE);
+            let old = file.with_extension("old.toml");
+            match std::fs::rename(&file, &old) {
+                Ok(()) => println!("Progress reset. The old one is in {}.", old.display()),
+                Err(_) => println!("There was no progress to reset."),
+            }
+            println!(
+                "Your solutions are untouched. To start afresh with the original exercises, pick an empty save in `rbe`."
+            );
             return Ok(());
         }
         Some(_) => {
@@ -49,12 +61,14 @@ fn main() -> Result<()> {
     }
 
     let mut app = App::new(course::Course::load(&root)?);
+    app.open_saves();
+    app.show_title();
     let mut terminal = ratatui::init();
     let result = (|| -> Result<()> {
         loop {
             app.tick();
             terminal.draw(|f| app.draw(f))?;
-            if !event::poll(Duration::from_millis(100))? {
+            if !event::poll(app.frame())? {
                 continue;
             }
             let Event::Key(key) = event::read()? else {
@@ -65,24 +79,50 @@ fn main() -> Result<()> {
             }
             match app.on_key(key) {
                 Action::None => {}
-                Action::Quit => return Ok(()),
+                Action::Quit => {
+                    app.quit();
+                    return Ok(());
+                }
                 Action::Edit(path) => {
                     ratatui::restore();
                     let editor = std::env::var("VISUAL")
                         .or_else(|_| std::env::var("EDITOR"))
                         .unwrap_or_else(|_| "vi".into());
                     // Through `sh` so editors configured with arguments ("code -w") work.
-                    let _ = Command::new("sh")
+                    let editing = Command::new("sh")
                         .args(["-c", &format!("{editor} \"$1\""), "sh"])
                         .arg(&path)
-                        .status();
+                        .spawn();
+                    let worked = editing.map_or(Duration::ZERO, |child| wait_for(child, &app));
                     terminal = ratatui::init();
-                    terminal.clear()?;
-                    app.after_edit();
+                    // Some terminals don't answer the question this asks; no reason to stop.
+                    let _ = terminal.clear();
+                    app.after_edit(worked);
                 }
             }
         }
     })();
     ratatui::restore();
     result
+}
+
+/// Waits for the editor to close. Returns how long it was in use: a long time without the file
+/// changing counts as a break.
+fn wait_for(mut editor: std::process::Child, app: &App) -> Duration {
+    let mut worked = Duration::ZERO;
+    let mut seen = app.edited_at();
+    let (mut last, mut active) = (Instant::now(), Instant::now());
+    while let Ok(None) = editor.try_wait() {
+        std::thread::sleep(Duration::from_millis(50));
+        let now = app.edited_at();
+        if now != seen {
+            seen = now;
+            active = Instant::now();
+        }
+        if active.elapsed() < app::IDLE_IN_EDITOR {
+            worked += last.elapsed();
+        }
+        last = Instant::now();
+    }
+    worked
 }

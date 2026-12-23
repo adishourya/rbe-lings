@@ -38,4 +38,4 @@ for every type. And there's one catch that C leaves to you: after `realloc`, old
 list are no longer valid. The borrow checker watches for that.
 
 What about a list with different types, as in Python? Make an enum with the possibilities, and a
-`Vec` of that. You'll write `Vec` yourself in chapter 22.
+`Vec` of that. You'll write `Vec` yourself in chapter 18.

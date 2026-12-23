@@ -1,6 +1,6 @@
 # Start here · Rust for Python programmers
 
-An optional primer before chapter 00. Rust by Example sometimes uses an idea before it explains
+An optional primer. Rust by Example sometimes uses an idea before it explains
 it; these lessons name each one up front, next to the Python you already know.
 
 Lessons (in `lessons/primer/`):

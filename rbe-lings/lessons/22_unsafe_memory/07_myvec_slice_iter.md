@@ -25,7 +25,7 @@ impl<T> DerefMut for MyVec<T> {
 ```
 
 Now `v.len()`, `v[i]`, `v.iter()`, `v.sort()`, `v.contains(..)`, `&v[1..3]` and passing `&v`
-to a function taking `&[T]` all work (chapter 21, lesson 1). `from_raw_parts` requires a
+to a function taking `&[T]` all work (chapter 17, lesson 1). `from_raw_parts` requires a
 non-null, aligned pointer even for an empty slice; `NonNull::dangling()` is both, which is
 another reason to use it instead of null for an empty vector.
 

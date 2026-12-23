@@ -1,0 +1,8 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2024"
+
+# TODO: the program needs the crate `money`. Its folder is beside this one. A path starts at the
+# folder that this file is in, and `..` goes one up.
+[dependencies]

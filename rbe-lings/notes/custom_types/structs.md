@@ -7,7 +7,7 @@ A struct groups values that belong together and gives each a name. If you know `
 
 - **Named fields** (`struct Person { name: String, age: u8 }`): nearly always.
 - **Tuple struct** (`struct Metres(f64)`): to give a single value a meaning of its own, so metres
-  can't be mixed up with feet. Chapter 11 calls this the *newtype* idiom.
+  can't be mixed up with feet. Chapter 5 calls this the *newtype* idiom.
 - **Unit struct** (`struct Cpu;`): no data at all. You'll need it when a type is only there to carry
   methods. Rare at first.
 

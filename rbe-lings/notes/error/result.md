@@ -14,5 +14,5 @@ returns the number of bytes, or -1. Use that -1 as a length by mistake, and it b
 number.
 
 A `Result` is either one or the other, never both, and you have to look which. It's just an enum
-from chapter 02, with no special support from the processor or the operating system. That's why
+from chapter 6, with no special support from the processor or the operating system. That's why
 `map`, `and_then` and `match` work on it as on any other value.

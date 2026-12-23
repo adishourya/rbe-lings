@@ -22,7 +22,7 @@ A C enum is an integer that happens to have names.
 
 Rust lets you go from the enum to a number (`Color::Red as i32`), which always works. The other way
 isn't allowed: `42 as Color` doesn't compile, because there might be no such colour. You write a
-`match` that says what to do with an unknown number, or implement `TryFrom` (chapter 05).
+`match` that says what to do with an unknown number, or implement `TryFrom` (chapter 10).
 
 So a `Color` you hold is *always* one of the listed ones. That is what allows `match` to do without
 a "none of the above".

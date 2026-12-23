@@ -1,0 +1,6 @@
+# Nothing to change here.
+
+[package]
+name = "money"
+version = "0.1.0"
+edition = "2024"

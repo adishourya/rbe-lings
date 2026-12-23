@@ -20,7 +20,7 @@ fn main() {
 }
 ```
 
-If you'd only pass on the `None` or the `Err`, `?` is shorter still (chapter 15).
+If you'd only pass on the `None` or the `Err`, `?` is shorter still (chapter 8).
 
 ### In C, and why Rust has it
 

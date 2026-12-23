@@ -3,5 +3,10 @@ target/
 !.vscode/extensions.json
 .rustlings-state.txt
 .rbe-progress.toml
+.rbe-progress.old.toml
+.rbe-saves/
 .rbe-originals/
 .rbe-backup/
+# exercises that are packages of their own
+exercises/**/Cargo.lock
+solutions/**/Cargo.lock

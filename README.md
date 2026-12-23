@@ -1,29 +1,26 @@
 # rbe-lings: learn Rust by Example in your terminal
 
-An unofficial, hands-on course built on [Rust by Example](https://doc.rust-lang.org/rust-by-example/).
-`rbe` is a terminal tutor that walks you through **every page of the book** in order, and after
-each page gives you a small exercise on what you just read. You edit the file, submit it, and
-`rbe` builds it, runs its tests, runs clippy and runs the program. You move on when it passes.
-After the book come four chapters that go further, and a capstone where you build a small
-deep-learning stack from scratch.
+An unofficial, hands-on course that grew out of [Rust by Example](https://doc.rust-lang.org/rust-by-example/).
+`rbe` is a terminal tutor: you read a short page, then solve a small exercise on it. You edit the file and
+submit it, and `rbe` builds it, tests it, runs clippy and runs the program. You move on when it passes.
 
-- **A "Start here" primer for Python programmers**: the quirks the book takes for granted
-  (returning without `;`, `::` and `use`, what a macro is, `String` vs `&str`, `Option` instead of
-  `None`), each next to its Python equivalent
-- **197 book pages** rendered in the terminal, with syntax-highlighted examples
-- **4 chapters beyond the book**, 36 lessons: smart pointers and concurrency, unsafe and raw
-  memory (a `Vec` from scratch), advanced traits and types, async and procedural macros
-- **A capstone in 22 milestones** and 26 lessons: allocators → a strided tensor library (views,
-  broadcasting, a parallel matmul, a derive macro) → autograd that trains an MLP → CUDA kernels
-  for your tensors
-- **237 exercises**: fill in the code, fix the compile error, predict the value
-- Hints that link to the page they're about; the reference solution unlocks after you pass (or get stuck)
-- Your progress is saved; `r` resets an exercise so you can try it again
+- **16 chapters that teach Rust from the start.** Nothing is used before it's taught, so you never need
+  another book on the side. Made for people who know Python and perhaps a little C
+- **50 C programs with the usual mistakes.** They compile, and they go wrong. You see what each Rust rule is for
+- **4 chapters that go deeper**: smart pointers and concurrency, raw memory (a `Vec` from scratch),
+  advanced traits, async and procedural macros
+- **Capstones**: allocators → a tensor library → autograd that trains a small network → parallel code for any
+  processor → GPU kernels for any graphics card
+- **All 197 pages of Rust by Example** at the end, by topic, with notes and exercises, to look things up
+- Hints for every exercise; the reference solution unlocks after you pass (or get stuck)
+- Three saves, stars and stats, and `r` resets an exercise so you can try it again
 
+![The menu, with three saves](rbe-lings/docs/screenshots/0-title.png)
 ![Reading a page](rbe-lings/docs/screenshots/1-read.png)
 ![An exercise with its hint](rbe-lings/docs/screenshots/2-exercise-hint.png)
 ![A failed submit: the borrow checker explains](rbe-lings/docs/screenshots/3-submit-failed.png)
 ![A passing submit](rbe-lings/docs/screenshots/4-submit-passed.png)
+![What you see after solving](rbe-lings/docs/screenshots/8-results.png)
 ![The contents](rbe-lings/docs/screenshots/5-contents.png)
 ![A lesson beyond the book: building a Vec](rbe-lings/docs/screenshots/6-lesson.png)
 ![A capstone milestone: a tiled CUDA matmul](rbe-lings/docs/screenshots/7-milestone.png)

@@ -89,4 +89,4 @@ code that is correct but slower than one thread. You'll meet that last one in mi
 - The Book: [Fearless concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html)
 - [Fearless Concurrency with Rust](https://blog.rust-lang.org/2015/04/10/Fearless-Concurrency/), the
   2015 post by Aaron Turon
-- Chapter 21 of this course: `Send`, `Sync`, atomics and scoped threads
+- Chapter 17 of this course: `Send`, `Sync`, atomics and scoped threads

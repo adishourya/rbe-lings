@@ -93,7 +93,7 @@ fn main() {
 - **`Arc<RefCell<T>>` compiles but is useless across threads**: it isn't `Send`, because
   `RefCell` isn't `Sync`. The fix is `Arc<Mutex<T>>`, not an `unsafe impl`.
 - **`PhantomData` affects the auto traits too**: `PhantomData<*const ()>` is a common way to make a
-  type `!Send + !Sync` on purpose (chapter 22 has more on `PhantomData`).
+  type `!Send + !Sync` on purpose (chapter 18 has more on `PhantomData`).
 
 ## See also
 

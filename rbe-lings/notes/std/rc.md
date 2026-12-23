@@ -11,7 +11,7 @@ Only if you can't say who the *one* owner is, or who will be done last. First tr
 2. a `Vec` with everything, and positions in it (`usize`) instead of pointers;
 3. only then `Rc`.
 
-You can only *read* what's inside. To change it you need `Rc<RefCell<T>>` (chapter 21).
+You can only *read* what's inside. To change it you need `Rc<RefCell<T>>` (chapter 14).
 
 ### In C and Python, and why Rust differs
 

@@ -18,7 +18,7 @@ Move a `Parser` and `buf` goes to the new address while `cursor` still points at
 a dangling pointer. Safe Rust can't even build this with references (`&'a [u8]` borrowing a
 sibling field doesn't type-check), which is why you'll see raw pointers here. But the compiler
 itself generates such types: an `async fn` that holds a reference across an `.await` becomes a
-state machine storing both the data and a reference to it (chapter 24). So Rust needs a way to
+state machine storing both the data and a reference to it (chapter 20). So Rust needs a way to
 say "this value will never move again". That's `Pin`.
 
 ## `Pin<P>`

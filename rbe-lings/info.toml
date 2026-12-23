@@ -2,17 +2,937 @@ format_version = 1
 
 welcome_message = """Welcome to rbe-lings: Rust by Example, one exercise at a time.
 
-Each chapter follows a chapter of Rust by Example (https://doc.rust-lang.org/rust-by-example/).
-Read the RBE page named at the top of an exercise, then make the exercise compile and its tests pass.
-Press `h` for a hint; every hint links to the RBE page it is about.
+Chapters 1 to 16 teach Rust from the start, and nothing is used before it's taught. Press `h` for a
+hint.
 
-New to Rust from Python? The optional "Start here" chapter goes over the quirks the book takes
-for granted, next to their Python equivalents.
-
-Chapters 21-24 go further than the book, and capstone/ ends the course with an allocator and a
-tensor library you build yourself."""
+Chapters 17 to 20 go deeper, and the capstones let you build an allocator, a tensor library and more.
+The pages of Rust by Example (https://doc.rust-lang.org/rust-by-example/) are at the end, to look
+things up."""
 
 final_message = """You finished every exercise. Next: the capstone in `capstone/`, starting with `capstone/alloc/MILESTONES.md`."""
+
+# ── rebuilt chapters: start ──
+[[exercises]]
+name = "first_line"
+dir = "1_values"
+test = false
+expect="Tea: 3 euro\nCake: 4 euro"
+hint = """
+Compare each line with the page before: `println!`, then the text in double quotes, then `;`.
+Every line needs all of them."""
+
+[[exercises]]
+name = "running_total"
+dir = "1_values"
+test = false
+expect="After tea: 3\nAfter cake: 7\nWith tip: 8"
+hint = """
+A variable changes only if it's made with `let mut`. For the tip, do the same as was done for the
+cake: `total += ...;`"""
+
+[[exercises]]
+name = "split_bill"
+dir = "1_values"
+test = false
+expect="Each pays 1433 cents\nLeft over: 1 cents"
+forbid=["1433"]
+rule="let the program calculate it, instead of writing 1433 yourself"
+hint = """
+`/` divides two whole numbers and drops the rest. `%` gives that rest."""
+
+[[exercises]]
+name = "average_price"
+dir = "1_values"
+test = false
+expect="Average: 3.5 euro"
+hint = """
+Both whole numbers need `as f64`. `1050 as f64 / 3 as f64` first converts, then divides."""
+
+[[exercises]]
+name = "predict_numbers"
+dir = "1_values"
+test = false
+expect="1: 2\n2: 2.5\n3: 3\n4: 20"
+quiz=true
+forbid=["{}\", 5","7 /"]
+rule="write the plain number you expect"
+hint = """
+Two whole numbers divide to a whole number. `%` is what's left after dividing: 4 fits twice in 11."""
+
+[[exercises]]
+name = "shop_sign"
+dir = "1_values"
+test = false
+expect="Welcome to \"Luna\"\nSize: L\nOpen: true\nFree today: false"
+hint = """
+One character goes in single quotes. A double quote inside a text is written `\\"`. To compare, use
+`==`, with two equal signs."""
+
+[[exercises]]
+name = "receipt"
+dir = "1_values"
+test = false
+expect="Tea          3.50\nCake         4.05\nTotal        7.55"
+forbid=["7.55","755"]
+rule="let the program calculate the total"
+hint = """
+Copy the first line for the cake. For the total, first make a variable: `let total = tea + cake;`"""
+
+[[exercises]]
+name = "shadow_or_mut"
+dir = "1_values"
+test = false
+expect="Inside: 10\nOutside: 25.5"
+quiz=true
+rule="write the plain number you expect"
+forbid=["println!(\"Inside: {}\", price","println!(\"Outside: {}\", price"]
+hint = """
+The braces make a boundary: what's made inside is gone after them. The outer `price` was changed by
+the second line, not by anything inside the braces."""
+
+[[exercises]]
+name = "chapter1_mix"
+dir = "1_values"
+test = false
+expect="Net:     40.00\nVAT:      8.40\nGross:   48.40"
+require=["const VAT_PERCENT","VAT_PERCENT /"]
+forbid=["48.40","4840","840"]
+rule="calculate the VAT and the total with a constant called VAT_PERCENT"
+hint = """
+`const VAT_PERCENT: i32 = 21;` goes above `main`. The VAT is `net * VAT_PERCENT / 100`: multiply
+first, because dividing first drops the rest. Print the lines as in the receipt."""
+
+[[exercises]]
+name = "stray_semicolon"
+dir = "2_functions"
+hidden_tests = true
+hint = """
+The value a function gives back is its last line, without `;`. And its first line has to promise a
+type, with `-> i32`."""
+
+[[exercises]]
+name = "write_functions"
+dir = "2_functions"
+hidden_tests = true
+hint = """
+The first one starts with `fn minutes(hours: i32, minutes: i32) -> i32 {`. For `celsius`, write the
+numbers as `32.0`, `5.0` and `9.0`: Rust doesn't mix whole numbers and decimals."""
+
+[[exercises]]
+name = "ticket_price"
+dir = "2_functions"
+hidden_tests = true
+hint = """
+Add `else if` branches, each with a number as its last line and no `;`. A comparison is already a
+bool, so `is_weekend` needs no `if`: `day == 6 || ...`"""
+
+[[exercises]]
+name = "price_doubles"
+dir = "2_functions"
+hidden_tests = true
+hint = """
+In the `while` loop, change both `price` and `years`. The growth is `price * 3 / 100`. In the
+`loop`, ask with `candidate % step == 0`: if so, `break candidate;`, otherwise add 1."""
+
+[[exercises]]
+name = "savings"
+dir = "2_functions"
+hidden_tests = true
+expect="3\n2\n1\nGo!"
+hint = """
+Make `let mut total = 0;` before the loop, add to it inside, and write `total` as the last line of
+the function. `1..=n` includes `n`. For the countdown: `(1..=from).rev()`."""
+
+[[exercises]]
+name = "week_report"
+dir = "2_functions"
+hidden_tests = true
+hint = """
+In `most`, compare `week[day]` with `highest`. If it's more, remember both the amount and the day.
+`days_over` needs `fn days_over(week: [i32; 7], limit: i32) -> i32` and a counter."""
+
+[[exercises]]
+name = "chapter2_mix"
+dir = "2_functions"
+hidden_tests = true
+hint = """
+Start with the special case: `if monthly <= debt / 100 { return (0, 0); }`. Then keep three
+variables that change: what's left, the months, and what was paid. Repeat while something is left.
+In the last month you pay only what's left: `if left < monthly { left } else { monthly }`."""
+
+[[exercises]]
+name = "first_module"
+dir = "3_several_files"
+test = false
+expect="Tea: 3.50\nwith tip: 3.85"
+require=["mod money","money::print_price(","money::with_tip("]
+rule="put the functions in `mod money { ... }` and call them as `money::...` from main"
+hint = """
+Write `mod money {` above the first function and `}` below the last. Put `pub` before the two that
+`main` calls, and `money::` before their names in `main`. `with_tip` can call `percent_of` as it
+is: they're in the same module."""
+
+[[exercises]]
+name = "move_to_file"
+dir = "3_several_files"
+files = ["main.rs", "money.rs"]
+test = false
+expect="Tea: 3.50\nwith tip: 3.85"
+require=["mod money;"]
+forbid=["mod money {"]
+rule="main.rs should say `mod money;`, and money.rs should have the functions without `mod money { }` around them"
+hint = """
+Cut everything between the braces of `mod money { ... }` and paste it into money.rs. In main.rs
+only `mod money;` is left of it. The functions stay `pub`."""
+
+[[exercises]]
+name = "short_names"
+dir = "3_several_files"
+test = false
+expect="Highest: 12.00\nLowest: 0.80\nCircle: 78.54"
+require=["use std::cmp","use money::","PI"]
+forbid=["money::print_amount(","std::cmp::max(","std::cmp::min(","println!(\"Highest: 12"]
+rule="add `use` lines, and call print_amount, max and min by their short names"
+hint = """
+`use money::print_amount;`, then `use std::cmp::{max, min};` and the same way for `PI`. They
+usually go at the top of the file."""
+
+[[exercises]]
+name = "neighbours"
+dir = "3_several_files"
+files = ["main.rs", "money.rs", "shop.rs"]
+test = false
+expect="Tea: 3.50\nCake: 4.05\nTogether: 7.55"
+require=["mod shop;","mod money;"]
+forbid=["7.55","755"]
+rule="announce both modules in main.rs, with `mod money;` and `mod shop;`, and nowhere else"
+hint = """
+main.rs has to announce every file: `mod money;` too. In shop.rs, start from the top of the
+program: `use crate::money::print_line;`"""
+
+[[exercises]]
+name = "report_folder"
+dir = "3_several_files"
+files = ["main.rs", "report.rs", "report/monthly.rs", "report/yearly.rs"]
+test = false
+expect="March: 120.00\nYear: 1440.00\nMarch: 120.00"
+require=["report::monthly::print(","report::yearly::print(","report::print_month("]
+rule="main should stay as it is, and call all three functions"
+hint = """
+report.rs gets `pub mod monthly;` and `pub mod yearly;`, and `pub use monthly::print as
+print_month;`. One of the files in the folder has a function that isn't public yet."""
+
+[[exercises]]
+name = "broken_imports"
+dir = "3_several_files"
+files = ["main.rs", "money.rs", "shop.rs"]
+test = false
+expect="Tea 3.50\nSold: 3 for 10.50"
+require=["mod shop;","mod money;"]
+rule="each file should be announced once, in main.rs"
+hint = """
+`mod money;` is in shop.rs, but it belongs in main.rs. In shop.rs you need `use crate::money;`
+instead (a whole module can be used too). Then two functions still need `pub`."""
+
+[[exercises]]
+name = "chapter3_mix"
+dir = "3_several_files"
+files = ["main.rs", "money.rs", "report.rs", "report/week.rs"]
+test = false
+expect="Mon      3.50\nTue      0.00\nWed     12.00\nTotal   15.50"
+require=["mod money;","mod report;","mod week;","crate::"]
+forbid=["15.50","1550"]
+rule="use `mod money;` and `mod report;` in main.rs, `mod week;` in report.rs, and `crate::` to get to money"
+hint = """
+main.rs: `mod money;` and `mod report;`. report.rs: only `pub mod week;`. week.rs: `use
+crate::money::print_row;`, then `print!("{:<5}", "Mon");` before each amount, without `ln`, so that
+it stays on one line."""
+
+[[exercises]]
+name = "build_order"
+dir = "4_ownership"
+hidden_tests = true
+hint = """
+Easiest for the cake: `text = format!("{text}, {cakes} x cake");` inside an `if`. For the stars, a
+`for` loop with `text.push_str("*");`."""
+
+[[exercises]]
+name = "where_it_ends"
+dir = "4_ownership"
+test = false
+expect="Tea\nCake\n8"
+hint = """
+Whatever is made inside the inner braces is gone after them. So where should the `let` line go?"""
+
+[[exercises]]
+name = "moved_away"
+dir = "4_ownership"
+test = false
+expect="Ann ordered tea\nBen ordered tea\nThen Ann added cake: tea and cake\nBen still has: tea\n2 cups"
+hint = """
+Only one line has to change: the one where `ben` is made. `cups` is a number, and those are copied."""
+
+[[exercises]]
+name = "give_and_take"
+dir = "4_ownership"
+hidden_tests = true
+forbid=["clone"]
+rule="this one works without `clone`"
+hint = """
+`sign` needs `-> String`, and `letter` as its last line. In `main`: `let letter = sign(...);`"""
+
+[[exercises]]
+name = "lend_it"
+dir = "4_ownership"
+hidden_tests = true
+forbid=["clone"]
+rule="this one works without `clone`"
+hint = """
+In the functions, `String` becomes `&String` for the parameters. In `main`, put a `&` before each
+text that you pass on. What `louder` gives back is new, so that stays a `String`."""
+
+[[exercises]]
+name = "change_it"
+dir = "4_ownership"
+hidden_tests = true
+expect="Tea: 350\nCake: 405\nTotal: 755"
+hint = """
+`log.push_str(&line);` and `*total += cents;`. In `main`, what's lent to be changed needs `&mut`."""
+
+[[exercises]]
+name = "too_many_loans"
+dir = "4_ownership"
+test = false
+expect="First: tea\nNow: tea, cake, jam\nLength: 14"
+forbid=["clone"]
+rule="this one works without `clone`"
+hint = """
+Print `First` before anything changes, so that this loan is over. Then `order.push_str(...)` works
+directly: you don't need `one` and `two`. Or make `two` only after the last use of `one`."""
+
+[[exercises]]
+name = "views"
+dir = "4_ownership"
+hidden_tests = true
+hint = """
+In "2026-12-24" the year is at 0..4 and the month at 5..7. For `highest`, begin with `amounts[0]`,
+and compare with `*cents`."""
+
+[[exercises]]
+name = "own_or_lend"
+dir = "4_ownership"
+hidden_tests = true
+forbid=["String::from","to_string"]
+rule="only one of the three makes a new text, with format!"
+hint = """
+`price_tag` makes something new, so it gives back a `String`: only the `format!` line is needed.
+The second is just `&text[4..]`. In the third, the text "unknown" in quotes is already a `&str`
+that lives as long as the program."""
+
+[[exercises]]
+name = "chapter4_mix"
+dir = "4_ownership"
+files = ["main.rs", "money.rs", "log.rs"]
+test = false
+expect="2026-12-01 Tea       3.50\n2026-12-24 Tree     29.95\nTotal     33.45\nIn December: 33.45"
+require=["mod money;","mod log;","crate::money"]
+forbid=["clone","33.45","3345"]
+rule="it works without `clone`, with `mod` lines in main.rs, and with `crate::money` in log.rs"
+hint = """
+`pub fn euros(cents: i32) -> String`, with `format!`. In log.rs:
+`pub fn add(text: &mut String, total: &mut i32, date: &str, name: &str, cents: i32)`. The line is
+`format!("{date} {name:<6}{:>8}\\n", euros(cents))`, with `use crate::money::euros;` at the top."""
+
+[[exercises]]
+name = "first_struct"
+dir = "5_structs"
+hidden_tests = true
+hint = """
+`cost` only looks, so it takes `&Trip`. `one_more_day` changes it: `&mut Trip`. The place comes in
+as `&str`, and the struct needs its own `String::from(place)`."""
+
+[[exercises]]
+name = "derive_it"
+dir = "5_structs"
+test = false
+expect="Item { name: \"Tea\", cents: 350 }\nItem { name: \"Green tea\", cents: 350 }\nsame price: true"
+hint = """
+`#[derive(Debug, Clone)]` goes right above `struct`. Then `tea.clone()` makes a real second one."""
+
+[[exercises]]
+name = "methods_account"
+dir = "5_structs"
+hidden_tests = true
+hint = """
+`impl Account { ... }` with four functions inside. `deposit` and `withdraw` change it: `&mut self`.
+`is_empty` looks: `&self`. `close` takes it: `self`."""
+
+[[exercises]]
+name = "constructors"
+dir = "5_structs"
+hidden_tests = true
+hint = """
+Do the dividing in `from_minutes`, and let `new` call it:
+`Self::from_minutes(hours * 60 + minutes)`."""
+
+[[exercises]]
+name = "guarded"
+dir = "5_structs"
+files = ["main.rs", "temperature.rs"]
+test = false
+expect="21.5\n21.5\n-273.15"
+require=["mod temperature;","pub struct Temperature"]
+forbid=["pub celsius:","pub degrees:"]
+rule="keep the field private, and put `mod temperature;` in main.rs"
+hint = """
+main.rs needs `mod temperature;` and `use temperature::Temperature;`. In the other file:
+`pub struct`, a field without `pub`, and `pub fn` for the three methods."""
+
+[[exercises]]
+name = "units"
+dir = "5_structs"
+hidden_tests = true
+forbid=["total.0 * 1000","as i32"]
+hint = """
+`struct Km(i32);` ends with a semicolon. Inside the function, `distance.0` is the number."""
+
+[[exercises]]
+name = "chapter5_mix"
+dir = "5_structs"
+files = ["main.rs", "expense.rs", "log.rs"]
+test = false
+expect="2026-12-01 Tea         3.50\n2026-12-24 Tree       29.95\nTotal                 33.45\nhighest: Tree"
+require=["mod expense;","mod log;","pub struct Expense","pub struct Log"]
+forbid=["33.45","3345","pub total"]
+rule="two public structs in their own files, and a private total"
+hint = """
+Start with expense.rs and get one line right. `Log::add` takes the expense (`Expense`, not `&`), so
+it may keep its name. `text()` can lend its text: `-> &str` with `&self.text`."""
+
+[[exercises]]
+name = "first_enum"
+dir = "6_enums"
+hidden_tests = true
+hint = """
+`fn bigger(size: Size) -> Size` with `match size { Size::Small => Size::Medium, ... }`."""
+
+[[exercises]]
+name = "shapes_of_payment"
+dir = "6_enums"
+hidden_tests = true
+hint = """
+Enums can have an `impl` too, with `match self { ... }`. Because `self` is borrowed, `grams` and
+`express` are references, so write `*grams <= 2000` and `if *express`."""
+
+[[exercises]]
+name = "maybe"
+dir = "6_enums"
+hidden_tests = true
+hint = """
+A value goes in `Some(...)`. For `price`: `match name { "tea" => Some(350), ... _ => None }`."""
+
+[[exercises]]
+name = "open_it"
+dir = "6_enums"
+hidden_tests = true
+hint = """
+`let Some(a) = a else { return None; };` opens one of them. Do it twice."""
+
+[[exercises]]
+name = "patterns"
+dir = "6_enums"
+hidden_tests = true
+hint = """
+`match (n % 3, n % 5) { (0, 0) => ..., (0, _) => ..., (_, 0) => ..., _ => ... }`. The order
+matters: the first line that fits is taken."""
+
+[[exercises]]
+name = "chapter6_mix"
+dir = "6_enums"
+files = ["main.rs", "expense.rs"]
+test = false
+expect="Tea: 3.50 (food)\nBus: 2.80 (travel, 12 km)\nGift: 20.00 (other: for Ben)\nBus is over budget\nnothing over 50 euro"
+require=["enum Category","Option<","mod expense;"]
+forbid=["unwrap()"]
+rule="use an enum Category and an Option, and no unwrap()"
+hint = """
+`match &self.category { ... }` looks without taking. `first_over` gives back `Option<&Expense>`:
+`return Some(e);` in the loop, and `None` at the end."""
+
+[[exercises]]
+name = "first_vec"
+dir = "7_collections"
+hidden_tests = true
+hint = """
+`get` gives a reference inside the `Option`, so the number is `*n`. New lists begin with
+`Vec::new()` and grow with `push`."""
+
+[[exercises]]
+name = "three_loops"
+dir = "7_collections"
+hidden_tests = true
+hint = """
+`total` takes `&[i32]`. In `raise`, `*cents` is the number itself:
+`*cents += *cents * percent / 100;`. `numbered` takes `&[&str]`, a slice of texts."""
+
+[[exercises]]
+name = "to_do_list"
+dir = "7_collections"
+hidden_tests = true
+hint = """
+`contains` wants a reference to the same type, so make the `String` first. `remove(0)` stops the
+program on an empty list, so check `is_empty()` before."""
+
+[[exercises]]
+name = "words"
+dir = "7_collections"
+hidden_tests = true
+hint = """
+For the first letter of a word: go through `word.chars()` and `break` after the first, or use
+`word.chars().next()`, which gives an `Option<char>`. `text.to_lowercase()` spares you the
+capitals."""
+
+[[exercises]]
+name = "by_category"
+dir = "7_collections"
+hidden_tests = true
+hint = """
+In the first: `*totals.entry(String::from(*category)).or_insert(0) += cents;`. In the second,
+`match best { None => true, Some((best_name, most)) => ... }` tells you whether this one is better."""
+
+[[exercises]]
+name = "chapter7_mix"
+dir = "7_collections"
+files = ["main.rs", "expense.rs", "report.rs"]
+test = false
+expect="food     7.55\ntravel   2.80\nunread lines: 1\nTea 3.50\nCake 4.05\nBus 2.80"
+require=["HashMap","Vec<"]
+forbid=["unwrap()","7.55","755"]
+rule="use a HashMap and a Vec, and no unwrap()"
+hint = """
+Write a helper `parse_line(line) -> Option<Expense>` with `split_once(",")` twice and
+`let ... else`. For the report, fill a `HashMap` as on the last page, keep the names in a `Vec` as
+well, and sort that."""
+
+[[exercises]]
+name = "panic_or_not"
+dir = "8_errors"
+test = false
+expect="average: 400\nno prices, no average\ntotal: 1200"
+forbid=["unwrap()"]
+rule="get rid of the `unwrap()`"
+hint = """
+`fn average(prices: &[i32]) -> Option<i32>`, with an early `return None;` if the slice is empty.
+Then `match` in `print_average`."""
+
+[[exercises]]
+name = "read_amount"
+dir = "8_errors"
+hidden_tests = true
+hint = """
+`match text.trim().parse() { Ok(n) => Ok(n), Err(_) => Err(format!(...)) }`. In a text, a quote is
+written `\\"`. For `add`, match on the tuple `(cents(a), cents(b))`."""
+
+[[exercises]]
+name = "pass_it_on"
+dir = "8_errors"
+hidden_tests = true
+require=[")?"]
+forbid=["unwrap"]
+rule="use `?` in `parse_line`"
+hint = """
+`let (name, cents) = halves(line)?;` and then `number(cents)?`. At the end, wrap it in `Ok(...)`.
+In `parse_all`: `all.push(parse_line(line)?);` in a loop."""
+
+[[exercises]]
+name = "error_enum"
+dir = "8_errors"
+hidden_tests = true
+hint = """
+`#[derive(Debug, PartialEq)]` above the enum. In `buy`: `let price = price(zone)?;`, then compare."""
+
+[[exercises]]
+name = "chapter8_mix"
+dir = "8_errors"
+files = ["main.rs", "expense.rs"]
+test = false
+expect="Total 7.55\nline 2: no comma in \"Cake 405\"\nline 3: \"x\" isn't an amount\nline 1: -5 is below zero"
+require=["enum ParseError",")?"]
+forbid=["unwrap()","expect(","panic!"]
+rule="use an enum ParseError and `?`, and nothing that panics"
+hint = """
+First write `cents(line) -> Result<i32, ParseError>` for one line. In `total`, `match` on it, and
+add the line number to the error: `Err(e) => return Err((i + 1, e))`. Then put a `?` where it fits,
+for example after a helper."""
+
+[[exercises]]
+name = "write_tests"
+dir = "9_libraries"
+hidden_tests = true
+require=["#[test]","#[test]","#[test]","assert_eq!"]
+rule="write at least three tests, with assert_eq!"
+hint = """
+Test exactly 10000, and something very large, like 500000. What do the rules say, and what does the
+function do?"""
+
+[[exercises]]
+name = "lib_and_main"
+dir = "9_libraries"
+files = ["Cargo.toml", "src/main.rs", "src/lib.rs", "src/money.rs", "tests/totals.rs"]
+package = "."
+expect="Tea and cake: 7.55"
+require=["use shop::"]
+forbid=["mod money;\n\nfn"]
+rule="main.rs should use the library: `use shop::...`"
+hint = """
+`mod money;` and `total` move from main.rs to lib.rs, both with `pub`. `euros` needs a `pub` too.
+main.rs then begins with `use shop::money::euros;` and `use shop::total;`"""
+
+[[exercises]]
+name = "add_dependency"
+dir = "9_libraries"
+files = ["app/Cargo.toml", "app/src/main.rs", "money/Cargo.toml", "money/src/lib.rs"]
+package = "app"
+expect="Tea: 3.50"
+require=["money = {","money::"]
+forbid=["mod money"]
+rule="add `money` to the [dependencies] in app/Cargo.toml, and use it as `money::...`"
+hint = """
+Under `[dependencies]`: `money = { path = "../money" }`. No `mod` line in main.rs, just
+`money::euros(350)`."""
+
+[[exercises]]
+name = "chapter9_mix"
+dir = "9_libraries"
+files = ["src/lib.rs", "src/main.rs", "src/parse.rs", "Cargo.toml"]
+package = "."
+expect="2 expenses, 7.55"
+require=["#[test]","#[test]","/// ```"]
+rule="write two tests in parse.rs and an example with /// in lib.rs"
+hint = """
+The example in the comment stands between two lines of `///` and three backticks. It writes
+`expenses::total(...)`, because it runs from outside. For the empty line:
+`if line.trim().is_empty() { continue; }`."""
+
+[[exercises]]
+name = "first_display"
+dir = "10_traits"
+hint = """
+Copy the block from the page and change the type and the `write!` line. For the enum, `match self`
+with a `write!` in each line."""
+
+[[exercises]]
+name = "display_list"
+dir = "10_traits"
+hint = """
+`self.0.abs()` drops the minus sign, so you can print it yourself in front. In the path, write " >
+" before every step but the first (`enumerate` tells you which it is), and end with `Ok(())`."""
+
+[[exercises]]
+name = "own_trait"
+dir = "10_traits"
+hint = """
+For `f64`, `area` gives back `*self`. `describe` takes `&impl Area`, and gives back a `String` or a
+`&str`."""
+
+[[exercises]]
+name = "derives"
+dir = "10_traits"
+hint = """
+Read the first error, add what it asks for, and submit again. A key in a HashMap needs `Eq` and
+`Hash`, and `Eq` needs `PartialEq`. Sorting needs `Ord`, which needs `PartialOrd` and `Eq`."""
+
+[[exercises]]
+name = "conversions"
+dir = "10_traits"
+hint = """
+A helper `part(text) -> Result<u8, String>` makes `from_str` short, with `?`. `parse` into a `u8`
+already fails for 300."""
+
+[[exercises]]
+name = "operators"
+dir = "10_traits"
+hint = """
+The methods are called `add`, `sub` and `mul`. In `impl Mul<i32> for Point`, the second parameter
+is an `i32`."""
+
+[[exercises]]
+name = "chapter10_mix"
+dir = "10_traits"
+files = ["main.rs", "money.rs", "expense.rs"]
+test = false
+expect="Tea (food)          3.50\nBus (travel)        2.80\nTotal               6.30\nsoup: unknown category"
+require=["impl fmt::Display for Cents","impl fmt::Display for Expense","for Category","impl FromStr"]
+rule="use Display for Cents, Expense and Category, and FromStr for reading"
+hint = """
+Begin with `Cents`: derive `Default`, and write `Display` with `f.pad`. For the expense, make the
+first part with `format!("{} ({})", ...)`, then `{what:<16}{:>8}`. `parts[1].parse()?` reads the
+category."""
+
+[[exercises]]
+name = "generic_functions"
+dir = "11_generic_code"
+hint = """
+`fn count<T: PartialEq>(list: &[T], wanted: &T) -> usize`. The bounds are `PartialOrd`, `PartialEq`
+and `Display`."""
+
+[[exercises]]
+name = "generic_type"
+dir = "11_generic_code"
+hint = """
+Keep the items in a `Vec<T>`. Two blocks: `impl<T> Stack<T>` and `impl<T: PartialEq> Stack<T>`."""
+
+[[exercises]]
+name = "bounds"
+dir = "11_generic_code"
+hint = """
+The keys of a `HashMap` need `Eq + Hash`, and `.clone()` needs `Clone`. In `total`,
+`(*item).into()` turns one item into an `f64`."""
+
+[[exercises]]
+name = "chapter11_mix"
+dir = "11_generic_code"
+hint = """
+Three blocks: `impl<T> Ranking<T>`, `impl<T: PartialEq> Ranking<T>` for `add`, and `impl<T: Display +
+PartialEq> Display for Ranking<T>`. In the last one, compare each item with `self.best()`: `Some(item) == best`."""
+
+[[exercises]]
+name = "which_loan"
+dir = "12_lifetimes"
+forbid=["String","to_owned","clone"]
+rule="give back the loans themselves, no new texts"
+hint = """
+`shorter` may give back either, so both get `'a`. `without_prefix` only ever gives back a part of
+`text`, so `prefix` needs no `'a`."""
+
+[[exercises]]
+name = "borrowing_struct"
+dir = "12_lifetimes"
+forbid=["String"]
+rule="no new texts: hold loans"
+hint = """
+`struct Setting<'a> { key: &'a str, value: &'a str }` and
+`fn find<'a>(text: &'a str, key: &str) -> Option<&'a str>`."""
+
+[[exercises]]
+name = "unwritten"
+dir = "12_lifetimes"
+hint = """
+`fn available<'w>(&self, wishes: &'w str) -> Vec<&'w str>`. Texts in quotes are `&'static str`."""
+
+[[exercises]]
+name = "chapter12_mix"
+dir = "12_lifetimes"
+hint = """
+In `longest_of`, the result comes from the texts, not from the two `Stats`:
+`fn longest_of<'a>(a: &Stats<'a>, b: &Stats<'a>) -> &'a str`."""
+
+[[exercises]]
+name = "closures"
+dir = "13_iterators"
+hint = """
+`let mut buy = || { if money < price { return false; } ... true };`. It needs `mut` because calling
+it changes what it holds."""
+
+[[exercises]]
+name = "iterators"
+dir = "13_iterators"
+forbid=["for ","while ",".push("]
+rule="chains only: no loop and no push"
+hint = """
+`split_whitespace()` already is an iterator, so no `.iter()`. `starts_with` takes a closure as
+well: `word.starts_with(|c: char| c.is_uppercase())`."""
+
+[[exercises]]
+name = "toolbox"
+dir = "13_iterators"
+forbid=["for ","while "]
+rule="no loops this time"
+hint = """
+`windows(2)` with `all`; `split(',')` with `map` into an `Option` and `collect` into an
+`Option<Vec<i32>>`; `fold` with a HashMap to start with; and `zip` with
+`max_by_key(|(_, cents)| **cents)`."""
+
+[[exercises]]
+name = "taking_closures"
+dir = "13_iterators"
+hint = """
+`fn counter(step: i32) -> impl FnMut() -> i32` with `let mut n = 0; move || { n += step; n }`. For
+`first_working`, any type will do: `<T>` and `impl FnMut(i32) -> Option<T>`."""
+
+[[exercises]]
+name = "own_iterator"
+dir = "13_iterators"
+hint = """
+`Fibonacci` keeps the next two numbers. `Pages::next` cuts a piece off the front:
+`&self.items[..end]` is the page, and `self.items = &self.items[end..];` keeps the rest. `end` is
+at most `self.items.len()`."""
+
+[[exercises]]
+name = "chapter13_mix"
+dir = "13_iterators"
+forbid=["for (","for line","for e","while "]
+rule="use chains instead of loops"
+hint = """
+`option.ok_or(message)` turns an `Option` into a `Result`, and `collect` then gives all or the
+first error. In `top`, collect the wanted ones as `Vec<&Expense>`, sort, then `take(n)`."""
+
+[[exercises]]
+name = "linked_list"
+dir = "14_pointers"
+hint = """
+`push`: the new node's `next` is `old`. `pop`: `let node = self.first.take()?;`, then
+`self.first = node.next;`. In `sum`: `here = &node.next;`."""
+
+[[exercises]]
+name = "dyn_traits"
+dir = "14_pointers"
+hint = """
+`fn problems(rules: &[Box<dyn Rule>], password: &str) -> Vec<String>`, with `filter` and `map`. In
+`Contains`: `password.chars().any(self.wanted)`."""
+
+[[exercises]]
+name = "drop_order"
+dir = "14_pointers"
+test = false
+expect="open front\nclose front\n-\nopen front\nopen kitchen\ntea\nclose kitchen\nclose front\n-\nopen a\nclose a\nopen b\nclose b"
+require=["impl Drop for Door"]
+forbid=["\"close front","\"close kitchen","\"close a","\"close b"]
+rule="let `Drop` print the closing lines"
+hint = """
+`impl Drop for Door` with `fn drop(&mut self)`. Keep the doors in variables such as `_front`, not in `_`."""
+
+[[exercises]]
+name = "shared_owner"
+dir = "14_pointers"
+hint = """
+`team: Rc<Team>`, and `Rc::clone(team)` in `join`, which takes a `&Rc<Team>`."""
+
+[[exercises]]
+name = "shared_and_changed"
+dir = "14_pointers"
+hint = """
+`let mut account = self.account.borrow_mut();` once at the top of `pay`, and then use that. In
+`text`, match on `self.account.upgrade()`."""
+
+[[exercises]]
+name = "error_types"
+dir = "14_pointers"
+hint = """
+Copy the shape from the page: `derive(Debug)`, `Display`, `impl Error for OrderError {}`, `From`. A
+text becomes a boxed error with `"nothing ordered".into()`."""
+
+[[exercises]]
+name = "chapter14_mix"
+dir = "14_pointers"
+hint = """
+The shop has a `HashMap` of prices and a `Vec<Box<dyn Listener>>`. To add one to the shared
+counter: `*self.count .borrow_mut() += 1;`."""
+
+[[exercises]]
+name = "threads"
+dir = "15_threads_files"
+require=["thread::"]
+rule="use threads"
+hint = """
+First start *all* threads and keep them in a `Vec`, and only then `join` them. If you join right
+after each start, they run one after the other. `.copied()` turns an `Option<&i32>` into an
+`Option<i32>`."""
+
+[[exercises]]
+name = "channels"
+dir = "15_threads_files"
+require=["mpsc::","spawn"]
+rule="use a channel and threads"
+hint = """
+The word is borrowed, and a thread can't borrow it: give each its own `word.to_string()`. Don't
+forget `drop(sender);` before you collect."""
+
+[[exercises]]
+name = "shared_state"
+dir = "15_threads_files"
+require=["Mutex"]
+rule="use a Mutex"
+hint = """
+In `sell`, lock once, and look *and* take while you hold it. If you lock twice, somebody else can
+take the last ticket in between. In a `thread::scope` you don't even need the `Arc`."""
+
+[[exercises]]
+name = "files"
+dir = "15_threads_files"
+hint = """
+`fs::OpenOptions::new().append(true).create(true).open(path)?` for `add`. `longest` takes
+`impl BufRead`, and each line in `from.lines()` is a `Result`."""
+
+[[exercises]]
+name = "programs"
+dir = "15_threads_files"
+hint = """
+A pattern can describe a whole slice: with `let words: Vec<&str> = ...`, write
+`match words.as_slice() { ["list"] => ..., ["add", name, cents] => ..., _ => ... }`.
+`.output().ok()?` handles a program that can't be started."""
+
+[[exercises]]
+name = "chapter15_mix"
+dir = "15_threads_files"
+require=["scope"]
+rule="read the files in threads, with thread::scope"
+hint = """
+`read_month` can give back `Result<i32, String>`:
+`fs::read_to_string(path).map_err(|e| format!("{name}: {e}"))?`. Results can be added up too: an
+iterator of `Result<i32, _>` has `.sum()`, which gives a `Result`."""
+
+[[exercises]]
+name = "macros"
+dir = "16_macros_unsafe"
+require=["macro_rules!"]
+rule="write macros"
+hint = """
+A macro has to stand above the place where it's used. The pattern for the map is
+`($($key:expr => $value:expr),* $(,)?)`. `HashMap::from([...])` takes an array of pairs. In
+`check!`, `if !$condition { return Err(...); }`."""
+
+[[exercises]]
+name = "unsafe_code"
+dir = "16_macros_unsafe"
+require=["unsafe {","// SAFETY:"]
+rule="use an `unsafe` block, and say why it's right in a `// SAFETY:` comment"
+hint = """
+Check everything *before* the `unsafe` block: is the list empty, is `i` or `j` too large? Then the
+comment writes itself."""
+
+[[exercises]]
+name = "calling_c"
+dir = "16_macros_unsafe"
+hint = """
+`fn strchr(text: *const c_char, letter: c_int) -> *mut c_char;`. Keep the `CString` in a variable,
+check the result with `is_null()`, and copy it with
+`CStr::from_ptr(found).to_string_lossy().into_owned()`."""
+
+[[exercises]]
+name = "async_tea"
+dir = "16_macros_unsafe"
+require=["async fn",".await"]
+rule="use async functions and .await"
+hint = """
+A spawned task can't borrow, so let `fetch_price` take a `String`. First spawn all and keep them in
+a `Vec`, then `task.await.unwrap()?` for each."""
+
+[[exercises]]
+name = "chapter16_mix"
+dir = "16_macros_unsafe"
+files = ["main.rs", "settings.rs", "expense.rs", "report.rs"]
+test = false
+expect="food      7.55\ntravel    2.80\ntotal    10.35\nskipped 1 line\nover budget: food"
+require=["mod settings;","mod expense;","mod report;","impl fmt::Display","impl FromStr"]
+forbid=["unwrap()","10.35"]
+rule="use the four files, with Display and FromStr, and no unwrap()"
+hint = """
+Begin with the reading, one file at a time, and print with `{:?}` until it's right. Then the totals
+in a `BTreeMap`, which is sorted already. The report's `Display` comes last.
+`filter_map(|l| l.parse().ok())` keeps the lines that can be read."""
+
+# ── rebuilt chapters: end ──
 
 # ───────────────────────── 00 · Hello World ─────────────────────────
 

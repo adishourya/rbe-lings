@@ -2,7 +2,7 @@
 
 **The quirk:** in Python, `b = a` makes two names for one object. In Rust, `let b = a;` usually
 **moves** the value: `a` is no longer usable. Lending without moving is `&` (read) or `&mut`
-(write). This is the one idea Python has no equivalent for. Chapter 12 covers it properly;
+(write). This is the one idea Python has no equivalent for. Chapter 4 covers it properly;
 here is just enough to read the errors you'll hit before then.
 
 ## Moves
@@ -84,7 +84,7 @@ error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immuta
 - "does not live long enough": a reference outlives what it points to. Return an owned value
   (`String`, not `&str`).
 
-When stuck early on, `.clone()` is a fine escape hatch. Learn the proper fix in chapter 12.
+When stuck early on, `.clone()` is a fine escape hatch. Learn the proper fix in chapter 4.
 
 ## Where the book covers this
 

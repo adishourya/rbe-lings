@@ -10,7 +10,7 @@ such as dividing by zero.
 
 Not as a sign that something *failed*, because then the caller will ask why, and `Result` can answer
 that. And if several fields are `None` at the same time, there's probably an enum hiding in your
-struct (see chapter 02).
+struct (see chapter 6).
 
 ### In C, and why Rust differs
 

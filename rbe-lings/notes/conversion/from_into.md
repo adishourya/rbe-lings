@@ -18,7 +18,7 @@ own names. C also converts by itself where you may not want it: any pointer to `
 
 ### Why Rust does it this way
 
-Because it's a trait, other code can rely on it. The best example is `?` (chapter 15): when a
+Because it's a trait, other code can rely on it. The best example is `?` (chapter 14): when a
 function returns an error of another type, `?` calls `From` to convert it. You write the conversion
 once, and it is used on every line with a `?`.
 

@@ -19,7 +19,7 @@ let (device, queue) = pollster::block_on(adapter.request_device(&DeviceDescripto
 - The **queue** takes work and runs it in order.
 
 `request_device` is async because in a browser it has to be. We have nothing else to do meanwhile,
-so `pollster::block_on` simply waits. You wrote a `block_on` yourself in chapter 24.
+so `pollster::block_on` simply waits. You wrote a `block_on` yourself in chapter 20.
 
 `..Default::default()` means "every other field gets its default". C has the same idea: `(Desc){
 .limits = l }` sets the rest to zero. In Rust the type decides what its defaults are.
@@ -69,7 +69,7 @@ that nothing is finished until you wait for it.
 ## Freeing it
 
 There's no `free` call. When a `GpuTensor` is dropped, its buffer goes with it, by the same RAII you
-saw in chapter 12. If the GPU is still using it, wgpu keeps it alive until the work is done. In C,
+saw in chapter 14. If the GPU is still using it, wgpu keeps it alive until the work is done. In C,
 freeing a buffer that queued work still needs is a classic crash.
 
 ## Your task

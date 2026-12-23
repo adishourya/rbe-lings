@@ -62,7 +62,7 @@ struct Handle {
 
 Opting **in** for a type the compiler rejected (typically one holding raw pointers) is
 `unsafe impl Send for MyType {}`: `unsafe` because you're vouching for something the compiler
-can't check. Chapter 22 is where you'd do that.
+can't check. Chapter 18 is where you'd do that.
 
 Checking a type's auto traits at compile time is a common trick in tests:
 

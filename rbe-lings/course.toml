@@ -1,14 +1,506 @@
-# The course: every Rust by Example page, in book order, with exercises placed right after the
-# page they practise. `read` paths are relative to `book`; `exercise` names refer to info.toml.
-# Run `rbe verify` after editing: it checks that every page in SUMMARY.md and every exercise in
-# info.toml appears exactly once.
+# The course. Chapters 1 to 16 teach Rust from the start: a page or exercise uses only what earlier ones
+# taught (`python3 tools/check_order.py` looks for slips). Then come four chapters that go deeper, and the
+# capstones. The `Appendix` chapters are the pages of Rust by Example, by topic. They're optional and
+# never locked.
+# `read` paths are relative to `book`; `lesson` ones to lessons/; `exercise` names refer to info.toml. Run
+# `rbe verify` after editing: every page in SUMMARY.md and every exercise in info.toml must appear exactly once.
 
 book = "../src"
 
+# ── rebuilt chapters: start ──
 [[chapter]]
-title = "Start here · Rust for Python programmers"
+title = "1 · Values and printing"
+steps = [
+  { lesson = "1_values/01_how_this_works.md" },
+  { lesson = "1_values/02_first_program.md" },
+  { exercise = "first_line" },
+  { lesson = "1_values/03_variables.md" },
+  { exercise = "running_total" },
+  { lesson = "1_values/04_numbers.md" },
+  { exercise = "split_bill" },
+  { lesson = "1_values/05_converting_numbers.md" },
+  { exercise = "average_price" },
+  { exercise = "predict_numbers" },
+  { lesson = "1_values/06_text_and_truth.md" },
+  { exercise = "shop_sign" },
+  { lesson = "1_values/07_printing_neatly.md" },
+  { exercise = "receipt" },
+  { lesson = "1_values/08_same_name_again.md" },
+  { exercise = "shadow_or_mut" },
+  { exercise = "chapter1_mix" },
+]
+
+[[chapter]]
+title = "2 · Functions, choices, loops"
+steps = [
+  { lesson = "2_functions/01_functions.md" },
+  { exercise = "stray_semicolon" },
+  { exercise = "write_functions" },
+  { lesson = "2_functions/02_if.md" },
+  { exercise = "ticket_price" },
+  { lesson = "2_functions/03_loops.md" },
+  { exercise = "price_doubles" },
+  { lesson = "2_functions/04_for.md" },
+  { exercise = "savings" },
+  { lesson = "2_functions/05_several_values.md" },
+  { exercise = "week_report" },
+  { lesson = "2_functions/06_leaving_early.md" },
+  { exercise = "chapter2_mix" },
+]
+
+[[chapter]]
+title = "3 · Several files"
+steps = [
+  { lesson = "3_several_files/01_modules.md" },
+  { exercise = "first_module" },
+  { lesson = "3_several_files/02_own_file.md" },
+  { exercise = "move_to_file" },
+  { lesson = "3_several_files/03_use.md" },
+  { exercise = "short_names" },
+  { lesson = "3_several_files/04_from_file_to_file.md" },
+  { exercise = "neighbours" },
+  { lesson = "3_several_files/05_folders.md" },
+  { exercise = "report_folder" },
+  { lesson = "3_several_files/06_when_it_wont_import.md" },
+  { exercise = "broken_imports" },
+  { exercise = "chapter3_mix" },
+]
+
+[[chapter]]
+title = "4 · Ownership"
+steps = [
+  { lesson = "4_ownership/01_string.md" },
+  { exercise = "build_order" },
+  { lesson = "4_ownership/02_owner.md" },
+  { exercise = "where_it_ends" },
+  { lesson = "4_ownership/03_moving.md" },
+  { exercise = "moved_away" },
+  { lesson = "4_ownership/04_moving_into_functions.md" },
+  { exercise = "give_and_take" },
+  { lesson = "4_ownership/05_borrowing.md" },
+  { exercise = "lend_it" },
+  { lesson = "4_ownership/06_changing_borrowed.md" },
+  { exercise = "change_it" },
+  { lesson = "4_ownership/07_one_or_many.md" },
+  { exercise = "too_many_loans" },
+  { lesson = "4_ownership/08_slices.md" },
+  { exercise = "views" },
+  { lesson = "4_ownership/09_no_dangling.md" },
+  { exercise = "own_or_lend" },
+  { exercise = "chapter4_mix" },
+]
+
+[[chapter]]
+title = "5 · Structs and methods"
+steps = [
+  { lesson = "5_structs/01_structs.md" },
+  { exercise = "first_struct" },
+  { lesson = "5_structs/02_printing_copying.md" },
+  { exercise = "derive_it" },
+  { lesson = "5_structs/03_methods.md" },
+  { exercise = "methods_account" },
+  { lesson = "5_structs/04_new.md" },
+  { exercise = "constructors" },
+  { lesson = "5_structs/05_private_fields.md" },
+  { exercise = "guarded" },
+  { lesson = "5_structs/06_newtypes.md" },
+  { exercise = "units" },
+  { exercise = "chapter5_mix" },
+]
+
+[[chapter]]
+title = "6 · Enums, match, Option"
+steps = [
+  { lesson = "6_enums/01_enums.md" },
+  { exercise = "first_enum" },
+  { lesson = "6_enums/02_enums_with_data.md" },
+  { exercise = "shapes_of_payment" },
+  { lesson = "6_enums/03_option.md" },
+  { exercise = "maybe" },
+  { lesson = "6_enums/04_if_let.md" },
+  { exercise = "open_it" },
+  { lesson = "6_enums/05_patterns.md" },
+  { exercise = "patterns" },
+  { exercise = "chapter6_mix" },
+]
+
+[[chapter]]
+title = "7 · Lists, text, maps"
+steps = [
+  { lesson = "7_collections/01_vec.md" },
+  { exercise = "first_vec" },
+  { lesson = "7_collections/02_going_through.md" },
+  { exercise = "three_loops" },
+  { lesson = "7_collections/03_changing_lists.md" },
+  { exercise = "to_do_list" },
+  { lesson = "7_collections/04_letters_and_words.md" },
+  { exercise = "words" },
+  { lesson = "7_collections/05_hashmap.md" },
+  { exercise = "by_category" },
+  { exercise = "chapter7_mix" },
+]
+
+[[chapter]]
+title = "8 · Errors"
+steps = [
+  { lesson = "8_errors/01_two_kinds.md" },
+  { exercise = "panic_or_not" },
+  { lesson = "8_errors/02_result.md" },
+  { exercise = "read_amount" },
+  { lesson = "8_errors/03_question_mark.md" },
+  { exercise = "pass_it_on" },
+  { lesson = "8_errors/04_error_enums.md" },
+  { exercise = "error_enum" },
+  { exercise = "chapter8_mix" },
+]
+
+[[chapter]]
+title = "9 · Tests, libraries, crates"
+steps = [
+  { lesson = "9_libraries/01_tests.md" },
+  { exercise = "write_tests" },
+  { lesson = "9_libraries/02_cargo.md" },
+  { lesson = "9_libraries/03_library.md" },
+  { exercise = "lib_and_main" },
+  { lesson = "9_libraries/04_dependencies.md" },
+  { exercise = "add_dependency" },
+  { lesson = "9_libraries/05_documentation.md" },
+  { exercise = "chapter9_mix" },
+]
+
+[[chapter]]
+title = "10 · Traits"
+steps = [
+  { lesson = "10_traits/01_display.md" },
+  { exercise = "first_display" },
+  { lesson = "10_traits/02_display_a_list.md" },
+  { exercise = "display_list" },
+  { lesson = "10_traits/03_your_own_trait.md" },
+  { exercise = "own_trait" },
+  { lesson = "10_traits/04_derive.md" },
+  { exercise = "derives" },
+  { lesson = "10_traits/05_from.md" },
+  { exercise = "conversions" },
+  { lesson = "10_traits/06_operators.md" },
+  { exercise = "operators" },
+  { exercise = "chapter10_mix" },
+]
+
+[[chapter]]
+title = "11 · Generics"
+steps = [
+  { lesson = "11_generic_code/01_generic_functions.md" },
+  { exercise = "generic_functions" },
+  { lesson = "11_generic_code/02_generic_types.md" },
+  { exercise = "generic_type" },
+  { lesson = "11_generic_code/03_bounds.md" },
+  { exercise = "bounds" },
+  { exercise = "chapter11_mix" },
+]
+
+[[chapter]]
+title = "12 · Lifetimes"
+steps = [
+  { lesson = "12_lifetimes/01_which_one.md" },
+  { exercise = "which_loan" },
+  { lesson = "12_lifetimes/02_structs_that_borrow.md" },
+  { exercise = "borrowing_struct" },
+  { lesson = "12_lifetimes/03_unwritten.md" },
+  { exercise = "unwritten" },
+  { exercise = "chapter12_mix" },
+]
+
+[[chapter]]
+title = "13 · Closures and iterators"
+steps = [
+  { lesson = "13_iterators/01_closures.md" },
+  { exercise = "closures" },
+  { lesson = "13_iterators/02_iterators.md" },
+  { exercise = "iterators" },
+  { lesson = "13_iterators/03_toolbox.md" },
+  { exercise = "toolbox" },
+  { lesson = "13_iterators/04_taking_closures.md" },
+  { exercise = "taking_closures" },
+  { lesson = "13_iterators/05_your_own_iterator.md" },
+  { exercise = "own_iterator" },
+  { exercise = "chapter13_mix" },
+]
+
+[[chapter]]
+title = "14 · Box, dyn, Rc, and error types"
+steps = [
+  { lesson = "14_pointers/01_box.md" },
+  { exercise = "linked_list" },
+  { lesson = "14_pointers/02_dyn.md" },
+  { exercise = "dyn_traits" },
+  { lesson = "14_pointers/03_drop.md" },
+  { exercise = "drop_order" },
+  { lesson = "14_pointers/04_rc.md" },
+  { exercise = "shared_owner" },
+  { lesson = "14_pointers/05_refcell.md" },
+  { exercise = "shared_and_changed" },
+  { lesson = "14_pointers/06_error_types.md" },
+  { exercise = "error_types" },
+  { exercise = "chapter14_mix" },
+]
+
+[[chapter]]
+title = "15 · Threads, files, programs"
+steps = [
+  { lesson = "15_threads_files/01_threads.md" },
+  { exercise = "threads" },
+  { lesson = "15_threads_files/02_channels.md" },
+  { exercise = "channels" },
+  { lesson = "15_threads_files/03_shared.md" },
+  { exercise = "shared_state" },
+  { lesson = "15_threads_files/04_files.md" },
+  { exercise = "files" },
+  { lesson = "15_threads_files/05_programs.md" },
+  { exercise = "programs" },
+  { exercise = "chapter15_mix" },
+]
+
+[[chapter]]
+title = "16 · Macros, unsafe, C, async"
+steps = [
+  { lesson = "16_macros_unsafe/01_macros.md" },
+  { exercise = "macros" },
+  { lesson = "16_macros_unsafe/02_unsafe.md" },
+  { exercise = "unsafe_code" },
+  { lesson = "16_macros_unsafe/03_c.md" },
+  { exercise = "calling_c" },
+  { lesson = "16_macros_unsafe/04_async.md" },
+  { exercise = "async_tea" },
+  { exercise = "chapter16_mix" },
+  { lesson = "16_macros_unsafe/05_what_now.md" },
+]
+
+# ── rebuilt chapters: end ──
+
+[[chapter]]
+title = "17 · Smart Pointers & Concurrency"
+steps = [
+  { lesson = "going_deeper.md" },
+  { lesson = "21_smart_pointers/01_deref.md" },
+  { exercise = "sp_deref1" },
+  { exercise = "sp_deref2" },
+  { lesson = "21_smart_pointers/02_cell_refcell.md" },
+  { exercise = "sp_cell1" },
+  { exercise = "sp_refcell1" },
+  { lesson = "21_smart_pointers/03_once.md" },
+  { exercise = "sp_once1" },
+  { lesson = "21_smart_pointers/04_rc_weak.md" },
+  { exercise = "sp_weak1" },
+  { exercise = "sp_weak2" },
+  { lesson = "21_smart_pointers/05_cow.md" },
+  { exercise = "sp_cow1" },
+  { lesson = "21_smart_pointers/06_send_sync.md" },
+  { exercise = "sp_send1" },
+  { lesson = "21_smart_pointers/07_locks.md" },
+  { exercise = "sp_mutex1" },
+  { exercise = "sp_condvar1" },
+  { lesson = "21_smart_pointers/08_atomics.md" },
+  { exercise = "sp_atomic1" },
+  { exercise = "sp_spinlock1" },
+  { lesson = "21_smart_pointers/09_scoped_threads.md" },
+  { exercise = "sp_scope1" },
+  { exercise = "sp_scope2" },
+]
+
+[[chapter]]
+title = "18 · Unsafe & Raw Memory"
+steps = [
+  { lesson = "22_unsafe_memory/01_unsafe_contract.md" },
+  { exercise = "raw_sound1" },
+  { lesson = "22_unsafe_memory/02_raw_pointers.md" },
+  { exercise = "raw_ptr1" },
+  { exercise = "raw_ptr2" },
+  { lesson = "22_unsafe_memory/03_nonnull_maybeuninit.md" },
+  { exercise = "raw_nonnull1" },
+  { exercise = "raw_uninit1" },
+  { lesson = "22_unsafe_memory/04_alloc_layout.md" },
+  { exercise = "raw_layout1" },
+  { exercise = "raw_alloc1" },
+  { lesson = "22_unsafe_memory/05_variance_phantom.md" },
+  { exercise = "raw_phantom1" },
+  { exercise = "raw_phantom2" },
+  { lesson = "22_unsafe_memory/06_myvec.md" },
+  { exercise = "raw_vec1" },
+  { exercise = "raw_vec2" },
+  { lesson = "22_unsafe_memory/07_myvec_slice_iter.md" },
+  { exercise = "raw_vec3" },
+  { exercise = "raw_vec4" },
+  { lesson = "22_unsafe_memory/08_zst.md" },
+  { exercise = "raw_vec5" },
+  { lesson = "22_unsafe_memory/09_miri.md" },
+  { exercise = "raw_miri1" },
+]
+
+[[chapter]]
+title = "19 · Advanced Traits & Types"
+steps = [
+  { lesson = "23_advanced_traits/01_const_generics.md" },
+  { exercise = "adv_const1" },
+  { exercise = "adv_const2" },
+  { lesson = "23_advanced_traits/02_associated_consts.md" },
+  { exercise = "adv_assoc_const1" },
+  { lesson = "23_advanced_traits/03_gats.md" },
+  { exercise = "adv_gat1" },
+  { exercise = "adv_gat2" },
+  { lesson = "23_advanced_traits/04_trait_objects.md" },
+  { exercise = "adv_dyn1" },
+  { exercise = "adv_any1" },
+  { lesson = "23_advanced_traits/05_dyn_compatibility.md" },
+  { exercise = "adv_dyncompat1" },
+  { exercise = "adv_dyncompat2" },
+  { lesson = "23_advanced_traits/06_blanket_coherence.md" },
+  { exercise = "adv_blanket1" },
+  { exercise = "adv_orphan1" },
+  { lesson = "23_advanced_traits/07_iterator_adapters.md" },
+  { exercise = "adv_adapter1" },
+  { exercise = "adv_adapter2" },
+  { lesson = "23_advanced_traits/08_pin.md" },
+  { exercise = "adv_pin1" },
+  { exercise = "adv_pin2" },
+  { lesson = "23_advanced_traits/09_sealed_marker.md" },
+  { exercise = "adv_sealed1" },
+  { exercise = "adv_marker1" },
+]
+
+[[chapter]]
+title = "20 · Async & Procedural Macros"
+steps = [
+  { lesson = "24_async_macros/01_future_trait.md" },
+  { exercise = "async_future1" },
+  { exercise = "async_future2" },
+  { lesson = "24_async_macros/02_block_on.md" },
+  { exercise = "async_block_on1" },
+  { exercise = "async_block_on2" },
+  { lesson = "24_async_macros/03_async_desugared.md" },
+  { exercise = "async_desugar1" },
+  { exercise = "async_desugar2" },
+  { lesson = "24_async_macros/04_executor.md" },
+  { exercise = "async_executor1" },
+  { exercise = "async_executor2" },
+  { lesson = "24_async_macros/05_tokio_basics.md" },
+  { exercise = "async_tokio1" },
+  { exercise = "async_tokio2" },
+  { lesson = "24_async_macros/06_tokio_concurrency.md" },
+  { exercise = "async_tokio3" },
+  { exercise = "async_tokio4" },
+  { exercise = "async_tokio5" },
+  { lesson = "24_async_macros/07_proc_macros.md" },
+  { exercise = "pm_quote1" },
+  { exercise = "pm_derive1" },
+  { lesson = "24_async_macros/08_derive_fields.md" },
+  { exercise = "pm_builder1" },
+  { exercise = "pm_attrs1" },
+  { lesson = "24_async_macros/09_macro_errors.md" },
+  { exercise = "pm_errors1" },
+]
+
+[[chapter]]
+title = "21 · Capstone: Memory Allocators"
+steps = [
+  { lesson = "25_alloc/01_intro.md" },
+  { lesson = "25_alloc/02_bump.md" },
+  { milestone = "alloc_m1" },
+  { lesson = "25_alloc/03_typed_arena.md" },
+  { milestone = "alloc_m2" },
+  { lesson = "25_alloc/04_free_lists.md" },
+  { milestone = "alloc_m3" },
+  { lesson = "25_alloc/05_first_fit.md" },
+  { milestone = "alloc_m4" },
+  { lesson = "25_alloc/06_global_alloc.md" },
+  { milestone = "alloc_m5" },
+]
+
+[[chapter]]
+title = "22 · Capstone: Tensors"
+steps = [
+  { lesson = "26_tensor/01_intro.md" },
+  { lesson = "26_tensor/02_storage.md" },
+  { milestone = "tensor_m1" },
+  { lesson = "26_tensor/03_views.md" },
+  { milestone = "tensor_m2" },
+  { lesson = "26_tensor/04_broadcasting.md" },
+  { milestone = "tensor_m3" },
+  { lesson = "26_tensor/05_reductions.md" },
+  { milestone = "tensor_m4" },
+  { lesson = "26_tensor/06_matmul.md" },
+  { milestone = "tensor_m5" },
+  { lesson = "26_tensor/07_derive_macros.md" },
+  { milestone = "tensor_m6" },
+]
+
+[[chapter]]
+title = "23 · Capstone: Autograd"
+steps = [
+  { lesson = "27_autograd/01_intro.md" },
+  { lesson = "27_autograd/02_value_graph.md" },
+  { milestone = "autograd_m1" },
+  { lesson = "27_autograd/03_backward.md" },
+  { milestone = "autograd_m2" },
+  { lesson = "27_autograd/04_tensor_grads.md" },
+  { milestone = "autograd_m3" },
+  { lesson = "27_autograd/05_training.md" },
+  { milestone = "autograd_m4" },
+]
+
+[[chapter]]
+title = "24 · Capstone: Parallel Programming on Any CPU"
+steps = [
+  { lesson = "28_parallel/01_why_parallel.md" },
+  { lesson = "28_parallel/02_split_the_work.md" },
+  { milestone = "par_m1" },
+  { lesson = "28_parallel/03_reduce.md" },
+  { milestone = "par_m2" },
+  { lesson = "28_parallel/04_uneven_work.md" },
+  { milestone = "par_m3" },
+]
+
+[[chapter]]
+title = "25 · Capstone: GPU Kernels on Any GPU"
+steps = [
+  { lesson = "29_any_gpu/01_any_gpu.md" },
+  { lesson = "29_any_gpu/02_buffers.md" },
+  { milestone = "wgpu_m1" },
+  { lesson = "29_any_gpu/03_kernels.md" },
+  { milestone = "wgpu_m2" },
+  { lesson = "29_any_gpu/04_reduction.md" },
+  { milestone = "wgpu_m3" },
+  { lesson = "29_any_gpu/05_matmul.md" },
+  { milestone = "wgpu_m4" },
+  { lesson = "29_any_gpu/06_your_tensors.md" },
+  { milestone = "wgpu_m5" },
+]
+
+[[chapter]]
+title = "26 · Optional: The Same in CUDA (NVIDIA only)"
 optional = true
 steps = [
+  { lesson = "30_cuda/01_gpu_model.md" },
+  { lesson = "30_cuda/02_context_memory.md" },
+  { milestone = "gpu_m1" },
+  { lesson = "30_cuda/03_kernels.md" },
+  { milestone = "gpu_m2" },
+  { lesson = "30_cuda/04_reduction.md" },
+  { milestone = "gpu_m3" },
+  { lesson = "30_cuda/05_matmul.md" },
+  { milestone = "gpu_m4" },
+  { lesson = "30_cuda/06_tiling.md" },
+  { milestone = "gpu_m5" },
+  { lesson = "30_cuda/07_backends.md" },
+  { milestone = "gpu_m6" },
+  { lesson = "30_cuda/08_interop.md" },
+  { milestone = "gpu_m7" },
+]
+
+[[chapter]]
+title = "Appendix · Rust for Python programmers"
+optional = true
+steps = [
+  { lesson = "look_it_up.md" },
   { lesson = "primer/01_how_rust_runs.md" },
   { lesson = "primer/02_variables_types.md" },
   { lesson = "primer/03_expressions.md" },
@@ -30,7 +522,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "00 · Hello World"
+title = "Appendix · Hello World"
+optional = true
 steps = [
   { read = "index.md" },  # Introduction
   { read = "hello.md" },  # Hello World
@@ -49,7 +542,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "01 · Primitives"
+title = "Appendix · Primitives"
+optional = true
 steps = [
   { read = "primitives.md" },  # Primitives
   { read = "primitives/literals.md" },  # Literals and operators
@@ -61,7 +555,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "02 · Custom Types"
+title = "Appendix · Custom Types"
+optional = true
 steps = [
   { read = "custom_types.md" },  # Custom Types
   { read = "custom_types/structs.md" },  # Structures
@@ -79,7 +574,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "03 · Variable Bindings"
+title = "Appendix · Variable Bindings"
+optional = true
 steps = [
   { read = "variable_bindings.md" },  # Variable Bindings
   { read = "variable_bindings/mut.md" },  # Mutability
@@ -93,7 +589,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "04 · Types"
+title = "Appendix · Types"
+optional = true
 steps = [
   { read = "types.md" },  # Types
   { read = "types/cast.md" },  # Casting
@@ -107,7 +604,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "05 · Conversion"
+title = "Appendix · Conversion"
+optional = true
 steps = [
   { read = "conversion.md" },  # Conversion
   { read = "conversion/from_into.md" },  # `From` and `Into`
@@ -119,7 +617,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "06 · Flow of Control"
+title = "Appendix · Flow of Control"
+optional = true
 steps = [
   { read = "expression.md" },  # Expressions
   { exercise = "expressions1" },
@@ -161,7 +660,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "07 · Functions"
+title = "Appendix · Functions"
+optional = true
 steps = [
   { read = "fn.md" },  # Functions
   { exercise = "functions1" },
@@ -189,7 +689,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "08 · Modules"
+title = "Appendix · Modules"
+optional = true
 steps = [
   { read = "mod.md" },  # Modules
   { read = "mod/visibility.md" },  # Visibility
@@ -205,7 +706,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "09 · Crates and Cargo"
+title = "Appendix · Crates and Cargo"
+optional = true
 steps = [
   { read = "crates.md" },  # Crates
   { read = "crates/lib.md" },  # Creating a Library
@@ -223,7 +725,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "10 · Attributes"
+title = "Appendix · Attributes"
+optional = true
 steps = [
   { read = "attribute.md" },  # Attributes
   { exercise = "attributes1" },
@@ -238,7 +741,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "11 · Generics"
+title = "Appendix · Generics"
+optional = true
 steps = [
   { read = "generics.md" },  # Generics
   { exercise = "generics1" },
@@ -269,7 +773,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "12 · Scoping Rules"
+title = "Appendix · Scoping Rules"
+optional = true
 steps = [
   { read = "scope.md" },  # Scoping rules
   { read = "scope/raii.md" },  # RAII
@@ -311,7 +816,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "13 · Traits"
+title = "Appendix · Traits"
+optional = true
 steps = [
   { read = "trait.md" },  # Traits
   { exercise = "traits1" },
@@ -336,7 +842,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "14 · macro_rules!"
+title = "Appendix · macro_rules!"
+optional = true
 steps = [
   { read = "macros.md" },  # macro_rules!
   { exercise = "macros1" },
@@ -356,7 +863,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "15 · Error Handling"
+title = "Appendix · Error Handling"
+optional = true
 steps = [
   { read = "error.md" },  # Error handling
   { read = "error/panic.md" },  # `panic`
@@ -399,7 +907,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "16 · Std Library Types"
+title = "Appendix · Std Library Types"
+optional = true
 steps = [
   { read = "std.md" },  # Std library types
   { read = "std/box.md" },  # Box, stack and heap
@@ -430,7 +939,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "17 · Std Misc"
+title = "Appendix · Std Misc"
+optional = true
 steps = [
   { read = "std_misc.md" },  # Std misc
   { read = "std_misc/threads.md" },  # Threads
@@ -465,7 +975,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "18 · Testing"
+title = "Appendix · Testing"
+optional = true
 steps = [
   { read = "testing.md" },  # Testing
   { read = "testing/unit_testing.md" },  # Unit testing
@@ -478,7 +989,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "19 · Unsafe Operations"
+title = "Appendix · Unsafe Operations"
+optional = true
 steps = [
   { read = "unsafe.md" },  # Unsafe Operations
   { exercise = "unsafe1" },
@@ -487,7 +999,8 @@ steps = [
 ]
 
 [[chapter]]
-title = "20 · Compatibility and Meta"
+title = "Appendix · Compatibility and Meta"
+optional = true
 steps = [
   { read = "compatibility.md" },  # Compatibility
   { read = "compatibility/raw_identifiers.md" },  # Raw identifiers
@@ -496,222 +1009,4 @@ steps = [
   { read = "meta/doc.md" },  # Documentation
   { exercise = "docs1" },
   { read = "meta/playground.md" },  # Playground
-]
-
-[[chapter]]
-title = "21 · Smart Pointers & Concurrency"
-steps = [
-  { lesson = "21_smart_pointers/01_deref.md" },
-  { exercise = "sp_deref1" },
-  { exercise = "sp_deref2" },
-  { lesson = "21_smart_pointers/02_cell_refcell.md" },
-  { exercise = "sp_cell1" },
-  { exercise = "sp_refcell1" },
-  { lesson = "21_smart_pointers/03_once.md" },
-  { exercise = "sp_once1" },
-  { lesson = "21_smart_pointers/04_rc_weak.md" },
-  { exercise = "sp_weak1" },
-  { exercise = "sp_weak2" },
-  { lesson = "21_smart_pointers/05_cow.md" },
-  { exercise = "sp_cow1" },
-  { lesson = "21_smart_pointers/06_send_sync.md" },
-  { exercise = "sp_send1" },
-  { lesson = "21_smart_pointers/07_locks.md" },
-  { exercise = "sp_mutex1" },
-  { exercise = "sp_condvar1" },
-  { lesson = "21_smart_pointers/08_atomics.md" },
-  { exercise = "sp_atomic1" },
-  { exercise = "sp_spinlock1" },
-  { lesson = "21_smart_pointers/09_scoped_threads.md" },
-  { exercise = "sp_scope1" },
-  { exercise = "sp_scope2" },
-]
-
-[[chapter]]
-title = "22 · Unsafe & Raw Memory"
-steps = [
-  { lesson = "22_unsafe_memory/01_unsafe_contract.md" },
-  { exercise = "raw_sound1" },
-  { lesson = "22_unsafe_memory/02_raw_pointers.md" },
-  { exercise = "raw_ptr1" },
-  { exercise = "raw_ptr2" },
-  { lesson = "22_unsafe_memory/03_nonnull_maybeuninit.md" },
-  { exercise = "raw_nonnull1" },
-  { exercise = "raw_uninit1" },
-  { lesson = "22_unsafe_memory/04_alloc_layout.md" },
-  { exercise = "raw_layout1" },
-  { exercise = "raw_alloc1" },
-  { lesson = "22_unsafe_memory/05_variance_phantom.md" },
-  { exercise = "raw_phantom1" },
-  { exercise = "raw_phantom2" },
-  { lesson = "22_unsafe_memory/06_myvec.md" },
-  { exercise = "raw_vec1" },
-  { exercise = "raw_vec2" },
-  { lesson = "22_unsafe_memory/07_myvec_slice_iter.md" },
-  { exercise = "raw_vec3" },
-  { exercise = "raw_vec4" },
-  { lesson = "22_unsafe_memory/08_zst.md" },
-  { exercise = "raw_vec5" },
-  { lesson = "22_unsafe_memory/09_miri.md" },
-  { exercise = "raw_miri1" },
-]
-
-[[chapter]]
-title = "23 · Advanced Traits & Types"
-steps = [
-  { lesson = "23_advanced_traits/01_const_generics.md" },
-  { exercise = "adv_const1" },
-  { exercise = "adv_const2" },
-  { lesson = "23_advanced_traits/02_associated_consts.md" },
-  { exercise = "adv_assoc_const1" },
-  { lesson = "23_advanced_traits/03_gats.md" },
-  { exercise = "adv_gat1" },
-  { exercise = "adv_gat2" },
-  { lesson = "23_advanced_traits/04_trait_objects.md" },
-  { exercise = "adv_dyn1" },
-  { exercise = "adv_any1" },
-  { lesson = "23_advanced_traits/05_dyn_compatibility.md" },
-  { exercise = "adv_dyncompat1" },
-  { exercise = "adv_dyncompat2" },
-  { lesson = "23_advanced_traits/06_blanket_coherence.md" },
-  { exercise = "adv_blanket1" },
-  { exercise = "adv_orphan1" },
-  { lesson = "23_advanced_traits/07_iterator_adapters.md" },
-  { exercise = "adv_adapter1" },
-  { exercise = "adv_adapter2" },
-  { lesson = "23_advanced_traits/08_pin.md" },
-  { exercise = "adv_pin1" },
-  { exercise = "adv_pin2" },
-  { lesson = "23_advanced_traits/09_sealed_marker.md" },
-  { exercise = "adv_sealed1" },
-  { exercise = "adv_marker1" },
-]
-
-[[chapter]]
-title = "24 · Async & Procedural Macros"
-steps = [
-  { lesson = "24_async_macros/01_future_trait.md" },
-  { exercise = "async_future1" },
-  { exercise = "async_future2" },
-  { lesson = "24_async_macros/02_block_on.md" },
-  { exercise = "async_block_on1" },
-  { exercise = "async_block_on2" },
-  { lesson = "24_async_macros/03_async_desugared.md" },
-  { exercise = "async_desugar1" },
-  { exercise = "async_desugar2" },
-  { lesson = "24_async_macros/04_executor.md" },
-  { exercise = "async_executor1" },
-  { exercise = "async_executor2" },
-  { lesson = "24_async_macros/05_tokio_basics.md" },
-  { exercise = "async_tokio1" },
-  { exercise = "async_tokio2" },
-  { lesson = "24_async_macros/06_tokio_concurrency.md" },
-  { exercise = "async_tokio3" },
-  { exercise = "async_tokio4" },
-  { exercise = "async_tokio5" },
-  { lesson = "24_async_macros/07_proc_macros.md" },
-  { exercise = "pm_quote1" },
-  { exercise = "pm_derive1" },
-  { lesson = "24_async_macros/08_derive_fields.md" },
-  { exercise = "pm_builder1" },
-  { exercise = "pm_attrs1" },
-  { lesson = "24_async_macros/09_macro_errors.md" },
-  { exercise = "pm_errors1" },
-]
-
-[[chapter]]
-title = "25 · Capstone: Memory Allocators"
-steps = [
-  { lesson = "25_alloc/01_intro.md" },
-  { lesson = "25_alloc/02_bump.md" },
-  { milestone = "alloc_m1" },
-  { lesson = "25_alloc/03_typed_arena.md" },
-  { milestone = "alloc_m2" },
-  { lesson = "25_alloc/04_free_lists.md" },
-  { milestone = "alloc_m3" },
-  { lesson = "25_alloc/05_first_fit.md" },
-  { milestone = "alloc_m4" },
-  { lesson = "25_alloc/06_global_alloc.md" },
-  { milestone = "alloc_m5" },
-]
-
-[[chapter]]
-title = "26 · Capstone: Tensors"
-steps = [
-  { lesson = "26_tensor/01_intro.md" },
-  { lesson = "26_tensor/02_storage.md" },
-  { milestone = "tensor_m1" },
-  { lesson = "26_tensor/03_views.md" },
-  { milestone = "tensor_m2" },
-  { lesson = "26_tensor/04_broadcasting.md" },
-  { milestone = "tensor_m3" },
-  { lesson = "26_tensor/05_reductions.md" },
-  { milestone = "tensor_m4" },
-  { lesson = "26_tensor/06_matmul.md" },
-  { milestone = "tensor_m5" },
-  { lesson = "26_tensor/07_derive_macros.md" },
-  { milestone = "tensor_m6" },
-]
-
-[[chapter]]
-title = "27 · Capstone: Autograd"
-steps = [
-  { lesson = "27_autograd/01_intro.md" },
-  { lesson = "27_autograd/02_value_graph.md" },
-  { milestone = "autograd_m1" },
-  { lesson = "27_autograd/03_backward.md" },
-  { milestone = "autograd_m2" },
-  { lesson = "27_autograd/04_tensor_grads.md" },
-  { milestone = "autograd_m3" },
-  { lesson = "27_autograd/05_training.md" },
-  { milestone = "autograd_m4" },
-]
-
-[[chapter]]
-title = "28 · Capstone: Parallel Programming on Any CPU"
-steps = [
-  { lesson = "28_parallel/01_why_parallel.md" },
-  { lesson = "28_parallel/02_split_the_work.md" },
-  { milestone = "par_m1" },
-  { lesson = "28_parallel/03_reduce.md" },
-  { milestone = "par_m2" },
-  { lesson = "28_parallel/04_uneven_work.md" },
-  { milestone = "par_m3" },
-]
-
-[[chapter]]
-title = "29 · Capstone: GPU Kernels on Any GPU"
-steps = [
-  { lesson = "29_any_gpu/01_any_gpu.md" },
-  { lesson = "29_any_gpu/02_buffers.md" },
-  { milestone = "wgpu_m1" },
-  { lesson = "29_any_gpu/03_kernels.md" },
-  { milestone = "wgpu_m2" },
-  { lesson = "29_any_gpu/04_reduction.md" },
-  { milestone = "wgpu_m3" },
-  { lesson = "29_any_gpu/05_matmul.md" },
-  { milestone = "wgpu_m4" },
-  { lesson = "29_any_gpu/06_your_tensors.md" },
-  { milestone = "wgpu_m5" },
-]
-
-[[chapter]]
-title = "30 · Optional: The Same in CUDA (NVIDIA only)"
-optional = true
-steps = [
-  { lesson = "30_cuda/01_gpu_model.md" },
-  { lesson = "30_cuda/02_context_memory.md" },
-  { milestone = "gpu_m1" },
-  { lesson = "30_cuda/03_kernels.md" },
-  { milestone = "gpu_m2" },
-  { lesson = "30_cuda/04_reduction.md" },
-  { milestone = "gpu_m3" },
-  { lesson = "30_cuda/05_matmul.md" },
-  { milestone = "gpu_m4" },
-  { lesson = "30_cuda/06_tiling.md" },
-  { milestone = "gpu_m5" },
-  { lesson = "30_cuda/07_backends.md" },
-  { milestone = "gpu_m6" },
-  { lesson = "30_cuda/08_interop.md" },
-  { milestone = "gpu_m7" },
 ]
