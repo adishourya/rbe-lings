@@ -92,6 +92,8 @@ fn main() -> Result<()> {
                     let editing = Command::new("sh")
                         .args(["-c", &format!("{editor} \"$1\""), "sh"])
                         .arg(&path)
+                        // Editors look for the course's settings (`.helix/`) from here.
+                        .current_dir(&root)
                         .spawn();
                     let worked = editing.map_or(Duration::ZERO, |child| wait_for(child, &app));
                     terminal = ratatui::init();

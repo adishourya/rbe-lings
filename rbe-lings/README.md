@@ -41,7 +41,8 @@ toolchain, so the exercises behave the same on every machine.
 
 1. **Read** the page. Scroll to the end, then `n` moves on.
 2. **Try the exercise** that practises that page: `e` opens it in `$VISUAL`/`$EDITOR` (or edit it
-   in another window; `rbe` notices the change).
+   in another window; `rbe` notices the change). In Helix, run `:workspace-trust` once: it loads
+   `.helix/languages.toml`, which makes rust-analyzer check only the exercise you save, not all of them.
 3. **Submit** with `s`: `rbe` builds the exercise, runs its tests, runs clippy and runs the
    program, then shows the result. `n` unlocks only after it passes, and you see how long it
    took, how many submits failed, and what you earned.

@@ -1,0 +1,17 @@
+# Every exercise is a program in one Cargo package, so by default rust-analyzer checks all of them
+# (and their solutions) when you open one. These settings check only the program you save.
+# Helix asks once whether to trust this file: `:workspace-trust`.
+[language-server.rust-analyzer.config]
+check.workspace = false
+check.allTargets = false
+check.command = "clippy"
+check.extraArgs = ["--profile", "test"] # includes the exercise's own tests
+cachePriming.enable = false             # don't index every exercise at the start
+# Helix replaces its own rust-analyzer settings with this table, so these repeat its defaults.
+files.watcher = "server"
+inlayHints.bindingModeHints.enable = false
+inlayHints.closingBraceHints.minLines = 10
+inlayHints.closureReturnTypeHints.enable = "with_block"
+inlayHints.discriminantHints.enable = "fieldless"
+inlayHints.lifetimeElisionHints.enable = "skip_trivial"
+inlayHints.typeHints.hideClosureInitialization = false
