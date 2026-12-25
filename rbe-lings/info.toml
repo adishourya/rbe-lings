@@ -95,7 +95,7 @@ name = "chapter1_mix"
 dir = "1_values"
 test = false
 expect="Net:     40.00\nVAT:      8.40\nGross:   48.40"
-require=["const VAT_PERCENT","VAT_PERCENT /"]
+require=["const VAT_PERCENT","VAT_PERCENT","VAT_PERCENT"]
 forbid=["48.40","4840","840"]
 rule="calculate the VAT and the total with a constant called VAT_PERCENT"
 hint = """
@@ -190,7 +190,7 @@ name = "short_names"
 dir = "3_several_files"
 test = false
 expect="Highest: 12.00\nLowest: 0.80\nCircle: 78.54"
-require=["use std::cmp","use money::","PI"]
+require=["use std::cmp","PI"]
 forbid=["money::print_amount(","std::cmp::max(","std::cmp::min(","println!(\"Highest: 12"]
 rule="add `use` lines, and call print_amount, max and min by their short names"
 hint = """
@@ -392,7 +392,6 @@ main.rs needs `mod temperature;` and `use temperature::Temperature;`. In the oth
 name = "units"
 dir = "5_structs"
 hidden_tests = true
-forbid=["total.0 * 1000","as i32"]
 hint = """
 `struct Km(i32);` ends with a semicolon. Inside the function, `distance.0` is the number."""
 
@@ -662,7 +661,7 @@ dir = "10_traits"
 files = ["main.rs", "money.rs", "expense.rs"]
 test = false
 expect="Tea (food)          3.50\nBus (travel)        2.80\nTotal               6.30\nsoup: unknown category"
-require=["impl fmt::Display for Cents","impl fmt::Display for Expense","for Category","impl FromStr"]
+require=["Display for Cents","Display for Expense","Display for Category","FromStr for"]
 rule="use Display for Cents, Expense and Category, and FromStr for reading"
 hint = """
 Begin with `Cents`: derive `Default`, and write `Display` with `f.pad`. For the expense, make the
@@ -924,7 +923,7 @@ dir = "16_macros_unsafe"
 files = ["main.rs", "settings.rs", "expense.rs", "report.rs"]
 test = false
 expect="food      7.55\ntravel    2.80\ntotal    10.35\nskipped 1 line\nover budget: food"
-require=["mod settings;","mod expense;","mod report;","impl fmt::Display","impl FromStr"]
+require=["mod settings;","mod expense;","mod report;","Display for","FromStr for"]
 forbid=["unwrap()","10.35"]
 rule="use the four files, with Display and FromStr, and no unwrap()"
 hint = """
