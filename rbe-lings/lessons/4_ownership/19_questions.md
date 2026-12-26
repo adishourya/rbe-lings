@@ -47,24 +47,34 @@ What should it give you? The first *byte* is only half of the `É`. The first *l
 by counting bytes, because letters differ in length. Rust doesn't guess, so you say what you mean.
 How to go through a text by letters comes in chapter 7.
 
-## Does `let b = a` copy the letters?
+## Is a reference slower than the value?
 
-That depends on what `a` is:
+Following an address takes a moment. For a long text that's nothing against copying it. For a single
+number it's the other way round: the address is bigger than the number. So pass an `i32` as it is, and
+lend what's big or can't be copied.
 
-```rust
+## Does `&` put something on the heap?
+
+No. The value stays where it is, and you get its address. A reference can point to the stack
+(`&price`), to the heap (a part of a `String`), or into the program itself (a text in quotes).
+
+## What if the owner is moved while I'm looking?
+
+That doesn't compile. Moving puts the 24 bytes in a new place, so your address would be out of date:
+
+```rust,compile_fail
 fn main() {
-    let a = "tea"; // &str
-    let b = a; // copies the address and the length; both can be used
-    println!("{a} {b}");
-
-    let c = String::from("tea");
-    let d = c; // copies address, length and room, and `c` can't be used any more
-    let e = d.clone(); // only this copies the letters
-    println!("{d} {e}");
+    let order = String::from("Tea");
+    let look = &order;
+    let new_owner = order; // error: cannot move out of `order` because it is borrowed
+    println!("{look} {new_owner}");
 }
 ```
 
-Lending something twice is no problem, so a `&` may be copied freely. Owning it twice is one.
+## Can there be a reference to a reference?
+
+Yes, `&&i32`. You rarely make one on purpose, but they turn up, in loops for instance. The dot and
+printing go through both. For the number itself you write `**p`.
 
 ## `push_str("!")` or `push_str(&"!")`?
 
@@ -75,29 +85,6 @@ follows both, but clippy may point it out. You need the `&` for a `String`: `pus
 
 `&str`. It takes both, and texts in quotes. And `&String` lets you do hardly anything more: to
 grow the text you'd need `&mut String` anyway. It's the same with `&[i32]` for lists.
-
-## I passed my `&mut` on. Why can I still use it?
-
-```rust
-fn add_line(log: &mut String) {
-    log.push_str("tea\n");
-}
-
-fn add_two(log: &mut String) {
-    add_line(log); // no `&mut` here: `log` is one already
-    add_line(log); // and we still have it
-}
-
-fn main() {
-    let mut log = String::new();
-    add_two(&mut log);
-    print!("{log}");
-}
-```
-
-There may be only one `&mut` at a time, so it can't be copied. But you can lend on what was lent to
-you, and Rust does that by itself when you call a function. While `add_line` runs, you can't use
-`log`, and afterwards it's yours again.
 
 ## Where does it go on?
 

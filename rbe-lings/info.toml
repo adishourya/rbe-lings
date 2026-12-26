@@ -311,44 +311,6 @@ Print `First` before anything changes, so that this loan is over. Then `order.pu
 directly: you don't need `one` and `two`. Or make `two` only after the last use of `one`."""
 
 [[exercises]]
-name = "views"
-dir = "4_ownership"
-hidden_tests = true
-hint = """
-In "2026-12-24" the year is at 0..4 and the month at 5..7. For `highest`, begin with `amounts[0]`,
-and compare with `*cents`."""
-
-[[exercises]]
-name = "how_big"
-dir = "4_ownership"
-test = false
-expect="&i32: 8\n&[i32]: 16\n[i32; 7]: 28\n&[i32; 7]: 8\nString: 24\n&String: 8\n&str: 16\nLetters copied for year and day: 0"
-quiz=true
-forbid=["size_of"]
-rule="write the plain number you expect"
-hint = """
-A reference is an address (8). If the length isn't part of the type, as in `[i32]` and `str`, the
-reference keeps that too (8 more). A `String` has three such numbers. One i32 has 4 bytes."""
-
-[[exercises]]
-name = "follow_it"
-dir = "4_ownership"
-hidden_tests = true
-hint = """
-To change or compare a number, go there with `*`. Two texts are compared with the same on both
-sides: both with `&`, or both without. And a part of a text can only be given back lent."""
-
-[[exercises]]
-name = "what_is_n"
-dir = "4_ownership"
-hidden_tests = true
-forbid=["clone","to_string"]
-rule="this one works without `clone`"
-hint = """
-If you were lent the list, you're lent its parts, so the first is `&i32`. A `&` after `for` takes the
-reference off. That works for numbers, which can be copied, but not for a `String`."""
-
-[[exercises]]
 name = "same_number_twice"
 dir = "4_ownership"
 test = false
@@ -361,6 +323,94 @@ In C: after the first line `bill` is 200, and so is `*extra`. In Rust, put the n
 of its own first, `let extra = bill;`, and lend that one."""
 
 [[exercises]]
+name = "what_it_holds"
+dir = "4_ownership"
+test = false
+expect="i32: 4\n&i32: 8\nString with 3 letters: 24\nString with 1000 letters: 24\n&String: 8\nCopied for r: 8\nCopied for s: 8\nCopied on the heap: 1000\nCopied for moved: 24"
+quiz=true
+forbid=["size_of"]
+rule="write the plain number you expect"
+hint = """
+An i32 has 32 bits, an address 64. A `String` is an address, a length and the room, however long the
+text is. Lending copies the address, a move copies the variable, and `clone` also the letters."""
+
+[[exercises]]
+name = "point_elsewhere"
+dir = "4_ownership"
+hidden_tests = true
+expect="0 1550\nWater\n350\n405 350 405"
+hint = """
+`*to += *from;` and then `*from = 0;`. For a whole text it's the same: `*order = ...`. But `price`
+itself should get another address, so that's without a `*`."""
+
+[[exercises]]
+name = "star_or_not"
+dir = "4_ownership"
+hidden_tests = true
+hint = """
+To change or compare a number, go there with `*`. Between two references, `==` compares the values
+already. And the dot follows by itself, so `prices.0` is the number."""
+
+[[exercises]]
+name = "lend_on"
+dir = "4_ownership"
+test = false
+expect="Total: 2100"
+require=["add_price(","add_price(","add_lunch(","add_lunch("]
+rule="keep the two calls of add_lunch, and the two of add_price"
+hint = """
+In `add_lunch`, `total` and `soup` are references already, and `drink` is a number. In `main`, `total`
+is the number. `let second = first;` moves the `&mut`, so go on with `second`."""
+
+[[exercises]]
+name = "take_it_out"
+dir = "4_ownership"
+hidden_tests = true
+forbid=["log.clone","names.1.clone"]
+rule="only `first_name` needs a `clone`"
+hint = """
+For `letters`, a `&` before `names.0` and `names.1` is enough. For `empty`, there's
+`std::mem::take(log)`."""
+
+[[exercises]]
+name = "part_sizes"
+dir = "4_ownership"
+test = false
+expect="&String: 8\n&str: 16\n&[i32]: 16\n[i32; 7]: 28\n&[i32; 7]: 8\nLength in month: 2\nLetters copied for month: 0\nBytes in all: 16"
+quiz=true
+forbid=["size_of"]
+rule="write the plain number you expect"
+hint = """
+A view of a part is an address and a length, 8 bytes each. If the length is part of the type, as in
+`[i32; 7]`, the address is enough. And one i32 has 4 bytes."""
+
+[[exercises]]
+name = "whole_or_lent"
+dir = "4_ownership"
+hidden_tests = true
+hint = """
+Compare with the same on both sides: both with `&`, or both without. A part can only be given back
+lent. But a single number is copied out, so that needs no `&`."""
+
+[[exercises]]
+name = "what_is_n"
+dir = "4_ownership"
+hidden_tests = true
+forbid=["clone","to_string"]
+rule="this one works without `clone`"
+hint = """
+If you were lent the list, you're lent its parts, so the first is `&i32`. A `&` after `for` takes the
+reference off. That works for numbers, which can be copied, but not for a `String`."""
+
+[[exercises]]
+name = "views"
+dir = "4_ownership"
+hidden_tests = true
+hint = """
+In "2026-12-24" the year is at 0..4 and the month at 5..7. For `highest`, begin with `amounts[0]`,
+and compare with `*cents`."""
+
+[[exercises]]
 name = "own_or_lend"
 dir = "4_ownership"
 hidden_tests = true
@@ -370,6 +420,17 @@ hint = """
 `price_tag` makes something new, so it gives back a `String`: only the `format!` line is needed.
 The second is just `&text[4..]`. In the third, the text "unknown" in quotes is already a `&str`
 that lives as long as the program."""
+
+[[exercises]]
+name = "does_it_compile"
+dir = "4_ownership"
+test = false
+expect="1: false\n2: true\n3: false\n4: true\n5: false\n6: false\n7: true\n8: false\n9: false\n10: true"
+quiz=true
+rule="at least one of them is different. Try the lines in a program if you like"
+hint = """
+Ask each time: who owns it, who is looking, who may change it, and until which line? A loan ends at
+its last use. A `&` can be copied, a `&mut` moves. A `&` never lets you take something out."""
 
 [[exercises]]
 name = "chapter4_mix"

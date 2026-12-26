@@ -22,7 +22,7 @@ fn main() {
 }
 ```
 
-But `year` on the last page gave back a `&str`, and that was fine. It was a part of what came
+But `year` in the last exercise gave back a `&str`, and that was fine. It was a part of what came
 **in**, and that still belongs to the caller.
 
 So, for giving back text:

@@ -39,7 +39,7 @@ FEATURES = [  # name, pattern, page that teaches it (None: not taught yet)
     ("clone", r"\.clone\(", "4_ownership/03_moving.md"),
     ("&", r"(?<!&)&(?!&)", "4_ownership/05_borrowing.md"),
     ("&mut, *", r"&mut\b|(?<=\s)\*\w", "4_ownership/06_changing_borrowed.md"),
-    ("&str, slices", r"&str\b|&\[|&\w+\[", "4_ownership/08_slices.md"),
+    ("&str, slices", r"&str\b|&\[|&\w+\[", "4_ownership/14_slices.md"),
     ("struct", r"\bstruct\b", "5_structs/01_structs.md"),
     ("attributes, derive", r"#!?\[", "5_structs/02_printing_copying.md"),
     ("impl, self", r"\b(impl|self)\b", "5_structs/03_methods.md"),

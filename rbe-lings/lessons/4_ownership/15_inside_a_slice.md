@@ -1,7 +1,16 @@
-# What's inside a reference?
+# What a slice is made of
 
-In C, a pointer is an address and nothing else. So how can `year.len()` work, if `year` is only a
-view of someone else's letters? Because a `&str` is more than an address:
+A `&String` is 8 bytes, an address. And a `&str`?
+
+```rust
+fn main() {
+    println!("{}", size_of::<&String>()); // 8
+    println!("{}", size_of::<&str>()); // 16
+    println!("{}", size_of::<&[i32]>()); // 16
+}
+```
+
+Twice as much, because there are two things in it: the address, **and the length**.
 
 ```text
 date: String          heap
@@ -18,24 +27,12 @@ year: &str              │   month: &str     │
 └─────────────┘             └─────────────┘
 ```
 
-You can ask how many bytes each takes. The type goes between `::<` and `>`:
+**Why does it need the length?** An `i32` always has 4 bytes, so for a `&i32` the address says it all.
+A `String` stores its own length, so the address is enough for a `&String`, too. But a *part* can
+have any length, and nothing in the letters says where it ends. So the reference has to know.
 
-```rust
-fn main() {
-    println!("{}", size_of::<i32>()); // 4: the number itself
-    println!("{}", size_of::<&i32>()); // 8: an address
-    println!("{}", size_of::<&String>()); // 8: an address, too
-    println!("{}", size_of::<&str>()); // 16: an address and a length
-    println!("{}", size_of::<&[i32]>()); // 16: the same
-    println!("{}", size_of::<String>()); // 24: address, length, room
-}
-```
-
-(An address takes 8 bytes on nearly every computer today.)
-
-An `i32` always has 4 bytes, so for a `&i32` the address says it all. A `String` stores its own
-length, so `&String` needs only the address, too. But a *part* of a text can have any length, and
-nothing in the letters says where the part ends. So the reference has to know.
+And look where the arrows go: straight to the letters, not to `date`. That's one step fewer than with
+a `&String`. There's no *room* in it, because a view can't grow.
 
 ## What is `date[0..4]`, without the `&`?
 
@@ -54,7 +51,18 @@ fn main() {
 ```
 
 With `&date[0..4]` you lend them instead. That makes a new address and length, and copies no
-letters. So read it as "a reference to the part 0 to 4 of `date`".
+letters. Read it as "a reference to the part 0 to 4 of `date`". If `date` is a reference itself, the
+square brackets follow it first, as always: `&date[0..4]` is `&(*date)[0..4]`.
+
+For comparing you don't need a variable, so there it works without: `date[0..4] == other[0..4]`. Just
+keep both sides alike.
+
+## `&String` becomes `&str` by itself
+
+If a function wants a `&str` and you give it a `&String`, Rust makes the view of the whole text for
+you: it reads *where* and *length* and passes those on. The same happens from an array to `&[i32]`.
+It doesn't work the other way round. A `&str` can't become a `&String`, since there may be no `String`
+anywhere.
 
 ## Why Rust does it this way
 
