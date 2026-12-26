@@ -111,7 +111,7 @@ impl App {
 
     /// The results show how the upload went. If they're closed already, say it at the bottom,
     /// after whatever else is there.
-    fn uploaded(&mut self, worked: bool) {
+    pub(super) fn uploaded(&mut self, worked: bool) {
         let before = self.syncing.upload;
         if before == Upload::None || before == Upload::Sent {
             return;

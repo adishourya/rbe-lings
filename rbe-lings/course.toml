@@ -67,7 +67,7 @@ steps = [
 ]
 
 [[chapter]]
-title = "4 · Ownership"
+title = "4 · Ownership and pointers"
 steps = [
   { lesson = "4_ownership/01_string.md" },
   { exercise = "build_order" },

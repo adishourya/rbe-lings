@@ -1,5 +1,6 @@
 //! The whole app, by keys and screens, on a throwaway copy of the course.
 
+use super::syncing::Upload;
 use super::tests_support::{render, step};
 use super::*;
 use crate::course::Step;
@@ -444,9 +445,11 @@ fn a_pass_on_one_computer_shows_up_on_another() {
     assert!(text(&mut app).contains("uploaded ✓"));
     // Moved on before it was done: a word at the bottom.
     solve(&mut app, SECOND, "// solved, too\n");
+    until(&mut app, "up to date");
     app.results = None;
     app.message = None;
-    until(&mut app, "up to date");
+    app.syncing.upload = Upload::Sending; // the real one may be done already
+    app.uploaded(true);
     assert!(text(&mut app).contains("Save uploaded."));
 
     let mut other = two.there.open();
@@ -460,8 +463,10 @@ fn a_pass_on_one_computer_shows_up_on_another() {
 #[test]
 fn newer_work_waits_while_someone_is_working() {
     let two = Two::new("sync-waits");
-    let (mut app, mut other) = (two.here.open(), two.there.open());
+    // One after the other: opened together, both would send their first save.
+    let mut app = two.here.open();
     until(&mut app, "up to date");
+    let mut other = two.there.open();
     until(&mut other, "up to date");
     solve(&mut app, FIRST, "// solved here\n");
     until(&mut app, "up to date");
