@@ -156,6 +156,10 @@ impl App {
                 Style::new().fg(theme::good()),
             ));
         }
+        if let Some(warning) = self.unsent_warning() {
+            lines.push(Line::default());
+            lines.push(Line::styled(warning, gold));
+        }
         lines
     }
 
@@ -190,7 +194,11 @@ impl App {
             .border_type(BorderType::Rounded)
             .border_style(Style::new().fg(theme::accent()))
             .title_bottom(Line::styled(
-                " everything is saved ",
+                if self.unsent_warning().is_some() {
+                    " saved on this computer "
+                } else {
+                    " everything is saved "
+                },
                 Style::new().fg(theme::dim()),
             ));
         f.render_widget(Clear, place);

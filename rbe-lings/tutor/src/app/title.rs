@@ -25,6 +25,8 @@ pub enum Entry {
     /// Do an exercise again that was hard some days ago.
     Practise(usize),
     Slot(usize),
+    /// The state of the sync with other computers; choosing it syncs.
+    Sync,
     Stats,
     Quit,
 }
@@ -32,6 +34,7 @@ pub enum Entry {
 impl App {
     pub fn show_title(&mut self) {
         self.save();
+        self.count_unsent();
         self.title_entries = [Entry::Continue]
             .into_iter()
             .chain(self.practice().map(Entry::Practise))
@@ -40,6 +43,7 @@ impl App {
                     .filter(|_| self.saves.is_some())
                     .map(Entry::Slot),
             )
+            .chain(self.saves.is_some().then_some(Entry::Sync))
             .chain([Entry::Stats, Entry::Quit])
             .collect();
         self.title_row = 0;
@@ -89,6 +93,7 @@ impl App {
                 Entry::Continue => self.resume(),
                 Entry::Practise(i) => self.practise(i),
                 Entry::Slot(slot) => self.open_slot(slot),
+                Entry::Sync => self.sync_chosen(),
                 Entry::Stats => self.screen = Screen::Stats,
                 Entry::Quit => return Action::Quit,
             },
@@ -291,6 +296,7 @@ impl App {
                     ),
                 ],
                 Entry::Slot(slot) => self.slot_line(slot),
+                Entry::Sync => self.sync_line(),
                 Entry::Stats => vec![Span::raw("Badges and stats")],
                 Entry::Quit => vec![Span::raw("Quit")],
             };

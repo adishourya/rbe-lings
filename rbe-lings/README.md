@@ -86,10 +86,12 @@ once on every computer, in this directory:
 rbe sync setup YOUR-NAME/rbe-saves
 ```
 
-From then on `rbe` gets the newest saves when it starts, pushes in the background each time an exercise
-passes, and syncs once more when you quit. Offline, everything works as usual and is sent later.
-`rbe sync` does it by hand. git needs to be able to push there without asking for a password
-(`gh auth login` sets that up).
+From then on `rbe` looks for newer work in the background when it starts, pushes each time an exercise
+passes, and syncs once more when you quit. The menu has a **Sync** row that shows where you stand;
+`enter` on it syncs now. If newer work arrives while you're in an exercise, your files stay as they
+are until you choose Sync. Offline, everything works as usual and is sent later; the question before
+leaving tells you if something isn't uploaded yet. `rbe sync` does it from the shell. git needs to be
+able to push without asking for a password (`gh auth login`, then `gh auth setup-git`).
 
 Steps done on either computer count. If you changed the same exercise on both, a solved version
 wins over an unsolved one, otherwise the one on the computer that syncs last; the other version is kept in

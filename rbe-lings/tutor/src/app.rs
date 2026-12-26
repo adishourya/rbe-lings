@@ -5,20 +5,21 @@ mod profile;
 mod results;
 #[cfg(test)]
 pub(crate) mod save_tests;
+mod syncing;
 mod title;
 mod widgets;
 
 use self::leave::Leaving;
 use self::results::Results;
+use self::syncing::Syncing;
 use self::title::Entry;
 use self::widgets::{bar, stars};
 use crate::check::{self, CheckResult};
 use crate::course::{Course, Progress, StepKind, format_minutes, split_note};
 use crate::markdown;
 use crate::reset;
-use crate::save::{self, Saves};
+use crate::save::Saves;
 use crate::stats::{self, Stats};
-use crate::sync::Sync;
 use crate::theme;
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
@@ -133,8 +134,7 @@ pub struct App {
     // saves and stats
     /// `None` in tests, or if the save folder can't be used: then only progress is kept.
     saves: Option<Saves>,
-    /// `None` unless the learner connected a repository with `rbe sync`.
-    sync: Option<Sync>,
+    syncing: Syncing,
     stats: Stats,
     /// Shown over the exercise that just passed.
     results: Option<Results>,
@@ -191,7 +191,7 @@ impl App {
             appendix_open: false,
             leaving: None,
             saves: None,
-            sync: None,
+            syncing: Syncing::default(),
             stats: Stats::default(),
             results: None,
             stats_scroll: Scroll::default(),
@@ -226,11 +226,7 @@ impl App {
             Ok(saves) => {
                 self.saves = Some(saves);
                 self.reload();
-                match Sync::open(&self.course.root.join(save::DIR)) {
-                    Ok(sync) => self.sync = sync,
-                    Err(e) => self.message = Some((format!("Not synced: {e:#}."), theme::gold())),
-                }
-                self.sync_now();
+                self.open_sync();
             }
             Err(e) => {
                 self.message = Some((
@@ -248,58 +244,9 @@ impl App {
         self.message = message;
     }
 
-    pub fn syncs(&self) -> bool {
-        self.sync.is_some()
-    }
-
     /// The last thing the learner was told.
     pub fn last_message(&self) -> Option<&str> {
         self.message.as_ref().map(|(text, _)| text.as_str())
-    }
-
-    /// Exchanges the saves with the other computers. Only at the start and on leaving: it can
-    /// change the exercise files. Returns whether it worked.
-    pub fn sync_now(&mut self) -> bool {
-        if self.sync.is_none() || self.saves.is_none() {
-            return false;
-        }
-        self.message = None;
-        self.save();
-        if self.message.is_some() {
-            return false; // not even saved here: that message matters more
-        }
-        let (Some(sync), Some(saves)) = (&mut self.sync, &mut self.saves) else {
-            return false;
-        };
-        let result = sync.run(|| saves.reopen());
-        let worked = result.is_ok();
-        let (message, colour) = match result {
-            Ok(report) => {
-                if report.received {
-                    self.reload();
-                }
-                match report.conflicts.len() {
-                    0 if report.received => (
-                        "Synced: got newer work from another computer.".into(),
-                        theme::good(),
-                    ),
-                    0 => ("Synced.".into(), theme::good()),
-                    n => (
-                        format!(
-                            "Synced. {n} file(s) had changed on both computers: the other version is in .rbe-saves/{}.",
-                            report.conflicts[0]
-                        ),
-                        theme::gold(),
-                    ),
-                }
-            }
-            Err(e) => (
-                format!("Saved on this computer, but not synced: {e:#}."),
-                theme::gold(),
-            ),
-        };
-        self.message = Some((message, colour));
-        worked
     }
 
     /// Takes over the progress and stats of the slot that was just opened.
@@ -639,15 +586,10 @@ impl App {
     /// Called every loop iteration: collect a finished check, notice edits made in another window.
     pub fn tick(&mut self) {
         self.tick = self.tick.wrapping_add(1);
+        self.tick_sync();
         self.run_clock();
         if self.saves.is_some() && self.last_save.elapsed() > AUTOSAVE && self.checking.is_none() {
             self.save();
-        }
-        if let Some(Err(e)) = self.sync.as_mut().and_then(Sync::poll) {
-            self.message = Some((
-                format!("Saved on this computer. It syncs when you quit ({e:#})."),
-                theme::gold(),
-            ));
         }
         if let Some(rx) = &self.checking
             && let Ok(result) = rx.try_recv()
@@ -695,16 +637,6 @@ impl App {
         }
     }
 
-    /// Sends the exercise that just passed to the repository, without waiting for it.
-    fn push_soon(&mut self) {
-        let what = format!("passed {}", self.course.steps[self.idx].key());
-        if let Some(sync) = &mut self.sync
-            && let Err(e) = sync.push_soon(&what)
-        {
-            self.message = Some((format!("Not synced: {e:#}."), theme::bad()));
-        }
-    }
-
     /// When the file being edited last changed.
     pub fn edited_at(&self) -> Option<SystemTime> {
         let file = self.exercise_file()?;
@@ -740,6 +672,7 @@ impl App {
         }
         match self.key(key) {
             Action::Quit => {
+                self.count_unsent();
                 self.leaving = Some(Leaving::new());
                 Action::None
             }

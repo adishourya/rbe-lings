@@ -65,9 +65,6 @@ fn main() -> Result<()> {
     }
 
     let mut app = App::new(course::Course::load(&root)?);
-    if root.join(save::DIR).join("sync.git").is_dir() {
-        println!("Syncing your saves…");
-    }
     app.open_saves();
     app.start();
     let mut terminal = ratatui::init();
@@ -136,9 +133,11 @@ fn sync_saves(root: &std::path::Path) -> Result<()> {
     }
     let mut app = App::new(course::Course::load(root)?);
     app.open_saves();
-    match app.last_message() {
-        Some(message) => println!("{message}"),
-        None => println!("These saves aren't synced yet: rbe sync setup OWNER/NAME"),
+    if app.syncs() {
+        app.sync_now();
+        println!("{}", app.last_message().unwrap_or_default());
+    } else {
+        println!("{}", app.why_not_synced());
     }
     Ok(())
 }

@@ -26,7 +26,9 @@ const HEAD: &str = "refs/heads/main";
 const THEIRS: &str = "refs/remotes/origin/main";
 /// How long the network may take while someone waits, and in the background.
 const PATIENCE: Duration = Duration::from_secs(10);
-const BACKGROUND: Duration = Duration::from_secs(60);
+const BACKGROUND: Duration = Duration::from_secs(20);
+/// Its time is that of the last sync that worked.
+const SYNCED: &str = "rbe-synced";
 
 type Files = BTreeMap<String, String>;
 
@@ -57,11 +59,54 @@ pub struct Report {
     pub conflicts: Vec<String>,
 }
 
+enum Job {
+    Fetch,
+    /// Commit these slots, saying what happened, and push.
+    Send(Slots, String),
+    /// Push what's already committed.
+    Push,
+}
+
+/// What came of a job in the background.
+pub enum Answer {
+    Fetched(Result<()>),
+    Pushed(Result<()>),
+}
+
+/// Work on this computer that the repository doesn't have.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Unsent {
+    pub steps: usize,
+    pub files: usize,
+}
+
+impl Unsent {
+    pub fn is_empty(&self) -> bool {
+        *self == Unsent::default()
+    }
+}
+
+impl std::fmt::Display for Unsent {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        let count = |n: usize, what: &str| match n {
+            0 => None,
+            1 => Some(format!("1 {what}")),
+            n => Some(format!("{n} {what}s")),
+        };
+        let parts = [
+            count(self.steps, "finished step"),
+            count(self.files, "changed file"),
+        ];
+        let parts: Vec<String> = parts.into_iter().flatten().collect();
+        f.write_str(&parts.join(", "))
+    }
+}
+
 pub struct Sync {
     /// `.rbe-saves`
     dir: PathBuf,
-    jobs: Sender<(Slots, String)>,
-    results: Receiver<Result<()>>,
+    jobs: Sender<Job>,
+    answers: Receiver<Answer>,
     pending: usize,
     /// Held as long as this rbe runs: only one window at a time may sync.
     _lock: File,
@@ -490,6 +535,10 @@ fn send(repo: &Path, slots: &Slots, what: &str) -> Result<()> {
     push(repo, BACKGROUND)
 }
 
+fn mark_synced(repo: &Path) {
+    let _ = fs::write(repo.join(SYNCED), "");
+}
+
 /// `owner/name` is short for a GitHub repository.
 fn address(repo: &str) -> String {
     let short = repo.split('/').count() == 2 && !repo.contains([':', '.', '~']);
@@ -559,11 +608,19 @@ impl Sync {
             }
             std::thread::sleep(Duration::from_millis(20));
         }
-        let (jobs, todo) = mpsc::channel::<(Slots, String)>();
-        let (done, results) = mpsc::channel();
+        let (jobs, todo) = mpsc::channel::<Job>();
+        let (done, answers) = mpsc::channel();
         std::thread::spawn(move || {
-            for (slots, what) in todo {
-                if done.send(send(&repo, &slots, &what)).is_err() {
+            for job in todo {
+                let answer = match job {
+                    Job::Fetch => Answer::Fetched(fetch(&repo)),
+                    Job::Send(slots, what) => Answer::Pushed(send(&repo, &slots, &what)),
+                    Job::Push => Answer::Pushed(push(&repo, BACKGROUND)),
+                };
+                if matches!(answer, Answer::Pushed(Ok(()))) {
+                    mark_synced(&repo);
+                }
+                if done.send(answer).is_err() {
                     return;
                 }
             }
@@ -571,7 +628,7 @@ impl Sync {
         Ok(Some(Sync {
             dir: dir.to_path_buf(),
             jobs,
-            results,
+            answers,
             pending: 0,
             _lock: lock,
         }))
@@ -579,28 +636,112 @@ impl Sync {
 
     /// Pushes the slots as they are now, in the background.
     pub fn push_soon(&mut self, what: &str) -> Result<()> {
-        self.jobs.send((read_dir(&self.dir)?, what.to_string()))?;
-        self.pending += 1;
+        self.start(Job::Send(read_dir(&self.dir)?, what.to_string()));
         Ok(())
     }
 
-    /// The result of a background push that finished since the last call.
-    pub fn poll(&mut self) -> Option<Result<()>> {
-        let result = self.results.try_recv().ok()?;
-        self.pending -= 1;
-        Some(result)
+    /// Asks the repository for news, in the background.
+    pub fn check_soon(&mut self) {
+        self.start(Job::Fetch);
     }
 
-    /// Fetches, merges and pushes. The slots must be up to date with the working files; `apply`
-    /// is called after they changed, to do the opposite.
-    pub fn run(&mut self, apply: impl FnOnce() -> Result<()>) -> Result<Report> {
+    fn start(&mut self, job: Job) {
+        if self.jobs.send(job).is_ok() {
+            self.pending += 1;
+        }
+    }
+
+    /// Something is going on in the background.
+    pub fn busy(&self) -> bool {
+        self.pending > 0
+    }
+
+    /// How long ago everything was last in the repository.
+    pub fn last_synced(&self) -> Option<Duration> {
+        let file = fs::metadata(self.dir.join(REPO).join(SYNCED)).ok()?;
+        file.modified().ok()?.elapsed().ok()
+    }
+
+    /// The computer that pushed something this one doesn't have, as of the last check.
+    pub fn newer(&self) -> Option<String> {
+        let repo = &self.dir.join(REPO);
+        let theirs = commit_of(repo, THEIRS)?;
+        if let Some(head) = commit_of(repo, HEAD)
+            && common(repo, &head, &theirs).as_ref() == Some(&theirs)
+        {
+            return None;
+        }
+        let subject = local(repo, &["log", "-1", "--format=%s", &theirs]).ok()?;
+        let subject = String::from_utf8_lossy(&subject).into_owned();
+        Some(subject.split(':').next().unwrap_or_default().trim().into())
+    }
+
+    /// What changed here since the last version that the repository has too.
+    pub fn unsent(&self) -> Result<Unsent> {
+        let repo = &self.dir.join(REPO);
+        let sent = match (commit_of(repo, HEAD), commit_of(repo, THEIRS)) {
+            (Some(head), Some(theirs)) => common(repo, &head, &theirs),
+            _ => None,
+        };
+        let sent = sent.map_or(Ok(Slots::new()), |commit| read_commit(repo, &commit))?;
+        let ours = read_dir(&self.dir)?;
+        let mut unsent = Unsent::default();
+        let nothing = Slot::default();
+        for n in 1..=SLOTS {
+            let (o, s) = (
+                ours.get(&n).unwrap_or(&nothing),
+                sent.get(&n).unwrap_or(&nothing),
+            );
+            unsent.steps += o.progress.done.difference(&s.progress.done).count();
+            let names: BTreeSet<&String> = o.files.keys().chain(s.files.keys()).collect();
+            let changed = names
+                .iter()
+                .filter(|f| o.files.get(**f) != s.files.get(**f));
+            unsent.files += changed.count();
+        }
+        Ok(unsent)
+    }
+
+    /// The answer of a background job that finished since the last call.
+    pub fn poll(&mut self) -> Option<Answer> {
+        let answer = self.answers.try_recv().ok()?;
+        self.pending -= 1;
+        Some(answer)
+    }
+
+    /// Fetches, merges and pushes, and waits for it. See `merge` for `apply`.
+    pub fn run(&mut self, apply: &mut dyn FnMut() -> Result<()>) -> Result<Report> {
         // The background thread uses the same repository.
         while self.pending > 0 {
-            let _ = self.results.recv()?;
+            let _ = self.answers.recv()?;
             self.pending -= 1;
         }
         let repo = &self.dir.join(REPO);
         fetch(repo)?;
+        let (report, unpushed) = self.merge(apply)?;
+        if unpushed {
+            push(repo, PATIENCE)?;
+        }
+        mark_synced(repo);
+        Ok(report)
+    }
+
+    /// After a check: merges, and pushes in the background. Also returns whether it pushes.
+    pub fn settle(&mut self, apply: &mut dyn FnMut() -> Result<()>) -> Result<(Report, bool)> {
+        let (report, unpushed) = self.merge(apply)?;
+        if unpushed {
+            self.start(Job::Push);
+        } else {
+            mark_synced(&self.dir.join(REPO));
+        }
+        Ok((report, unpushed))
+    }
+
+    /// Merges what the last check found, and returns whether there's something to push. Nothing
+    /// may go on in the background. The slots must be up to date with the working files; `apply`
+    /// is called after they changed, to do the opposite.
+    fn merge(&mut self, apply: &mut dyn FnMut() -> Result<()>) -> Result<(Report, bool)> {
+        let repo = &self.dir.join(REPO);
         let (head, theirs) = (commit_of(repo, HEAD), commit_of(repo, THEIRS));
         let ours = read_dir(&self.dir)?;
         let read = |commit: &Option<String>| match commit {
@@ -644,14 +785,12 @@ impl Sync {
                 let message = format!("{}: sync", machine());
                 commit(repo, &merged, &parents, &message)?;
             }
-            if commit_of(repo, HEAD) != theirs {
-                push(repo, PATIENCE)?;
-            }
         }
-        Ok(Report {
+        let report = Report {
             received,
             conflicts: aside.into_keys().collect(),
-        })
+        };
+        Ok((report, commit_of(repo, HEAD) != theirs))
     }
 }
 

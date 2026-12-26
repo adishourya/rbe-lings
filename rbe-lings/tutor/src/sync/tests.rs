@@ -41,7 +41,11 @@ fn get(dir: &Path) -> Slot {
 }
 
 fn sync(dir: &Path) -> Report {
-    Sync::open(dir).unwrap().unwrap().run(|| Ok(())).unwrap()
+    Sync::open(dir)
+        .unwrap()
+        .unwrap()
+        .run(&mut || Ok(()))
+        .unwrap()
 }
 
 fn slot(done: &[&str], a: Option<&str>) -> Slot {
@@ -146,7 +150,7 @@ fn an_interrupted_sync_loses_nothing() {
     let stopped = Sync::open(&first)
         .unwrap()
         .unwrap()
-        .run(|| bail!("power cut"));
+        .run(&mut || bail!("power cut"));
     assert!(stopped.is_err());
     // The next start first saves the working files, which are still the old ones.
     put(&first, &slot(&["one"], Some("old")));
@@ -182,7 +186,7 @@ fn a_pass_is_pushed_in_the_background_even_if_another_computer_was_first() {
         let mut sync = Sync::open(dir).unwrap().unwrap();
         sync.push_soon("passed").unwrap();
         let result = loop {
-            if let Some(result) = sync.poll() {
+            if let Some(Answer::Pushed(result)) = sync.poll() {
                 break result;
             }
             std::thread::sleep(Duration::from_millis(5));
@@ -196,7 +200,7 @@ fn a_pass_is_pushed_in_the_background_even_if_another_computer_was_first() {
         "the other computer's work is never overwritten"
     );
     assert!(
-        window.run(|| Ok(())).unwrap().received,
+        window.run(&mut || Ok(())).unwrap().received,
         "leaving settles it"
     );
     assert_eq!(get(&first).progress.done.len(), 3);
@@ -212,7 +216,13 @@ fn offline_changes_nothing_here() {
     sync(&first);
     fs::rename(w.shared(), w.0.join("unplugged")).unwrap();
     put(&first, &slot(&["one", "two"], Some("more")));
-    assert!(Sync::open(&first).unwrap().unwrap().run(|| Ok(())).is_err());
+    assert!(
+        Sync::open(&first)
+            .unwrap()
+            .unwrap()
+            .run(&mut || Ok(()))
+            .is_err()
+    );
     assert_eq!(get(&first), slot(&["one", "two"], Some("more")));
     fs::rename(w.0.join("unplugged"), w.shared()).unwrap();
     sync(&first);
@@ -228,7 +238,7 @@ fn a_repository_with_something_else_is_refused() {
     feed(&w.shared(), &["fast-import", "--quiet"], input.into()).unwrap();
     let before = commit_of(&w.shared(), HEAD);
     let first = w.computer("first", &slot(&["one"], None));
-    let result = Sync::open(&first).unwrap().unwrap().run(|| Ok(()));
+    let result = Sync::open(&first).unwrap().unwrap().run(&mut || Ok(()));
     assert!(format!("{:#}", result.unwrap_err()).contains("isn't a save"));
     assert_eq!(commit_of(&w.shared(), HEAD), before);
 }
@@ -259,4 +269,28 @@ fn save_paths() {
     }
     assert_eq!(address("me/saves"), "https://github.com/me/saves.git");
     assert_eq!(address("git@host:me/saves.git"), "git@host:me/saves.git");
+}
+
+#[test]
+fn what_is_unsent_and_who_is_ahead() {
+    let w = World::new("status");
+    let first = w.computer("first", &slot(&["one"], Some("mine")));
+    let mut window = Sync::open(&first).unwrap().unwrap();
+    assert_eq!(
+        window.unsent().unwrap().to_string(),
+        "1 finished step, 1 changed file"
+    );
+    window.run(&mut || Ok(())).unwrap();
+    assert!(window.unsent().unwrap().is_empty() && window.last_synced().is_some());
+    put(&first, &slot(&["one", "two", "three"], Some("mine")));
+    assert_eq!(window.unsent().unwrap().to_string(), "2 finished steps");
+    assert_eq!(window.newer(), None);
+
+    let second = w.computer("second", &slot(&["four"], None));
+    sync(&second);
+    fetch(&first.join(REPO)).unwrap();
+    assert_eq!(window.newer(), Some(machine()));
+    let (report, push) = window.settle(&mut || Ok(())).unwrap();
+    assert!(report.received && push);
+    assert_eq!(window.newer(), None);
 }

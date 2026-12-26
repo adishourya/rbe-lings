@@ -372,45 +372,161 @@ fn leaving_asks_first() {
     assert!(text(&mut app).contains("whole course"));
 }
 
+/// Two computers that share a repository.
+struct Two {
+    here: Copy,
+    there: Copy,
+}
+
+impl Two {
+    fn new(name: &str) -> Two {
+        let two = Two {
+            here: Copy::new(&format!("{name}-here")),
+            there: Copy::new(&format!("{name}-there")),
+        };
+        let init = std::process::Command::new("git")
+            .args(["init", "--quiet", "--bare"])
+            .arg(two.shared())
+            .status();
+        assert!(init.unwrap().success());
+        for copy in [&two.here, &two.there] {
+            let saves = copy.root().join(".rbe-saves");
+            crate::sync::set_up(&saves, two.shared().to_str().unwrap()).unwrap();
+        }
+        two
+    }
+    fn shared(&self) -> PathBuf {
+        self.here.0.join("shared.git")
+    }
+}
+
+/// Runs the app until its menu row says this.
+fn until(app: &mut App, what: &str) {
+    let start = Instant::now();
+    loop {
+        app.tick();
+        let line: String = app.sync_line().iter().map(|s| s.content.clone()).collect();
+        if line.contains(what) {
+            return;
+        }
+        let late = start.elapsed() > Duration::from_secs(30);
+        assert!(!late, "{line:?} instead of {what:?}, {:?}", app.message);
+        std::thread::sleep(Duration::from_millis(10));
+    }
+}
+
+/// Solves an exercise with this text, as if in an editor.
+fn solve(app: &mut App, name: &str, text: &str) {
+    choose(app, Entry::Continue);
+    app.enter(step(app, name));
+    std::fs::write(app.exercise_file().unwrap(), text).unwrap();
+    result(app, true);
+}
+
+fn source(copy: &Copy, app: &App, name: &str) -> String {
+    let StepKind::Task(task) = &app.course.steps[step(app, name)].kind else {
+        panic!("not an exercise");
+    };
+    std::fs::read_to_string(copy.root().join(&task.files[0])).unwrap()
+}
+
+const FIRST: &str = "exercise:first_line";
+const SECOND: &str = "exercise:running_total";
+
 #[test]
 fn a_pass_on_one_computer_shows_up_on_another() {
-    let (here, there) = (Copy::new("sync-here"), Copy::new("sync-there"));
-    let shared = here.0.join("shared.git");
-    let init = std::process::Command::new("git")
-        .args(["init", "--quiet", "--bare"])
-        .arg(&shared)
-        .status();
-    assert!(init.unwrap().success());
-    for copy in [&here, &there] {
-        crate::sync::set_up(&copy.root().join(".rbe-saves"), shared.to_str().unwrap()).unwrap();
-    }
-    let mut app = here.open();
-    choose(&mut app, Entry::Continue);
-    let i = step(&app, "exercise:first_line");
-    app.enter(i);
-    let file = app.exercise_file().unwrap();
-    let rel = file.strip_prefix(here.root()).unwrap().to_path_buf();
-    std::fs::write(&file, "// solved here\n").unwrap();
-    result(&mut app, true);
-    let start = Instant::now();
-    let pushed = || {
-        let log = std::process::Command::new("git")
-            .arg("--git-dir")
-            .arg(&shared)
-            .args(["log", "--format=%s", "main"])
-            .output()
-            .unwrap();
-        String::from_utf8_lossy(&log.stdout).contains("passed exercise:first_line")
-    };
-    while !pushed() {
-        assert!(start.elapsed() < Duration::from_secs(20), "not pushed");
-        std::thread::sleep(Duration::from_millis(50));
-    }
+    let two = Two::new("sync-pass");
+    let mut app = two.here.open();
+    until(&mut app, "up to date");
+    solve(&mut app, FIRST, "// solved here\n");
+    until(&mut app, "up to date, synced just now");
 
-    let mut other = there.open();
-    let i = step(&other, "exercise:first_line");
-    assert!(other.is_done(i));
-    let text = std::fs::read_to_string(there.root().join(&rel)).unwrap();
-    assert_eq!(text, "// solved here\n", "the working file came along");
-    assert!(other.sync_now());
+    let mut other = two.there.open();
+    assert!(!other.is_done(step(&other, FIRST)), "the menu doesn't wait");
+    until(&mut other, "up to date");
+    assert!(other.is_done(step(&other, FIRST)));
+    assert_eq!(source(&two.there, &other, FIRST), "// solved here\n");
+    assert!(text(&mut other).contains("got newer work"));
+}
+
+#[test]
+fn newer_work_waits_while_someone_is_working() {
+    let two = Two::new("sync-waits");
+    let (mut app, mut other) = (two.here.open(), two.there.open());
+    until(&mut app, "up to date");
+    until(&mut other, "up to date");
+    solve(&mut app, FIRST, "// solved here\n");
+    until(&mut app, "up to date");
+
+    // The other computer doesn't know yet: its push is refused.
+    let before = source(&two.there, &other, FIRST);
+    solve(&mut other, SECOND, "// solved there\n");
+    until(&mut other, "newer work from");
+    assert_eq!(
+        source(&two.there, &other, FIRST),
+        before,
+        "files stay as they are"
+    );
+    assert!(other.message.as_ref().unwrap().0.contains("Newer work"));
+
+    other.show_title();
+    assert!(text(&mut other).contains("press enter to get it"));
+    other.tick();
+    assert_eq!(
+        source(&two.there, &other, FIRST),
+        before,
+        "not without asking"
+    );
+    choose(&mut other, Entry::Sync);
+    until(&mut other, "up to date");
+    assert_eq!(source(&two.there, &other, FIRST), "// solved here\n");
+    assert_eq!(source(&two.there, &other, SECOND), "// solved there\n");
+    assert!(other.is_done(step(&other, FIRST)) && other.is_done(step(&other, SECOND)));
+
+    app.show_title();
+    choose(&mut app, Entry::Sync);
+    until(&mut app, "up to date");
+    assert!(app.is_done(step(&app, SECOND)));
+}
+
+#[test]
+fn work_that_could_not_be_sent_is_mentioned() {
+    let two = Two::new("sync-offline");
+    let mut app = two.here.open();
+    until(&mut app, "up to date");
+    key(&mut app, KeyCode::Char('q'));
+    assert!(text(&mut app).contains("everything is saved"));
+    key(&mut app, KeyCode::Char('x'));
+
+    let unplugged = two.here.0.join("unplugged");
+    std::fs::rename(two.shared(), &unplugged).unwrap();
+    solve(&mut app, FIRST, "// solved here\n");
+    until(
+        &mut app,
+        "not uploaded yet: 1 finished step, 1 changed file · couldn't sync",
+    );
+    app.results = None;
+    app.show_title();
+    key(&mut app, KeyCode::Char('q'));
+    let screen = text(&mut app);
+    assert!(
+        screen.contains("Not uploaded yet: 1 finished step"),
+        "{screen}"
+    );
+    assert!(screen.contains("saved on this computer"), "{screen}");
+    key(&mut app, KeyCode::Char('x'));
+
+    std::fs::rename(&unplugged, two.shared()).unwrap();
+    choose(&mut app, Entry::Sync);
+    until(&mut app, "up to date");
+    assert!(text(&mut app).contains("Synced."));
+}
+
+#[test]
+fn without_a_repository_the_menu_shows_how() {
+    let copy = Copy::new("sync-none");
+    let mut app = copy.open();
+    assert!(text(&mut app).contains("not connected"));
+    choose(&mut app, Entry::Sync);
+    assert!(text(&mut app).contains("rbe sync setup"));
 }
