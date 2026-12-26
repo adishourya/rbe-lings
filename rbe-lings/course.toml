@@ -85,8 +85,17 @@ steps = [
   { exercise = "too_many_loans" },
   { lesson = "4_ownership/08_slices.md" },
   { exercise = "views" },
+  { lesson = "4_ownership/08a_inside_a_reference.md" },
+  { exercise = "how_big" },
+  { lesson = "4_ownership/08b_following.md" },
+  { exercise = "follow_it" },
+  { lesson = "4_ownership/08c_loop_variable.md" },
+  { exercise = "what_is_n" },
+  { lesson = "4_ownership/08d_one_changer.md" },
+  { exercise = "same_number_twice" },
   { lesson = "4_ownership/09_no_dangling.md" },
   { exercise = "own_or_lend" },
+  { lesson = "4_ownership/10_questions.md" },
   { exercise = "chapter4_mix" },
 ]
 

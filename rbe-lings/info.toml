@@ -319,6 +319,48 @@ In "2026-12-24" the year is at 0..4 and the month at 5..7. For `highest`, begin 
 and compare with `*cents`."""
 
 [[exercises]]
+name = "how_big"
+dir = "4_ownership"
+test = false
+expect="&i32: 8\n&[i32]: 16\n[i32; 7]: 28\n&[i32; 7]: 8\nString: 24\n&String: 8\n&str: 16\nLetters copied for year and day: 0"
+quiz=true
+forbid=["size_of"]
+rule="write the plain number you expect"
+hint = """
+A reference is an address (8). If the length isn't part of the type, as in `[i32]` and `str`, the
+reference keeps that too (8 more). A `String` has three such numbers. One i32 has 4 bytes."""
+
+[[exercises]]
+name = "follow_it"
+dir = "4_ownership"
+hidden_tests = true
+hint = """
+To change or compare a number, go there with `*`. Two texts are compared with the same on both
+sides: both with `&`, or both without. And a part of a text can only be given back lent."""
+
+[[exercises]]
+name = "what_is_n"
+dir = "4_ownership"
+hidden_tests = true
+forbid=["clone","to_string"]
+rule="this one works without `clone`"
+hint = """
+If you were lent the list, you're lent its parts, so the first is `&i32`. A `&` after `for` takes the
+reference off. That works for numbers, which can be copied, but not for a `String`."""
+
+[[exercises]]
+name = "same_number_twice"
+dir = "4_ownership"
+test = false
+expect="In C: 400\nIn Rust: 300"
+quiz=true
+require=["*total += *extra;","*total += *extra;","add_twice(&mut bill"]
+rule="that's not it yet. In C, `*extra` is `bill` itself, so it's a different number in the second line. In Rust, `add_twice` stays as it is and is called with `&mut bill`"
+hint = """
+In C: after the first line `bill` is 200, and so is `*extra`. In Rust, put the number in a variable
+of its own first, `let extra = bill;`, and lend that one."""
+
+[[exercises]]
 name = "own_or_lend"
 dir = "4_ownership"
 hidden_tests = true

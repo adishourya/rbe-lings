@@ -166,6 +166,12 @@ impl App {
             format!("+{}", count(r.xp)),
             format!("{} in all · {}", self.xp(), self.rank()),
         ));
+        if let Some((text, colour)) = self.upload_note() {
+            lines.push(Line::from(vec![
+                Span::styled(format!("{:>16}   ", "save"), dim),
+                Span::styled(text, Style::new().fg(colour)),
+            ]));
+        }
 
         lines.push(Line::default());
         if let Some(rank) = r.rank {

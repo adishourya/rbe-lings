@@ -439,7 +439,15 @@ fn a_pass_on_one_computer_shows_up_on_another() {
     let mut app = two.here.open();
     until(&mut app, "up to date");
     solve(&mut app, FIRST, "// solved here\n");
+    assert!(text(&mut app).contains("uploading…"));
     until(&mut app, "up to date, synced just now");
+    assert!(text(&mut app).contains("uploaded ✓"));
+    // Moved on before it was done: a word at the bottom.
+    solve(&mut app, SECOND, "// solved, too\n");
+    app.results = None;
+    app.message = None;
+    until(&mut app, "up to date");
+    assert!(text(&mut app).contains("Save uploaded."));
 
     let mut other = two.there.open();
     assert!(!other.is_done(step(&other, FIRST)), "the menu doesn't wait");
@@ -505,6 +513,7 @@ fn work_that_could_not_be_sent_is_mentioned() {
         &mut app,
         "not uploaded yet: 1 finished step, 1 changed file · couldn't sync",
     );
+    assert!(text(&mut app).contains("not uploaded, will try again"));
     app.results = None;
     app.show_title();
     key(&mut app, KeyCode::Char('q'));

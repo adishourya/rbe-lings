@@ -16,8 +16,19 @@ use std::time::{Duration, Instant};
 /// How long after a problem to try again.
 const RETRY: Duration = Duration::from_secs(120);
 
+/// What became of the exercise that just passed.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(super) enum Upload {
+    #[default]
+    None,
+    Sending,
+    Sent,
+    Failed,
+}
+
 #[derive(Default)]
 pub struct Syncing {
+    pub(super) upload: Upload,
     /// `None` unless the learner connected a repository with `rbe sync`.
     sync: Option<Sync>,
     /// Why a connected repository can't be used.
@@ -88,10 +99,48 @@ impl App {
     /// Sends the exercise that just passed, without waiting for it.
     pub(super) fn push_soon(&mut self) {
         let what = format!("passed {}", self.course.steps[self.idx].key());
-        if let Some(sync) = &mut self.syncing.sync
-            && let Err(e) = sync.push_soon(&what)
-        {
+        let Some(sync) = &mut self.syncing.sync else {
+            return;
+        };
+        self.syncing.upload = Upload::Sending;
+        if let Err(e) = sync.push_soon(&what) {
+            self.syncing.upload = Upload::Failed;
             self.syncing.problem = Some(format!("{e:#}"));
+        }
+    }
+
+    /// The results show how the upload went. If they're closed already, say it at the bottom,
+    /// after whatever else is there.
+    fn uploaded(&mut self, worked: bool) {
+        let before = self.syncing.upload;
+        if before == Upload::None || before == Upload::Sent {
+            return;
+        }
+        let (now, text, colour) = if worked {
+            (Upload::Sent, "Save uploaded.", theme::good())
+        } else {
+            (
+                Upload::Failed,
+                "Not uploaded, will try again.",
+                theme::gold(),
+            )
+        };
+        self.syncing.upload = now;
+        if self.results.is_none() && self.screen != Screen::Title && before != now {
+            self.message = Some(match self.message.take() {
+                Some((other, colour)) => (format!("{other} {text}"), colour),
+                None => (text.into(), colour),
+            });
+        }
+    }
+
+    /// For the results: the text, and whether it's done.
+    pub(super) fn upload_note(&self) -> Option<(&'static str, Color)> {
+        match self.syncing.upload {
+            Upload::None => None,
+            Upload::Sending => Some(("uploading…", theme::dim())),
+            Upload::Sent => Some(("uploaded ✓", theme::good())),
+            Upload::Failed => Some(("not uploaded, will try again", theme::gold())),
         }
     }
 
@@ -124,11 +173,13 @@ impl App {
                 if std::mem::take(&mut s.wanted) && self.screen == Screen::Title {
                     self.message = Some(("Synced.".into(), theme::good()));
                 }
+                self.uploaded(true);
             }
             Answer::Pushed(Err(e)) => {
                 // No connection, or another computer was first? A check tells.
                 (s.problem, s.push_failed) = (Some(format!("{e:#}")), true);
                 self.ask_for_news();
+                self.uploaded(false);
             }
             Answer::Fetched(Ok(())) => self.news_arrived(),
             Answer::Fetched(Err(e)) => {
