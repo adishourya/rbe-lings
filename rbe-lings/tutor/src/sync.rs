@@ -5,7 +5,7 @@
 //! background, so files never change while someone works on them.
 //!
 //! The merge compares both sides with their last common version, so it knows who changed what.
-//! Steps done on either computer count. If both changed the same exercise, a solved version wins
+//! Steps done on either computer count, and one taken back on either is taken back. If both changed the same exercise, a solved version wins
 //! over an unsolved one, and otherwise the one on this computer; the other is kept in
 //! `slotN/other-machine/`.
 
@@ -440,6 +440,25 @@ fn merge_task(base: Option<&TaskStats>, ours: &TaskStats, theirs: &TaskStats) ->
     }
 }
 
+/// Steps done on either side. One that a side took back (a chapter started afresh, a page that
+/// changed) is no longer done, unless the other side has passed or read it again since.
+fn merge_done(base: &Slot, ours: &Slot, theirs: &Slot) -> BTreeSet<String> {
+    let clears = |s: &Slot, key: &str| s.stats.tasks.get(key).map_or(0, |t| t.clears);
+    let again = |s: &Slot, key: &str| {
+        clears(s, key) > clears(base, key) || s.stats.pages.get(key) != base.stats.pages.get(key)
+    };
+    let (o, t) = (&ours.progress.done, &theirs.progress.done);
+    let kept = |key: &&String| {
+        !base.progress.done.contains(*key)
+            || match (o.contains(*key), t.contains(*key)) {
+                (true, true) => true,
+                (true, false) => again(ours, key),
+                (false, _) => again(theirs, key),
+            }
+    };
+    o.union(t).filter(kept).cloned().collect()
+}
+
 fn merge_slot(
     base: Option<&Slot>,
     ours: Option<&Slot>,
@@ -475,8 +494,7 @@ fn merge_slot(
             at: changed(&base.progress.at, &ours.progress.at, &theirs.progress.at)
                 .unwrap_or(&ours.progress.at)
                 .clone(),
-            // Never less: a page that changed since is found again when the save opens.
-            done: &ours.progress.done | &theirs.progress.done,
+            done: merge_done(base, ours, theirs),
         },
         stats: Stats {
             days: &o.days | &t.days,

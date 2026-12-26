@@ -1389,6 +1389,7 @@ impl App {
                     // Stars earned, out of those the solved exercises could have had.
                     let earned: Vec<u32> = steps
                         .iter()
+                        .filter(|&&i| self.is_done(i))
                         .filter_map(|&i| self.stats.stars(&self.course.steps[i].key()))
                         .collect();
                     if !earned.is_empty() {

@@ -127,6 +127,35 @@ fn both_changed_while_apart() {
     assert_eq!(get(&second), merged, "both end up the same");
 }
 
+/// A chapter started afresh here must not come back as done, only because the other computer did
+/// something else meanwhile.
+#[test]
+fn steps_taken_back_stay_taken_back() {
+    let base = slot(&["one", "page", "two", "three"], None);
+    let mut afresh = slot(&["one"], None);
+    let mut other = base.clone();
+    other.progress.done.insert("four".into());
+    let merged = |a: &Slot, b: &Slot| {
+        let slot = merge_slot(Some(&base), Some(a), Some(b), &mut Files::new()).unwrap();
+        slot.progress.done.into_iter().collect::<Vec<_>>()
+    };
+    assert_eq!(merged(&afresh, &other), ["four", "one"]);
+    assert_eq!(merged(&other, &afresh), ["four", "one"]);
+
+    // Passed or read again over there: that counts. And so does what was new here.
+    other.stats.tasks.entry("two".into()).or_default().clears = 1;
+    other.stats.pages.insert("page".into(), "new".into());
+    afresh.progress.done.insert("five".into());
+    assert_eq!(
+        merged(&afresh, &other),
+        ["five", "four", "one", "page", "two"]
+    );
+    assert_eq!(
+        merged(&other, &afresh),
+        ["five", "four", "one", "page", "two"]
+    );
+}
+
 #[test]
 fn unrelated_saves_are_combined() {
     let w = World::new("unrelated");
