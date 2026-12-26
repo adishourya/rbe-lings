@@ -371,3 +371,46 @@ fn leaving_asks_first() {
     }
     assert!(text(&mut app).contains("whole course"));
 }
+
+#[test]
+fn a_pass_on_one_computer_shows_up_on_another() {
+    let (here, there) = (Copy::new("sync-here"), Copy::new("sync-there"));
+    let shared = here.0.join("shared.git");
+    let init = std::process::Command::new("git")
+        .args(["init", "--quiet", "--bare"])
+        .arg(&shared)
+        .status();
+    assert!(init.unwrap().success());
+    for copy in [&here, &there] {
+        crate::sync::set_up(&copy.root().join(".rbe-saves"), shared.to_str().unwrap()).unwrap();
+    }
+    let mut app = here.open();
+    choose(&mut app, Entry::Continue);
+    let i = step(&app, "exercise:first_line");
+    app.enter(i);
+    let file = app.exercise_file().unwrap();
+    let rel = file.strip_prefix(here.root()).unwrap().to_path_buf();
+    std::fs::write(&file, "// solved here\n").unwrap();
+    result(&mut app, true);
+    let start = Instant::now();
+    let pushed = || {
+        let log = std::process::Command::new("git")
+            .arg("--git-dir")
+            .arg(&shared)
+            .args(["log", "--format=%s", "main"])
+            .output()
+            .unwrap();
+        String::from_utf8_lossy(&log.stdout).contains("passed exercise:first_line")
+    };
+    while !pushed() {
+        assert!(start.elapsed() < Duration::from_secs(20), "not pushed");
+        std::thread::sleep(Duration::from_millis(50));
+    }
+
+    let mut other = there.open();
+    let i = step(&other, "exercise:first_line");
+    assert!(other.is_done(i));
+    let text = std::fs::read_to_string(there.root().join(&rel)).unwrap();
+    assert_eq!(text, "// solved here\n", "the working file came along");
+    assert!(other.sync_now());
+}

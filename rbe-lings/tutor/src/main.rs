@@ -8,6 +8,7 @@ mod markdown;
 mod reset;
 mod save;
 mod stats;
+mod sync;
 mod theme;
 #[cfg(test)]
 mod validate;
@@ -18,8 +19,10 @@ use ratatui::crossterm::event::{self, Event, KeyEventKind};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-const USAGE: &str = "usage: rbe [verify | reset]
+const USAGE: &str = "usage: rbe [sync | verify | reset]
   (no args)  start the tutor where you left off
+  sync       exchange your saves with your other computers now
+  sync setup OWNER/NAME   connect your saves to a private GitHub repository (or any git address)
   verify     check course.toml covers every book page and every exercise exactly once
   reset      forget your progress";
 
@@ -54,6 +57,7 @@ fn main() -> Result<()> {
             );
             return Ok(());
         }
+        Some("sync") => return sync_saves(&root),
         Some(_) => {
             println!("{USAGE}");
             return Ok(());
@@ -61,8 +65,11 @@ fn main() -> Result<()> {
     }
 
     let mut app = App::new(course::Course::load(&root)?);
+    if root.join(save::DIR).join("sync.git").is_dir() {
+        println!("Syncing your saves…");
+    }
     app.open_saves();
-    app.show_title();
+    app.start();
     let mut terminal = ratatui::init();
     let result = (|| -> Result<()> {
         loop {
@@ -105,7 +112,35 @@ fn main() -> Result<()> {
         }
     })();
     ratatui::restore();
+    if app.syncs() {
+        println!("Syncing your saves…");
+        app.sync_now();
+        println!("{}", app.last_message().unwrap_or_default());
+    }
     result
+}
+
+/// `rbe sync` and `rbe sync setup <repository>`.
+fn sync_saves(root: &std::path::Path) -> Result<()> {
+    let args: Vec<String> = std::env::args().skip(2).collect();
+    match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
+        [] => {}
+        ["setup", repository] => {
+            let url = sync::set_up(&root.join(save::DIR), repository)?;
+            println!("Connected to {url}.");
+        }
+        _ => {
+            println!("{USAGE}");
+            return Ok(());
+        }
+    }
+    let mut app = App::new(course::Course::load(root)?);
+    app.open_saves();
+    match app.last_message() {
+        Some(message) => println!("{message}"),
+        None => println!("These saves aren't synced yet: rbe sync setup OWNER/NAME"),
+    }
+    Ok(())
 }
 
 /// Waits for the editor to close. Returns how long it was in use: a long time without the file

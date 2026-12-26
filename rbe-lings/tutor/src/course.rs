@@ -487,7 +487,7 @@ fn md_files(dir: &Path) -> Vec<PathBuf> {
     out
 }
 
-#[derive(Clone, Serialize, Deserialize, Default)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 pub struct Progress {
     /// Key of the step the learner was on.
     pub at: Option<String>,

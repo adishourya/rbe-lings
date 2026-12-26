@@ -77,6 +77,25 @@ Everything is saved as you go, in `.rbe-saves/` and `.rbe-progress.toml`. Both s
 computer: git ignores them. The exercise files you edit are ordinary files that git does track,
 so leave them out if you commit.
 
+### The same saves on several computers
+
+Make an empty **private** repository, for example `gh repo create rbe-saves --private`. Then run this
+once on every computer, in this directory:
+
+```sh
+rbe sync setup YOUR-NAME/rbe-saves
+```
+
+From then on `rbe` gets the newest saves when it starts, pushes in the background each time an exercise
+passes, and syncs once more when you quit. Offline, everything works as usual and is sent later.
+`rbe sync` does it by hand. git needs to be able to push there without asking for a password
+(`gh auth login` sets that up).
+
+Steps done on either computer count. If you changed the same exercise on both, a solved version
+wins over an unsolved one, otherwise the one on the computer that syncs last; the other version is kept in
+`.rbe-saves/slotN/other-machine/`. Quit `rbe` on one computer before you go on at another, and
+that won't come up.
+
 ## Stars, badges and practice
 
 - **Stars**: 3 for passing with at most two failed submits, 2 with more, 1 after looking at the

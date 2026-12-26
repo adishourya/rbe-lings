@@ -27,7 +27,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 pub const SLOTS: usize = 3;
-const DIR: &str = ".rbe-saves";
+pub const DIR: &str = ".rbe-saves";
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 struct Active {
@@ -48,7 +48,7 @@ pub struct Saves {
 }
 
 /// Writes through a temporary file, so a crash can't leave half a file behind.
-fn write(path: &Path, text: &str) -> Result<()> {
+pub(crate) fn write(path: &Path, text: &str) -> Result<()> {
     if let Some(dir) = path.parent() {
         fs::create_dir_all(dir)?;
     }
@@ -222,6 +222,11 @@ impl Saves {
         self.set_active(to, None)?;
         self.active = to;
         Ok(())
+    }
+
+    /// After a sync changed the slots: opens the active one again.
+    pub fn reopen(&mut self) -> Result<()> {
+        self.apply(self.active)
     }
 
     /// Empties a slot. It's moved aside, not erased; returns where to.
