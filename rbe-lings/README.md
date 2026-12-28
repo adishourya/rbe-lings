@@ -122,7 +122,7 @@ Exercises solved before `rbe` kept stats say so, and have no time or stars until
 | III · Capstones (`capstone/`) | 21 `alloc` (arena and free-list allocators, `GlobalAlloc`) → 22 `tensor` (strided tensors on that allocator) → 23 `autograd` → 24 `parallel` (CPU threads, std only) → 25 `wgpu` (GPU kernels for any GPU, or none) → 26 `gpu` (optional: the same in CUDA) |
 | Appendix (optional) | Rust for Python programmers, then the 197 pages of RBE (77 with our notes) |
 
-All of it is written: 183 pages of our own, 197 of RBE, 348 exercises and 30 capstone milestones.
+All of it is written: 186 pages of our own, 197 of RBE, 358 exercises and 30 capstone milestones.
 
 ## Hardware
 

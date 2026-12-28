@@ -1,21 +1,10 @@
-fn show_types(amounts: &[i32]) {
+fn total(amounts: &[i32]) -> i32 {
+    let mut sum = 0;
     for n in amounts {
-        let same: &i32 = n;
-        println!("{same}");
+        let cents: i32 = *n;
+        sum += cents;
     }
-    for &n in amounts {
-        let same: i32 = n;
-        println!("{same}");
-    }
-    let names = [String::from("Ann"), String::from("Ben")];
-    for name in &names {
-        let same: &String = name;
-        println!("{same}");
-    }
-    for name in names {
-        let same: String = name;
-        println!("{same}");
-    }
+    sum
 }
 
 fn highest(amounts: &[i32]) -> i32 {
@@ -37,7 +26,7 @@ fn count_letters(names: &[String]) -> usize {
 }
 
 fn main() {
-    show_types(&[350, 405]);
+    println!("{}", total(&[350, 405]));
     println!("{}", highest(&[350, 1200, 405]));
     println!(
         "{}",

@@ -323,16 +323,60 @@ In C: after the first line `bill` is 200, and so is `*extra`. In Rust, put the n
 of its own first, `let extra = bill;`, and lend that one."""
 
 [[exercises]]
-name = "what_it_holds"
+name = "measure_it"
+dir = "4_ownership"
+hidden_tests = true
+expect="Short: 24 and 3\nLong: 24 and 1000\nThree addresses: true"
+require=["size_of::<String>()","size_of::<&String>()"]
+forbid=["true","24","1000"]
+rule="measure with size_of, instead of writing the answer"
+hint = """
+`size_of_val(text)` measures the String. `size_of_val(&text)` would measure the reference. The last
+line: `size_of::<String>() == 3 * size_of::<&String>()`."""
+
+[[exercises]]
+name = "not_just_a_name"
+dir = "4_ownership"
+hidden_tests = true
+expect="The same variable: false\nThe same letters: true"
+require=["variable_at(&a)","variable_at(&b)","letters_at(&a)","letters_at(&b)"]
+forbid=["true","false"]
+rule="use both functions on `a` and on `b`, and let the program compare"
+hint = """
+`format!("{:p}", text)` is the place of the variable, since `text` is its address already. With
+`text.as_ptr()` instead, it's the first letter. Before the move: `let letters = letters_at(&a);`."""
+
+[[exercises]]
+name = "move_or_clone"
+dir = "4_ownership"
+hidden_tests = true
+expect="nothing\ncloned\nmoved"
+hint = """
+Look at the letters first: only a clone has them in another place. If they are in the same place, the
+variable tells you whether it moved."""
+
+[[exercises]]
+name = "there_and_back"
+dir = "4_ownership"
+hidden_tests = true
+expect="Inside, the same variable: false\nInside, the same letters: true\nBack again, the variable from inside: false\nBack again, the same letters: true\nTea and cake"
+forbid=["true","false"]
+rule="let the program compare the addresses, instead of writing true or false"
+hint = """
+In `visit`, make both texts before the last line, since `order` moves there. `format!("{:p}", &order)`
+is the variable, `format!("{:p}", order.as_ptr())` the first letter."""
+
+[[exercises]]
+name = "array_moves_whole"
 dir = "4_ownership"
 test = false
-expect="i32: 4\n&i32: 8\nString with 3 letters: 24\nString with 1000 letters: 24\n&String: 8\nCopied for r: 8\nCopied for s: 8\nCopied on the heap: 1000\nCopied for moved: 24"
-quiz=true
-forbid=["size_of"]
-rule="write the plain number you expect"
+expect="Array, the same place: false\n350 0\nTea, the same place: true"
+require=["let order = String::from","mine = order;","copy = week;"]
+forbid=["true","false","clone","= &week;"]
+rule="no `clone`, keep the lines that move, and let the program compare the addresses"
 hint = """
-An i32 has 32 bits, an address 64. A `String` is an address, a length and the room, however long the
-text is. Lending copies the address, a move copies the variable, and `clone` also the letters."""
+`format!("{:p}", &week[0]) == format!("{:p}", &copy[0])`. For the text, write down
+`order.as_ptr()` before the move. To change `copy`, it has to be `mut`."""
 
 [[exercises]]
 name = "point_elsewhere"
@@ -352,6 +396,14 @@ To change or compare a number, go there with `*`. Between two references, `==` c
 already. And the dot follows by itself, so `prices.0` is the number."""
 
 [[exercises]]
+name = "same_or_equal"
+dir = "4_ownership"
+hidden_tests = true
+expect="mine and yours: true false\nmine and look: true true"
+hint = """
+`==` between two references compares the values. `std::ptr::eq(a, b)` compares the addresses."""
+
+[[exercises]]
 name = "lend_on"
 dir = "4_ownership"
 test = false
@@ -361,6 +413,18 @@ rule="keep the two calls of add_lunch, and the two of add_price"
 hint = """
 In `add_lunch`, `total` and `soup` are references already, and `drink` is a number. In `main`, `total`
 is the number. `let second = first;` moves the `&mut`, so go on with `second`."""
+
+[[exercises]]
+name = "two_references"
+dir = "4_ownership"
+test = false
+expect="Tea Tea\nThe same address in both: true\nIt's the address of order: true\nr and s are one variable: false"
+require=["&order","&order","&r","&s"]
+forbid=["true","false"]
+rule="let the program compare the addresses, instead of writing true or false"
+hint = """
+`format!("{:p}", r) == format!("{:p}", s)` compares what's in them. For the variables themselves, put
+a `&` before each."""
 
 [[exercises]]
 name = "take_it_out"
@@ -373,16 +437,27 @@ For `letters`, a `&` before `names.0` and `names.1` is enough. For `empty`, ther
 `std::mem::take(log)`."""
 
 [[exercises]]
+name = "room_to_grow"
+dir = "4_ownership"
+hidden_tests = true
+expect="Cake fits: true\nLetters stayed: true\nRoom: 12\nJam fits: false\nMore room than before: true\nTea and cake and jam"
+forbid=["true","false"]
+rule="let the program compare the addresses, instead of writing true or false"
+hint = """
+Length of both together, compared with `text.capacity()`. In `add`:
+`let before = format!("{:p}", text.as_ptr());`, then `push_str`, then compare."""
+
+[[exercises]]
 name = "part_sizes"
 dir = "4_ownership"
-test = false
-expect="&String: 8\n&str: 16\n&[i32]: 16\n[i32; 7]: 28\n&[i32; 7]: 8\nLength in month: 2\nLetters copied for month: 0\nBytes in all: 16"
-quiz=true
-forbid=["size_of"]
-rule="write the plain number you expect"
+hidden_tests = true
+expect="Year: 16 and 4\nDate: 16 and 10\nWeekend: 16 and 8\nAddress and length: true\nOnly an address: true"
+require=["size_of::<&str>()","size_of::<usize>()","size_of::<&[i32; 7]>()"]
+forbid=["true","16"]
+rule="measure with size_of, instead of writing the answer"
 hint = """
-A view of a part is an address and a length, 8 bytes each. If the length is part of the type, as in
-`[i32; 7]`, the address is enough. And one i32 has 4 bytes."""
+`(size_of::<&str>(), size_of_val(part))`. In `main`, add `size_of::<&String>()` and
+`size_of::<usize>()`, and compare with `size_of::<&str>()`."""
 
 [[exercises]]
 name = "whole_or_lent"
@@ -393,14 +468,25 @@ Compare with the same on both sides: both with `&`, or both without. A part can 
 lent. But a single number is copied out, so that needs no `&`."""
 
 [[exercises]]
+name = "inside_the_text"
+dir = "4_ownership"
+hidden_tests = true
+expect="12 starts at 5\nThe view is inside: true\nThe copy is inside: false"
+forbid=["true","false"]
+rule="let the program compare the addresses, instead of writing true or false"
+hint = """
+The start is one address minus the other. The end of `whole` is `address(whole) + whole.len()`, and it's
+the same for `part`. Connect the two conditions with `&&`."""
+
+[[exercises]]
 name = "what_is_n"
 dir = "4_ownership"
 hidden_tests = true
 forbid=["clone","to_string"]
 rule="this one works without `clone`"
 hint = """
-If you were lent the list, you're lent its parts, so the first is `&i32`. A `&` after `for` takes the
-reference off. That works for numbers, which can be copied, but not for a `String`."""
+If you were lent the list, you're lent its parts, so `n` is a `&i32`. Go there with `*n`, or take the
+reference off with `for &n in`. That works for numbers, but not for a `String`."""
 
 [[exercises]]
 name = "views"
@@ -424,13 +510,12 @@ that lives as long as the program."""
 [[exercises]]
 name = "does_it_compile"
 dir = "4_ownership"
-test = false
-expect="1: false\n2: true\n3: false\n4: true\n5: false\n6: false\n7: true\n8: false\n9: false\n10: true"
-quiz=true
-rule="at least one of them is different. Try the lines in a program if you like"
+hidden_tests = true
+forbid=["clone"]
+rule="this one works without `clone`"
 hint = """
-Ask each time: who owns it, who is looking, who may change it, and until which line? A loan ends at
-its last use. A `&` can be copied, a `&mut` moves. A `&` never lets you take something out."""
+1: lend it with `&`. 2: use the first changer before you pass it on. 3: write down the length before the
+change. 4 and 5: a `&` is missing. 6: look at the new owner."""
 
 [[exercises]]
 name = "chapter4_mix"
@@ -887,6 +972,13 @@ hint = """
 `self.first = node.next;`. In `sum`: `here = &node.next;`."""
 
 [[exercises]]
+name = "box_stays"
+dir = "14_pointers"
+hint = """
+`&numbers` is the place of the Box, and `numbers` with `{:p}` the place it points to.
+`size_of_val(&numbers)` measures the Box itself."""
+
+[[exercises]]
 name = "dyn_traits"
 dir = "14_pointers"
 hint = """
@@ -909,6 +1001,12 @@ name = "shared_owner"
 dir = "14_pointers"
 hint = """
 `team: Rc<Team>`, and `Rc::clone(team)` in `join`, which takes a `&Rc<Team>`."""
+
+[[exercises]]
+name = "rc_shares"
+dir = "14_pointers"
+hint = """
+`Rc::clone(text)`, `a.as_ptr() == b.as_ptr()`, and `Rc::strong_count(text)`."""
 
 [[exercises]]
 name = "shared_and_changed"

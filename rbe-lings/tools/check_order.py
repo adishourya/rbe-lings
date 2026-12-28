@@ -90,6 +90,10 @@ FEATURES = [  # name, pattern, page that teaches it (None: not taught yet)
 # What a page may use on purpose before it's taught, because the page itself explains it there.
 ALLOWED = {
     ("4_ownership/give_and_take", "&"),
+    ("4_ownership/array_moves_whole", "&str, slices"),
+    ("4_ownership/13a_growing.md", "&str, slices"),
+    ("4_ownership/18a_all_pointers.md", "Box"),
+    ("4_ownership/18a_all_pointers.md", "Rc"),
 }
 
 

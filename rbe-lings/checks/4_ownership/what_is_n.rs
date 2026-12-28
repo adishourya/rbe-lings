@@ -9,6 +9,7 @@ mod check {
 
     #[test]
     fn the_checks() {
+        assert_eq!(total(&[3, 9, 4]), 16, "total(&[3, 9, 4])");
         assert_eq!(highest(&[3, 9, 4]), 9, "highest(&[3, 9, 4])");
         assert_eq!(highest(&[-5, -2]), -2, "highest(&[-5, -2])");
         assert_eq!(

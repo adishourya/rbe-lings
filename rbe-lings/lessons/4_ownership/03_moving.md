@@ -15,7 +15,7 @@ Copying a variable copies only "where, how long, how much room", not the letters
 variables would point to the same letters, and both would clean them up at the end. Twice!
 
 Rust solves this by saying there's still **one** owner. The value **moves** from `mine` to `yours`.
-After that `mine` is empty, and the compiler won't let you use it.
+After that the compiler won't let you use `mine` any more.
 
 In Python both names would simply share one text. It can do that because it keeps count of who's
 still using it.
