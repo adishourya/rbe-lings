@@ -17,22 +17,22 @@ mod check {
         assert_eq!(
             letters_inside == letters,
             true,
-            "the first letter inside: same address as before?"
+            "is the data address in visit the same as before?"
         );
         assert_eq!(
             letters_inside == format!("{:p}", back.as_ptr()),
             true,
-            "the first letter inside: same address as afterwards?"
+            "is the data address in visit the same as afterwards?"
         );
         assert_eq!(
             &variable_inside[0..2],
             "0x",
-            "how the variable's address begins"
+            "how the variable address begins"
         );
         assert_eq!(
             variable_inside == variable,
             false,
-            "the variable inside: same address as before?"
+            "is the variable address in visit the same as before?"
         );
     }
 }

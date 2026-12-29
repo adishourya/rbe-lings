@@ -1,12 +1,12 @@
 // GOAL
-//   Sort out loans that get in each other's way.
+//   This program has references that break the rule "many `&`, or one `&mut`". Repair it.
 //
 // DO
-//   1. Make the program compile. You may move lines, and remove loans that aren't needed.
+//   1. Make the program compile. You may move lines, and remove references that aren't needed.
 //
 // RULES
 //   - Keep the three `println!` lines and both `push_str` calls. You may move them, and call
-//     `push_str` on another name.
+//     `push_str` on another variable.
 //   - Don't use `clone`.
 //
 // PRINTS, when it's right

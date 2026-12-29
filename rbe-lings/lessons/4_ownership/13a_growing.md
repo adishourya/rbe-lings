@@ -1,11 +1,11 @@
-# When text grows
+# What happens when a text grows
 
-A move leaves the letters where they are. So what does move them? Growing. A `String` has a *length*
-and a *room*, and you can look at both:
+When a `String` moves to another variable, its data address stays the same. But when it **grows**, the
+data address can change. You can print the length and the capacity:
 
 ```rust
 fn main() {
-    let mut order = String::with_capacity(12); // empty, with room for 12
+    let mut order = String::with_capacity(12); // empty, with a capacity of 12
     println!("{} {}", order.len(), order.capacity()); // 0 12
     order.push_str("Tea and cake");
     println!("{} {}", order.len(), order.capacity()); // 12 12
@@ -14,36 +14,39 @@ fn main() {
 }
 ```
 
-- **There's room:** the new letters go behind the old ones. The *length* changes, and nothing else.
-- **There isn't:** `push_str` asks for a bigger place, brings the letters there, and gives back the
-  old one. *Where* and *room* change, too.
+There are two cases:
 
-The variable `order` stays where it is all the time. So it's the opposite of a move:
+- **The new letters fit into the capacity.** They're written after the old ones. Only the length changes.
+- **They don't fit.** Then `push_str` gets a bigger piece of memory on the heap, moves the letters there,
+  and frees the old one. Now the data address and the capacity change, too.
 
-| | the variable | the letters |
+The variable `order` itself stays where it is. So growing is the opposite of a move:
+
+| | variable address | data address |
 |---|---|---|
-| `let b = a;` | new place | stay |
-| `push_str`, with room | stays | stay |
-| `push_str`, without | stays | may get a new place |
+| `let b = a;` | `b` has its own | stays the same |
+| `push_str`, and it fits | stays the same | stays the same |
+| `push_str`, and it doesn't fit | stays the same | can change |
 
-*May*, because if the memory right behind happens to be free, the place can grow where it is. You
-can't know in advance. It's enough that it can happen.
+It *can* change, but doesn't have to: if the memory right after the text happens to be free, the text can
+grow without moving. You can't know that in advance.
 
-## Now the rule makes sense
+## This is why there's a rule
 
 ```rust,compile_fail
 fn main() {
     let mut order = String::from("Tea");
-    let first = &order[0..1]; // the address of a letter
+    let first = &order[0..1]; // a reference to the first letter
     order.push_str(" and cake"); // error: cannot borrow `order` as mutable
     println!("{first}");
 }
 ```
 
-`first` holds an address on the heap. After growing, that place may belong to somebody else. "Many
-lookers, or one changer" makes sure that nobody is left with an old address. (What `&order[0..1]` is
-exactly comes on the next page.)
+`first` is a reference to the first letter, so its data address is on the heap. If `push_str` moved the
+text, `first` would still have the old address, and point to freed memory. The rule "many `&`, or one
+`&mut`" prevents that. (The next page explains what `&order[0..1]` is.)
 
-> **Curious?** Why 24 and not 20? If it asked for exactly what it needs, it would have to move again
-> at the next word. So it takes at least double. That way even a very long text moves only a few
-> times. If you know the size beforehand, `with_capacity` saves all of it.
+> **Curious?** Why is the capacity 24, and not 20? If it were exactly as big as the text, the next word
+> would need more memory again. So `String` at least doubles its capacity, and even a very long text only
+> moves a few times. If you know how long it will be, make it with `with_capacity`, and it never has to
+> move.

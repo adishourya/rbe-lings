@@ -1,5 +1,5 @@
 // GOAL
-//   Keep a text for as long as it's needed. `order` ends too early here.
+//   Keep a text for as long as it's needed. Here `order` is dropped too early.
 //
 // DO
 //   1. Move one line to another place, so that `order` still exists where the last lines use it.

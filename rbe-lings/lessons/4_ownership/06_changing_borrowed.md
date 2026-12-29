@@ -1,6 +1,7 @@
-# Lending it to be changed: `&mut`
+# Borrowing to change: `&mut`
 
-With `&` a function can only look. With `&mut` it may change your value, and you keep it:
+Through `&` a function can only read a value. Through `&mut` it can also change it, and you're still
+the owner:
 
 ```rust
 fn add_cake(order: &mut String) {
@@ -14,9 +15,14 @@ fn main() {
 }
 ```
 
-You say `mut` in three places: the variable may change, the call allows it, and the function asks
-for it. That looks like a lot, but it means you can see in `main` which calls may change something.
-In Python, any function could change the list you give it, without a word.
+You write `mut` in three places:
+
+- `let mut order`: the variable can be changed.
+- `add_cake(&mut order)`: this call may change it.
+- `order: &mut String`: the function wants to change it.
+
+That looks like a lot. But it means that in `main` you can see which calls may change something. In
+Python any function can change the list you pass to it, and the call doesn't show it.
 
 ## Changing a number
 
@@ -32,9 +38,11 @@ fn main() {
 }
 ```
 
-`cents` is the address, and `*cents` is the number at that address. So the `*` means "go there".
-With a dot, as in `order.push_str(...)`, Rust goes there by itself, so you'll need `*` mostly with
-numbers.
+`cents` is a reference to `bill`, so it stores an address. `*cents` is the number at that address. So
+`*cents += 100` changes `bill`.
 
-> **In C** it's the same `*`, and you have to write it for structures too (or `->`). C doesn't show
-> you at the call whether a function changes what the pointer points to.
+With a method, as in `order.push_str(...)`, Rust follows the reference for you. So you'll need `*`
+mostly with numbers.
+
+> **In C** the `*` is the same, but you need it for structs too (or `->`). And a call like
+> `add_tip(&bill)` doesn't show whether the function changes `bill` or only reads it.

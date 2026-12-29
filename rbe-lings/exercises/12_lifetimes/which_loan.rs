@@ -1,5 +1,5 @@
 // GOAL
-//   Tell the compiler which loan a result comes from.
+//   Tell the compiler which reference a result comes from.
 //
 // DO
 //   1. Repair `shorter(a, b)`: add a lifetime to its first line. The result may be either of the

@@ -14,13 +14,13 @@ mod check {
         assert_eq!(
             variable_at(&text) == place,
             true,
-            "variable_at(&text) == the address of text"
+            "variable_at(&text) == the variable address of text"
         );
         let place = format!("{:p}", text.as_ptr());
         assert_eq!(
             letters_at(&text) == place,
             true,
-            "letters_at(&text) == the address of the T"
+            "letters_at(&text) == the data address of text"
         );
     }
 }

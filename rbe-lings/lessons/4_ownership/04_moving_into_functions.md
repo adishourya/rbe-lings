@@ -1,6 +1,6 @@
-# Functions take things too
+# Moving a value into a function
 
-Calling a function works like `let`: the value moves into the parameter.
+A call works like `let`: the `String` moves into the parameter.
 
 ```rust,compile_fail
 fn print_loud(text: String) {
@@ -14,9 +14,10 @@ fn main() {
 }
 ```
 
-We only wanted to print it, and now it's gone. The function owned it, and cleaned up at its end.
+We only wanted to print `order`, but now it's gone. The parameter `text` became its owner, and the
+`String` was dropped at the end of `print_loud`.
 
-A function can give it back:
+A function can return the `String`, and so make the caller the owner again:
 
 ```rust
 fn add_cake(mut order: String) -> String {
@@ -26,20 +27,21 @@ fn add_cake(mut order: String) -> String {
 
 fn main() {
     let order = String::from("Tea");
-    let order = add_cake(order); // give it away, and get it back
+    let order = add_cake(order); // move it in, and get it back
     println!("{order}"); // Tea and cake
 }
 ```
 
-(`mut` before a parameter lets the function change what it now owns.)
+(`mut` before a parameter means that the function may change it.)
 
-That works, but it's clumsy, like selling your car to a friend for the weekend and buying it back
-on Monday. The next page is about lending.
+That works, but it's a lot of moving back and forth. The next page shows a simpler way: the function
+only borrows the value.
 
-## When is taking it right?
+## When should a function take ownership?
 
-If the function **keeps** the value, or uses it up. A function that puts an expense in a list has
-to own it from then on. And the caller can see it: after `save(order)`, `order` is gone.
+When it **keeps** the value or uses it up. A function that adds an expense to a list has to own that
+expense, because it stays in the list. And you can see this in the call: after `save(order)`, you can't
+use `order` any more.
 
 ## The usual mistake in C
 
@@ -59,6 +61,6 @@ int main(void) {
 # #include <string.h>
 ```
 
-Nothing in `print_order(char *order)` says that it cleans up. You have to read the documentation
-and hope that it's right. In Rust the first line tells you: `String` takes it, and `&String` (next
-page) doesn't.
+The line `print_order(char *order)` doesn't tell you that the function frees the text. You have to
+read the documentation, and hope it's right. In Rust the parameter's type tells you: with `String` the
+function takes ownership, and with `&String` (next page) it doesn't.

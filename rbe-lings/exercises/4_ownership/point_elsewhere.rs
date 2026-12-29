@@ -1,9 +1,9 @@
 // GOAL
-//   Change what a reference points to, and make a reference point to something else.
+//   Change the value that a reference points to, and make a reference point to another value.
 //
 // DO
-//   1. Finish `move_all(from, to)`: add the number in `from` to the one in `to`, and then set
-//      `from` to 0.
+//   1. Finish `move_all(from, to)`: add the number that `from` points to, to the number that `to`
+//      points to. Then set the number that `from` points to, to 0.
 //   2. Finish `change_order(order)`: replace the whole text by "Water".
 //   3. In `main`, replace the line `// here` by one line that makes `price` point to `cake`.
 //
@@ -19,11 +19,11 @@
 // `rbe` also calls your functions with other values than `main` does.
 
 fn move_all(from: &mut i32, to: &mut i32) {
-    // from, to
+    // step 1
 }
 
 fn change_order(order: &mut String) {
-    // order
+    // step 2
 }
 
 fn main() {

@@ -259,16 +259,18 @@ name = "where_it_ends"
 dir = "4_ownership"
 test = false
 expect="Tea\nCake\n8"
-hint = """
-Whatever is made inside the inner braces is gone after them. So where should the `let` line go?"""
+hint = '''
+A variable that's made inside the inner braces is dropped at the closing one. So where should the
+`let` line go?'''
 
 [[exercises]]
 name = "moved_away"
 dir = "4_ownership"
 test = false
 expect="Ann ordered tea\nBen ordered tea\nThen Ann added cake: tea and cake\nBen still has: tea\n2 cups"
-hint = """
-Only one line has to change: the one where `ben` is made. `cups` is a number, and those are copied."""
+hint = '''
+Only one line has to change: the one that makes `ben`. Use `clone` there. `cups` is a number, and
+numbers are copied.'''
 
 [[exercises]]
 name = "give_and_take"
@@ -276,8 +278,8 @@ dir = "4_ownership"
 hidden_tests = true
 forbid=["clone"]
 rule="this one works without `clone`"
-hint = """
-`sign` needs `-> String`, and `letter` as its last line. In `main`: `let letter = sign(...);`"""
+hint = '''
+`sign` needs `-> String`, and `letter` as its last line. In `main`: `let letter = sign(...);`'''
 
 [[exercises]]
 name = "lend_it"
@@ -285,17 +287,18 @@ dir = "4_ownership"
 hidden_tests = true
 forbid=["clone"]
 rule="this one works without `clone`"
-hint = """
-In the functions, `String` becomes `&String` for the parameters. In `main`, put a `&` before each
-text that you pass on. What `louder` gives back is new, so that stays a `String`."""
+hint = '''
+In the functions, the parameters become `&String` instead of `String`. In `main`, write a `&` before
+each text that you pass. `louder` makes a new text, so it still returns a `String`.'''
 
 [[exercises]]
 name = "change_it"
 dir = "4_ownership"
 hidden_tests = true
 expect="Tea: 350\nCake: 405\nTotal: 755"
-hint = """
-`log.push_str(&line);` and `*total += cents;`. In `main`, what's lent to be changed needs `&mut`."""
+hint = '''
+`log.push_str(&line);` and `*total += cents;`. In `main`, write `&mut` before each variable that the
+function may change.'''
 
 [[exercises]]
 name = "too_many_loans"
@@ -304,9 +307,10 @@ test = false
 expect="First: tea\nNow: tea, cake, jam\nLength: 14"
 forbid=["clone"]
 rule="this one works without `clone`"
-hint = """
-Print `First` before anything changes, so that this loan is over. Then `order.push_str(...)` works
-directly: you don't need `one` and `two`. Or make `two` only after the last use of `one`."""
+hint = '''
+Print `First` before anything changes: after that line, `look` isn't used any more. Then
+`order.push_str(...)` works directly, and you don't need `one` and `two`. Or make `two` only after the
+last use of `one`.'''
 
 [[exercises]]
 name = "same_number_twice"
@@ -316,9 +320,9 @@ expect="In C: 400\nIn Rust: 300"
 quiz=true
 require=["*total += *extra;","*total += *extra;","add_twice(&mut bill"]
 rule="that's not it yet. In C, `*extra` is `bill` itself, so it's a different number in the second line. In Rust, `add_twice` stays as it is and is called with `&mut bill`"
-hint = """
-In C: after the first line `bill` is 200, and so is `*extra`. In Rust, put the number in a variable
-of its own first, `let extra = bill;`, and lend that one."""
+hint = '''
+In C: after the first line `bill` is 200, and so is `*extra`. In Rust, first copy the number into a
+variable of its own, `let extra = bill;`, and pass a reference to that one.'''
 
 [[exercises]]
 name = "measure_it"
@@ -328,78 +332,80 @@ expect="Short: 24 bytes in the variable, 3 on the heap\nLong: 24 bytes in the va
 require=["size_of::<String>()","size_of::<&String>()"]
 forbid=["true","24","1000"]
 rule="measure with size_of, instead of writing the answer"
-hint = """
+hint = '''
 `size_of_val(text)` measures the String. `size_of_val(&text)` would measure the reference. The last
-line: `size_of::<String>() == 3 * size_of::<&String>()`."""
+line: `size_of::<String>() == 3 * size_of::<&String>()`.'''
 
 [[exercises]]
 name = "not_just_a_name"
 dir = "4_ownership"
 hidden_tests = true
-expect="a and b live in the same place: false\nTheir letters are in the same place: true"
+expect="a and b have the same variable address: false\na and b have the same data address: true"
 require=["variable_at(&a)","variable_at(&b)","letters_at(&a)","letters_at(&b)"]
 forbid=["true","false"]
 rule="use both functions on `a` and on `b`, and let the program compare"
-hint = """
-`format!("{:p}", text)` is the place of the variable, since `text` is its address already. With
-`text.as_ptr()` instead, it's the first letter. Before the move: `let letters = letters_at(&a);`."""
+hint = '''
+`text` is a reference to the String, so its data address is the variable address of the String:
+`format!("{:p}", text)`. The data address of the String is `format!("{:p}", text.as_ptr())`. Before the
+move: `let letters = letters_at(&a);`.'''
 
 [[exercises]]
 name = "move_or_clone"
 dir = "4_ownership"
 hidden_tests = true
 expect="nothing\ncloned\nmoved"
-hint = """
-Look at the letters first: only a clone has them in another place. If they are in the same place, the
-variable tells you whether it moved."""
+hint = '''
+In `evidence`, `format!("{:p}", text)` is the variable address of the String, and
+`format!("{:p}", text.as_ptr())` its data address. Then compare the data addresses first: only a clone has
+a different one. If they're the same, the variable addresses tell you whether it moved.'''
 
 [[exercises]]
 name = "there_and_back"
 dir = "4_ownership"
 hidden_tests = true
-expect="The variable inside visit is in the same place as outside: false\nThe letters inside visit are in the same place as outside: true\nThe variable back is in the same place as the one inside visit: false\nThe letters of back are in the same place as at the start: true\nTea and cake"
+expect="order has the same variable address in main and in visit: false\norder has the same data address in main and in visit: true\nback has the same variable address as order in visit: false\nback has the same data address as order at the start: true\nTea and cake"
 forbid=["true","false"]
 rule="let the program compare the addresses, instead of writing true or false"
-hint = """
-In `visit`, make both texts before the last line, since `order` moves there. `format!("{:p}", &order)`
-is the variable, `format!("{:p}", order.as_ptr())` the first letter."""
+hint = '''
+In `visit`, make both texts before the last line, because `order` moves there. `format!("{:p}", &order)`
+is the variable address, and `format!("{:p}", order.as_ptr())` the data address.'''
 
 [[exercises]]
 name = "array_moves_whole"
 dir = "4_ownership"
 test = false
-expect="The numbers of week and copy are in the same place: false\nweek starts with 350, copy with 0\nTea: the letters of order and mine are in the same place: true"
+expect="week[0] and copy[0] have the same address: false\nweek starts with 350, copy with 0\nTea: order and mine have the same data address: true"
 require=["let order = String::from","mine = order;","copy = week;"]
 forbid=["true","false","clone","= &week;"]
 rule="no `clone`, keep the lines that move, and let the program compare the addresses"
-hint = """
-`format!("{:p}", &week[0]) == format!("{:p}", &copy[0])`. For the text, write down
-`order.as_ptr()` before the move. To change `copy`, it has to be `mut`."""
+hint = '''
+`format!("{:p}", &week[0]) == format!("{:p}", &copy[0])`. For the String, keep
+`format!("{:p}", order.as_ptr())` in a variable before the move. To change `copy`, it has to be `mut`.'''
 
 [[exercises]]
 name = "point_elsewhere"
 dir = "4_ownership"
 hidden_tests = true
 expect="0 1550\nWater\n350\n405 350 405"
-hint = """
+hint = '''
 `*to += *from;` and then `*from = 0;`. For a whole text it's the same: `*order = ...`. But `price`
-itself should get another address, so that's without a `*`."""
+itself should get another data address, so there you write no `*`.'''
 
 [[exercises]]
 name = "star_or_not"
 dir = "4_ownership"
 hidden_tests = true
-hint = """
-To change or compare a number, go there with `*`. Between two references, `==` compares the values
-already. And the dot follows by itself, so `prices.0` is the number."""
+hint = '''
+To change a number, or to compare it with 0, write `*`. Between two references, `==` already compares
+the values. And a dot follows the reference for you, so `prices.0` is the number.'''
 
 [[exercises]]
 name = "same_or_equal"
 dir = "4_ownership"
 hidden_tests = true
 expect="mine and yours: equal true, same false\nmine and look: equal true, same true"
-hint = """
-`==` between two references compares the values. `std::ptr::eq(a, b)` compares the addresses."""
+hint = '''
+`==` between two references compares the values. `std::ptr::eq(a, b)` compares their data addresses.'''
 
 [[exercises]]
 name = "lend_on"
@@ -408,21 +414,21 @@ test = false
 expect="Total: 2100"
 require=["add_price(","add_price(","add_lunch(","add_lunch("]
 rule="keep the two calls of add_lunch, and the two of add_price"
-hint = """
+hint = '''
 In `add_lunch`, `total` and `soup` are references already, and `drink` is a number. In `main`, `total`
-is the number. `let second = first;` moves the `&mut`, so go on with `second`."""
+is the number. `let second = first;` moves the `&mut`, so use `second` after that.'''
 
 [[exercises]]
 name = "two_references"
 dir = "4_ownership"
 test = false
-expect="Tea Tea\nr and s store the same address: true\nThe address in r is where order lives: true\nr and s live in the same place: false"
+expect="Tea Tea\nr and s have the same data address: true\nThe data address of r is the variable address of order: true\nr and s have the same variable address: false"
 require=["&order","&order","&r","&s"]
 forbid=["true","false"]
 rule="let the program compare the addresses, instead of writing true or false"
-hint = """
-`format!("{:p}", r) == format!("{:p}", s)` compares what's in them. For the variables themselves, put
-a `&` before each."""
+hint = '''
+The first: `format!("{:p}", r) == format!("{:p}", s)` compares the data addresses. For a variable
+address, write a `&` before the name. That's also what you need for `order`.'''
 
 [[exercises]]
 name = "take_it_out"
@@ -430,26 +436,26 @@ dir = "4_ownership"
 hidden_tests = true
 forbid=["log.clone","names.1.clone"]
 rule="only `first_name` needs a `clone`"
-hint = """
-For `letters`, a `&` before `names.0` and `names.1` is enough. For `empty`, there's
-`std::mem::take(log)`."""
+hint = '''
+For `letters`, write a `&` before `names.0` and `names.1`. For `empty`, use `std::mem::take(log)`.'''
 
 [[exercises]]
 name = "room_to_grow"
 dir = "4_ownership"
 hidden_tests = true
-expect="There is room for the cake: true\nThe letters stayed in place: true\nRoom for letters in all: 12\nThere is room for the jam: false\nThere is more room than before: true\nTea and cake and jam"
+expect="The cake fits into the capacity: true\nThe data address stayed the same: true\nCapacity: 12\nThe jam fits into the capacity: false\nThe capacity has grown: true\nTea and cake and jam"
 forbid=["true","false"]
 rule="let the program compare the addresses, instead of writing true or false"
-hint = """
-Length of both together, compared with `text.capacity()`. In `add`:
-`let before = format!("{:p}", text.as_ptr());`, then `push_str`, then compare."""
+hint = '''
+`fits`: compare both lengths together with `text.capacity()`. `add`: first
+`let before = format!("{:p}", text.as_ptr());`, then `push_str`, then compare `before` with the data
+address after it.'''
 
 [[exercises]]
 name = "part_sizes"
 dir = "4_ownership"
 hidden_tests = true
-expect="Year: 16 bytes for the view, 4 for its letters\nDate: 16 bytes for the view, 10 for its letters\nWeekend: 16 bytes for the view, 8 for its numbers\nA &str is as big as an address and a length: true\nA &[i32; 7] is as big as one address: true"
+expect="Year: 16 bytes for the slice, 4 for its letters\nDate: 16 bytes for the slice, 10 for its letters\nWeekend: 16 bytes for the slice, 8 for its numbers\nA &str is as big as an address and a length: true\nA &[i32; 7] is as big as one address: true"
 require=["size_of::<&str>()","size_of::<usize>()","size_of::<&[i32; 7]>()"]
 forbid=["true","16"]
 rule="measure with size_of, instead of writing the answer"
@@ -461,20 +467,20 @@ hint = """
 name = "whole_or_lent"
 dir = "4_ownership"
 hidden_tests = true
-hint = """
-Compare with the same on both sides: both with `&`, or both without. A part can only be given back
-lent. But a single number is copied out, so that needs no `&`."""
+hint = '''
+To compare, write a `&` on both sides, or on neither. If a function returns a part, it needs the `&`.
+But a single number is copied, so that needs no `&`.'''
 
 [[exercises]]
 name = "inside_the_text"
 dir = "4_ownership"
 hidden_tests = true
-expect="12 starts at 5\nThe view is inside: true\nThe copy is inside: false"
+expect="12 starts at 5\nThe slice is inside: true\nThe copy is inside: false"
 forbid=["true","false"]
 rule="let the program compare the addresses, instead of writing true or false"
-hint = """
+hint = '''
 The start is one address minus the other. The end of `whole` is `address(whole) + whole.len()`, and it's
-the same for `part`. Connect the two conditions with `&&`."""
+the same for `part`. Connect the two conditions with `&&`.'''
 
 [[exercises]]
 name = "what_is_n"
@@ -482,9 +488,9 @@ dir = "4_ownership"
 hidden_tests = true
 forbid=["clone","to_string"]
 rule="this one works without `clone`"
-hint = """
-If you were lent the list, you're lent its parts, so `n` is a `&i32`. Go there with `*n`, or take the
-reference off with `for &n in`. That works for numbers, but not for a `String`."""
+hint = '''
+If you borrow a list, you also borrow its items, so `n` is a `&i32`. Get the number with `*n`, or remove
+the reference in the pattern: `for &n in`. That works for numbers, but not for a `String`.'''
 
 [[exercises]]
 name = "views"
@@ -500,10 +506,10 @@ dir = "4_ownership"
 hidden_tests = true
 forbid=["String::from","to_string"]
 rule="only one of the three makes a new text, with format!"
-hint = """
-`price_tag` makes something new, so it gives back a `String`: only the `format!` line is needed.
-The second is just `&text[4..]`. In the third, the text "unknown" in quotes is already a `&str`
-that lives as long as the program."""
+hint = '''
+`price_tag` makes a new text, so it returns a `String`: the `format!` line is all you need. The second
+is just `&text[4..]`. In the third, "unknown" in double quotes is already a `&str`, and it exists as
+long as the program runs.'''
 
 [[exercises]]
 name = "does_it_compile"
@@ -511,9 +517,9 @@ dir = "4_ownership"
 hidden_tests = true
 forbid=["clone"]
 rule="this one works without `clone`"
-hint = """
-1: lend it with `&`. 2: use the first changer before you pass it on. 3: write down the length before the
-change. 4 and 5: a `&` is missing. 6: look at the new owner."""
+hint = '''
+1: borrow it with `&`. 2: use `change` before you move it to `same`. 3: keep the length in a variable
+before the change. 4 and 5: a `&` is missing. 6: `look` should be a reference to the new owner.'''
 
 [[exercises]]
 name = "chapter4_mix"
@@ -885,7 +891,7 @@ PartialEq> Display for Ranking<T>`. In the last one, compare each item with `sel
 name = "which_loan"
 dir = "12_lifetimes"
 forbid=["String","to_owned","clone"]
-rule="give back the loans themselves, no new texts"
+rule="return the references themselves, no new texts"
 hint = """
 `shorter` may give back either, so both get `'a`. `without_prefix` only ever gives back a part of
 `text`, so `prefix` needs no `'a`."""
@@ -894,7 +900,7 @@ hint = """
 name = "borrowing_struct"
 dir = "12_lifetimes"
 forbid=["String"]
-rule="no new texts: hold loans"
+rule="no new texts: store references"
 hint = """
 `struct Setting<'a> { key: &'a str, value: &'a str }` and
 `fn find<'a>(text: &'a str, key: &str) -> Option<&'a str>`."""

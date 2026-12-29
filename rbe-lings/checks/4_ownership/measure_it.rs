@@ -15,7 +15,7 @@ mod check {
         assert_eq!(
             on_heap(&roomy),
             50,
-            "on_heap of an empty text with room for 50"
+            "on_heap of an empty text with a capacity of 50"
         );
         assert_eq!(on_heap(&String::from("Tea")), 3, "on_heap(\"Tea\")");
     }

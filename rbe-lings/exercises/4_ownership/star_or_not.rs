@@ -4,9 +4,9 @@
 // DO
 //   1. `add_tip` should add the tip to the bill.
 //   2. `clear` should set the bill to 0.
-//   3. `is_free` should say whether the price is 0.
-//   4. `same_price` should say whether both prices are the same number.
-//   5. `first_price` should give back the first of the two prices.
+//   3. `is_free` should return whether the price is 0.
+//   4. `same_price` should return whether both prices are the same number.
+//   5. `first_price` should return the first of the two prices.
 //
 // RULES
 //   - In each function, only add or remove a `*` or a `&`, and only below its first line.

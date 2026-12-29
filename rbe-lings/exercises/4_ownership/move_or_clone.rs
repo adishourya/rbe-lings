@@ -1,13 +1,13 @@
 // GOAL
-//   Find out from addresses whether a text was moved or cloned. The letters look the same in both
-//   cases.
+//   Find out from addresses whether a text was moved or cloned. If you print it, it looks the same
+//   in both cases.
 //
 // DO
-//   1. Finish `evidence(text)`: give back two addresses as texts. First that of the String
-//      variable itself, then that of its first letter.
-//   2. Finish `what_happened(before, after)`, which gets two such pairs. Give back "nothing" if
-//      both addresses are the same, "moved" if only the letters are still in the same place, and
-//      "cloned" if the letters are in another place.
+//   1. Finish `evidence(text)`: return two addresses as texts. First the variable address of the
+//      String that `text` points to, then its data address.
+//   2. Finish `what_happened(before, after)`. It gets two such pairs. Return "nothing" if both
+//      addresses are the same, "moved" if only the variable address is different, and "cloned" if
+//      the data address is different.
 //
 // RULES
 //   - Leave `main` as it is.

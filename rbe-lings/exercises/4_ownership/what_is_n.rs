@@ -1,11 +1,11 @@
 // GOAL
-//   Find out what the loop variable is when you go through a list that's lent to you. None of the
-//   three functions compiles yet.
+//   Find out what the loop variable is when you go through a list that you've borrowed. None of
+//   the three functions compiles yet.
 //
 // DO
-//   1. Repair `total(amounts)`: the sum of all amounts.
-//   2. Repair `highest(amounts)`: the highest amount.
-//   3. Repair `count_letters(names)`: how many letters all names have together.
+//   1. Repair `total(amounts)`: return the sum of all amounts.
+//   2. Repair `highest(amounts)`: return the highest amount.
+//   3. Repair `count_letters(names)`: return how many letters all names have together.
 //
 // RULES
 //   - Only change what's inside the loops, or the pattern between `for` and `in`.

@@ -1,8 +1,8 @@
 // GOAL
-//   Let a function change a text and a number that belong to somebody else.
+//   Let a function change a text and a number that belong to the caller.
 //
 // DO
-//   1. Finish `add`: put `line` at the end of `log`, and add `cents` to `total`.
+//   1. Finish `add`: add `line` to the end of `log`, and add `cents` to `total`.
 //   2. Repair the two calls of `add` in `main`, so that it can change `log` and `total`.
 //
 // RULES

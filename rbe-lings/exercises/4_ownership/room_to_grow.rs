@@ -1,23 +1,22 @@
 // GOAL
-//   Find out when the letters of a text have to move because it grows.
+//   Find out when a text has to move on the heap because it grows.
 //
 // DO
-//   1. Finish `fits(text, more)`: give back whether `text` has enough free room (`capacity()`
-//      minus `len()`) for all letters of `more`. If they fit exactly, that's enough.
-//   2. Finish `add(text, more)`: put `more` at the end of `text`, and give back whether its first
-//      letter is still at the same address as before. Keep the address (`as_ptr()`) before you
-//      add.
+//   1. Finish `fits(text, more)`: return whether the letters of `more` fit into the capacity of
+//      `text`, after the letters it already has. If they fit exactly, that counts, too.
+//   2. Finish `add(text, more)`: add `more` to the end of `text`, and return whether the data
+//      address of `text` is still the same. So keep the data address (`as_ptr()`) before you add.
 //
 // RULES
 //   - Compare to get the answers: the words `true` and `false` may not be in your code.
 //   - Leave `main` as it is.
 //
 // PRINTS, when it's right
-//   There is room for the cake: true
-//   The letters stayed in place: true
-//   Room for letters in all: 12
-//   There is room for the jam: false
-//   There is more room than before: true
+//   The cake fits into the capacity: true
+//   The data address stayed the same: true
+//   Capacity: 12
+//   The jam fits into the capacity: false
+//   The capacity has grown: true
 //   Tea and cake and jam
 //
 // `rbe` also calls your functions with other values than `main` does.
@@ -35,12 +34,15 @@ fn main() {
     let mut order = String::with_capacity(12);
     order.push_str("Tea");
 
-    println!("There is room for the cake: {}", fits(&order, &cake));
-    println!("The letters stayed in place: {}", add(&mut order, &cake));
-    println!("Room for letters in all: {}", order.capacity());
+    println!("The cake fits into the capacity: {}", fits(&order, &cake));
+    println!(
+        "The data address stayed the same: {}",
+        add(&mut order, &cake)
+    );
+    println!("Capacity: {}", order.capacity());
 
-    println!("There is room for the jam: {}", fits(&order, &jam));
-    add(&mut order, &jam); // whether they stay now depends on what's behind them
-    println!("There is more room than before: {}", order.capacity() > 12);
+    println!("The jam fits into the capacity: {}", fits(&order, &jam));
+    add(&mut order, &jam); // the data address can change here, or stay the same
+    println!("The capacity has grown: {}", order.capacity() > 12);
     println!("{order}");
 }

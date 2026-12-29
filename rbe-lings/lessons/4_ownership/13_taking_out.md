@@ -1,6 +1,6 @@
-# You can't take out what's only lent
+# You can't move a value out of a reference
 
-`*p` gives you the number at an address. Does that work with a `String`?
+`*p` gives you the number that `p` points to. Does that work for a `String`, too?
 
 ```rust,compile_fail
 fn main() {
@@ -11,16 +11,16 @@ fn main() {
 }
 ```
 
-"Cannot move out of ... behind a reference": you'll meet this message often. It joins two things you
-know:
+No. "Cannot move out of ... behind a shared reference" is a message you'll see often. ("Shared reference"
+is Rust's name for a `&`.) It follows from two things you know:
 
-- A `String` isn't copied, it *moves*.
-- What moves has a new owner. But `order` still owns it. It was only lent to you.
+- `let mine = *r;` doesn't copy a `String`, it *moves* it. So `mine` would be the new owner.
+- But `r` only borrows the `String`. The owner is `order`, and it stays the owner.
 
-If Rust allowed this, `order` and `mine` would clean up the same letters. With a number there's
-nothing to clean up, so `*p` simply copies it.
+If Rust allowed this, `order` and `mine` would have the same data address, and both would free the same
+text. For a number that's no problem: it's simply copied.
 
-It's the same with a part of something you were lent:
+The same goes for a part of something you've borrowed:
 
 ```rust,compile_fail
 fn first(names: &(String, String)) -> String {
@@ -31,10 +31,10 @@ fn first(names: &(String, String)) -> String {
 
 ## What to do instead
 
-**1. Keep it lent.** Most of the time you don't need to own it. `names.0.len()` works, and so does
-`let name = &names.0;`.
+**1. Use it through the reference.** Usually you don't need to own the value. `names.0.len()` works, and
+so does `let name = &names.0;`.
 
-**2. Make a copy**, if you really need one of your own:
+**2. Clone it**, if you really need a `String` of your own:
 
 ```rust
 fn first(names: &(String, String)) -> String {
@@ -47,8 +47,8 @@ fn main() {
 }
 ```
 
-**3. Swap something in.** With a `&mut` you may take the value, if you leave another one in its place.
-`std::mem::take` leaves an empty one:
+**3. Put another value in its place.** If you have a `&mut`, you can move the value out, as long as you
+leave another one there. `std::mem::take` leaves an empty one:
 
 ```rust
 fn collect(log: &mut String) -> String {
@@ -62,11 +62,11 @@ fn main() {
 }
 ```
 
-No letters are copied here. Only the 24 bytes change places. With `std::mem::replace(log, new)` you
-choose what stays behind.
+This doesn't copy any letters. `old` gets the data address, length and capacity that `log` had, and `log`
+becomes an empty text. With `std::mem::replace(log, new)` you choose the new value yourself.
 
-**Why so strict?** Whoever lent you something will go on using it. There must always be a real value
-in that place, never a hole.
+**Why do you have to leave something there?** Because the owner will go on using the variable, so there
+always has to be a valid value in it.
 
-> **Curious?** From something you *own* you may take a part: `let first = names.0;`. Then `names.1` is
-> still usable, but `names` as a whole isn't. Rust keeps track of the pieces.
+> **Curious?** If you *own* a tuple, you can move a part out of it: `let first = names.0;`. After that you
+> can still use `names.1`, but not `names` as a whole. The compiler keeps track of each part.

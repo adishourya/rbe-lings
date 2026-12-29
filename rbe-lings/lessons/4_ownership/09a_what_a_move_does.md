@@ -1,4 +1,4 @@
-# What a move really does
+# What a move does in memory
 
 ```rust
 fn main() {
@@ -10,43 +10,42 @@ fn main() {
 }
 ```
 
-It looks as if only the name had changed. But one run printed this:
+Each line prints first the variable address, then the data address. One run printed this:
 
 ```text
 0x7ffe52f12d00  0x5b34773afd50
 0x7ffe52f12da0  0x5b34773afd50
 ```
 
-The first address has changed, and the second hasn't. They answer two different questions:
-
-- `&s` is where the **variable** is: 24 bytes with *where*, *length* and *room*.
-- `s.as_ptr()` is where the **letters** are. It's the *where* inside those 24 bytes.
+- The **variable address** has changed: `s` and `moved` are two variables, and each has its own.
+- The **data address** is the same: the letters are still where they were.
 
 ```text
-stack                                heap
-s         ┌─────────────────┐
-...2d00   │ where, 6, 6     │───┐    ┌─────────────┐
-          └─────────────────┘   ├───►│ H e l l o ! │
-moved     ┌─────────────────┐   │    └─────────────┘
-...2da0   │ where, 6, 6     │───┘    ...fd50
-          └─────────────────┘
+stack                                      heap
+s         ┌──────────────────────────┐
+...2d00   │ address, length, capacity│───┐    ┌─────────────┐
+          └──────────────────────────┘   ├───►│ H e l l o ! │
+moved     ┌──────────────────────────┐   │    └─────────────┘
+...2da0   │ address, length, capacity│───┘    ...fd50
+          └──────────────────────────┘
 ```
 
-So `let moved = s;` isn't a new name for the old thing. It makes a **second variable** with a place of
-its own, and copies the 24 bytes there. The letters are neither copied nor moved.
+(The **stack** is the part of memory where a function's variables are stored.)
 
-## What happens to the old one?
+So `let moved = s;` isn't a new name for the same variable. It makes a **second variable**, and copies
+the 24 bytes of `s` into it: data address, length and capacity. The letters aren't copied, and they
+don't move.
 
-Nothing! Its 24 bytes aren't wiped, and may well still be there. But the compiler won't let you use
-`s` any more, and it won't clean up through `s` either. That's the whole difference between a move and
-a copy:
+## What happens to the old variable?
+
+In memory, nothing. Its 24 bytes may still be there. But the compiler doesn't let you use `s` any more,
+and doesn't drop it at the end of its scope. That's the only difference between a move and a copy:
 
 | | bytes copied | the old variable |
 |---|---|---|
-| `i32`, `&String` | 4, 8 | still usable |
-| `String` | 24 | the compiler refuses it |
-
-It costs nothing while the program runs. The compiler simply keeps a list of what has moved.
+| `i32` (copied) | 4 | you can still use it |
+| `&String` (copied) | 8 | you can still use it |
+| `String` (moved) | 24 | the compiler doesn't let you use it |
 
 ## C does the same
 
@@ -63,21 +62,23 @@ int main(void) {
 # #include <stdio.h>
 ```
 
-But in C you may go on using both, and nobody knows which one should call `free`.
+But in C you can go on using both `a` and `b`, and nothing tells you which one should be used to call
+`free`.
 
-## Why not leave it where it is?
+## Why copy the 24 bytes at all?
 
-Often it has to go somewhere else. The variables of a function are gone when it returns, so a `String`
-that it gives back needs a new place, in the caller. Rust has one rule for all these cases: **a move
-may change the place of the variable, and never the place of what's on its heap.**
+Because the value often has to go to another function. When a function returns, its variables are gone.
+So a `String` that it returns has to be stored in a variable of the caller. For every move there's one
+rule: **the variable address can change, but the data address stays the same.**
 
-*May*, because the compiler can save itself the copy if nobody notices. So look at addresses to
-understand, but never rely on them.
+It *can* change, but it doesn't have to: the compiler may leave out the copy if that makes no
+difference to your program. So use addresses to understand what happens, but don't write programs that
+depend on them.
 
-## How to prove it
+## How to compare addresses in a program
 
-`{:p}` prints an address, and `format!` gives it to you as a text. So you can write down the evidence
-before the move, and compare afterwards:
+`format!` with `{:p}` gives you an address as a text. So you can keep the address from before the move,
+and compare it with the one after:
 
 ```rust
 fn main() {
@@ -88,7 +89,8 @@ fn main() {
 }
 ```
 
-`before` is a text of its own. It borrows nothing, so `s` can move.
+`before` is a text of its own. It doesn't borrow `s`, so `s` can still move.
 
-> **Footgun** In a function with `text: &String`, `text` *is* the address already. So write
-> `format!("{:p}", text)`. With `&text` you'd get the place of the parameter.
+> **Footgun** In a function with a parameter `text: &String`, `text` is a reference to the caller's
+> `String`. So `format!("{:p}", text)` gives you the variable address of that `String`. With `&text` you'd
+> get the variable address of the parameter `text` itself.

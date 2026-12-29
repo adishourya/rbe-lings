@@ -1,6 +1,6 @@
-# Giving a value away
+# Moving a value to a new owner
 
-What if a second variable gets the same `String`?
+What happens if you assign a `String` to a second variable?
 
 ```rust,compile_fail
 fn main() {
@@ -11,18 +11,19 @@ fn main() {
 }
 ```
 
-Copying a variable copies only "where, how long, how much room", not the letters. So now two
-variables would point to the same letters, and both would clean them up at the end. Twice!
+`let yours = mine;` copies what's stored in the variable: the data address, the length and the
+capacity. It doesn't copy the text on the heap. Now both variables would have the same data address,
+and at the end of `main` both would free the same text. Freeing memory twice is a bug.
 
-Rust solves this by saying there's still **one** owner. The value **moves** from `mine` to `yours`.
-After that the compiler won't let you use `mine` any more.
+So Rust keeps to the rule of **one** owner. The `String` **moves** from `mine` to `yours`, and from then
+on the compiler doesn't let you use `mine`.
 
-In Python both names would simply share one text. It can do that because it keeps count of who's
-still using it.
+In Python both names would share one text. Python can allow that because it counts how many names use
+each value.
 
-## If you want two
+## If you want two texts
 
-`clone` makes a real second copy, letters included:
+`clone` makes a second `String` with its own copy of the text:
 
 ```rust
 fn main() {
@@ -32,10 +33,10 @@ fn main() {
 }
 ```
 
-**Why doesn't Rust do that by itself?** For three letters it wouldn't matter. For a text of 100 MB
-it would, and you'd never see it. In Rust, expensive things are visible in the code.
+**Why doesn't Rust clone for you?** For three letters it wouldn't matter. For a text of 100 MB it would,
+and you couldn't tell from the code. In Rust you can see where a big copy is made: there's a `clone`.
 
-## Numbers don't move
+## Numbers are copied, not moved
 
 ```rust
 fn main() {
@@ -45,16 +46,16 @@ fn main() {
 }
 ```
 
-A number has nothing on the heap, so nothing needs cleaning up, and a copy costs nothing. All
-numbers, `bool` and `char` work like this. Rust calls these types `Copy`. So do tuples and arrays,
-if they contain only such values.
+A number is stored in the variable itself. It has nothing on the heap, so there's nothing to free
+twice, and copying it is cheap. All number types, `bool` and `char` work like this. Rust calls such
+types `Copy`. A tuple or an array is `Copy` too, if everything in it is.
 
 ## The usual mistake in C
 
 ```c,wrong
 int main(void) {
     char *order = strdup("green tea");
-    char *same = order;        // copies the address, not the text
+    char *same = order;        // copies the data address, not the text
     free(order);               // done with it
     printf("%s\n", same);      // reads what's been given back
     free(same);                // and gives it back again
@@ -64,7 +65,7 @@ int main(void) {
 # #include <string.h>
 ```
 
-Two mistakes with names of their own: *use after free* and *double free*. Google found in 2020 that
-about 70 percent of the serious security bugs in the Chrome browser were memory mistakes, and half
-of those were use after free. In Rust, `let same = order;` moves, and the line that uses `order`
-after it doesn't compile.
+There are two mistakes here, and both have a name: *use after free* and *double free*. Google found in
+2020 that about 70 percent of the serious security bugs in the Chrome browser were memory mistakes,
+and half of those were use after free. In Rust, `let same = order;` moves the `String`, and using
+`order` after that doesn't compile.

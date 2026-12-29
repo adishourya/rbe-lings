@@ -4,15 +4,15 @@ fn main() {
     let s = r;
     println!("{r} {s}");
     println!(
-        "r and s store the same address: {}",
+        "r and s have the same data address: {}",
         format!("{:p}", r) == format!("{:p}", s)
     );
     println!(
-        "The address in r is where order lives: {}",
+        "The data address of r is the variable address of order: {}",
         format!("{:p}", r) == format!("{:p}", &order)
     );
     println!(
-        "r and s live in the same place: {}",
+        "r and s have the same variable address: {}",
         format!("{:p}", &r) == format!("{:p}", &s)
     );
 }

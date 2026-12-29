@@ -18,8 +18,8 @@ fn main() {
 ```
 
 `borrow()` gives something like a `&`, `borrow_mut()` something like a `&mut`. If there's a
-`borrow_mut` while another loan is active, the program panics: `already borrowed`. So the rule
-isn't gone, only checked later. Keep such loans short.
+`borrow_mut` while another borrow is active, the program panics: `already borrowed`. So the rule
+isn't gone, only checked later. Keep such borrows short.
 
 `Rc<RefCell<T>>` is the combination for "several owners who can all change it". For small `Copy`
 values there's `Cell`, with `get` and `set`, which can't panic.

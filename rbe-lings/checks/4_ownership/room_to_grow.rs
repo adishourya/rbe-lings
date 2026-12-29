@@ -14,17 +14,17 @@ mod check {
         assert_eq!(
             fits(&text, &String::from("!!")),
             true,
-            "fits, with 2 letters for 2 free places,"
+            "fits, with 2 letters and 2 bytes free,"
         );
         assert_eq!(
             fits(&text, &String::from("!!!")),
             false,
-            "fits, with 3 letters for 2 free places,"
+            "fits, with 3 letters and 2 bytes free,"
         );
         assert_eq!(
             add(&mut text, &String::from("!!")),
             true,
-            "add, with enough room,"
+            "add, when it fits,"
         );
         assert_eq!(text, "Tea!!", "the text after add");
         let before = format!("{:p}", text.as_ptr());

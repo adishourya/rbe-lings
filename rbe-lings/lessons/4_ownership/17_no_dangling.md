@@ -1,4 +1,4 @@
-# You can't lend what's about to vanish
+# A reference can't outlive its value
 
 ```rust,compile_fail
 fn greeting(name: &str) -> &str {
@@ -8,9 +8,11 @@ fn greeting(name: &str) -> &str {
 # fn main() {}
 ```
 
-The caller would get the address of something that no longer exists. In Rust that doesn't compile.
-The answer is nearly always: give back the thing itself, not a reference to it. Then it moves out
-to the caller, and is cleaned up there.
+`text` is dropped at the end of the function. So the caller would get a reference to something that no
+longer exists. That's called a *dangling* reference, and in Rust it doesn't compile.
+
+The solution is nearly always to return the value itself, not a reference to it. Then it moves to the
+caller, who becomes its owner:
 
 ```rust
 fn greeting(name: &str) -> String {
@@ -22,18 +24,17 @@ fn main() {
 }
 ```
 
-But `year` in the last exercise gave back a `&str`, and that was fine. It was a part of what came
-**in**, and that still belongs to the caller.
+But in the last exercise `year` returned a `&str`, and that worked. That's because the slice was a part of
+the **parameter**, and that text belongs to the caller. So it still exists after the function returns.
 
-So, for giving back text:
+So if your function returns text:
 
-- something new: `String`
-- a part of what you were lent: `&str`
+- A new text: return a `String`.
+- A part of a text it borrowed: return a `&str`.
 
-> **Curious?** How does Rust know which parameter a returned `&str` belongs to? With one borrowed
-> parameter there's only one answer. With two you have to tell it. You do that with a *lifetime*, a
-> name like `'a`, and they get chapter 12. Until then, giving back a `String` is always a good way
-> out.
+> **Curious?** How does Rust know which parameter a returned `&str` belongs to? If the function has only
+> one reference as a parameter, it has to be that one. If it has two, you have to say which. You do that
+> with a *lifetime*, a name like `'a`, in chapter 12. Until then you can always return a `String`.
 
 ## The usual mistake in C
 
@@ -51,5 +52,5 @@ int main(void) {
 # #include <stdio.h>
 ```
 
-It compiles, with a warning at best. Often it even seems to work, because nothing has used that
-memory yet. The next function call overwrites it.
+This compiles, at best with a warning. Often it even seems to work, because nothing has used that memory
+yet. The next function call may overwrite it.

@@ -1,6 +1,7 @@
-# Lending on what you were lent
+# Passing a reference on
 
-What happens if you give a reference to somebody else? That depends on which one it is.
+What happens if you assign a reference to a second variable, or pass it to another function? That
+depends on whether it's a `&` or a `&mut`.
 
 ## `&` is copied
 
@@ -13,8 +14,10 @@ fn main() {
 }
 ```
 
-You may lend something to as many lookers as you like. So another copy of the address does no harm,
-and `&` is `Copy`, just like a number. The text stays where it is, with one owner.
+`let b = a;` copies the address that's stored in `a`. Now `a` and `b` have the same data address: both
+point to `order`. They're still two variables, each with its own variable address.
+
+That's allowed because a value can have any number of `&` references. So `&` is `Copy`, like a number.
 
 ## `&mut` moves
 
@@ -28,12 +31,12 @@ fn main() {
 }
 ```
 
-Of course: with a copy there would be two changers. So the same `let b = a;` copies a `&` and moves a
-`&mut`. It's the rule "many lookers, or one changer" again.
+A copy would give you two `&mut` references to one value, and only one is allowed. So `let b = a;` copies
+a `&`, but moves a `&mut`.
 
-## But functions give it back
+## But after a call you can use it again
 
-If `&mut` moves, then this shouldn't work, should it?
+If a `&mut` moves, why does this work?
 
 ```rust
 fn add_price(total: &mut i32, cents: i32) {
@@ -52,25 +55,25 @@ fn main() {
 }
 ```
 
-It does, because in a call Rust doesn't move the `&mut`. It **lends it on** for as long as the call
-lasts. While `add_price` runs, `add_lunch` can't use `total`. Afterwards it can again, and there was
-only ever one changer at a time. The word for it is *reborrowing*.
+`add_lunch` passes `total` to `add_price`, and then uses `total` again. That's possible because a call
+doesn't move the `&mut`. The function borrows it **until the call ends**. This is called *reborrowing*.
+While `add_price` runs, `add_lunch` can't use `total`, so there's still only one `&mut` in use at a time.
 
-## One `&` too many
+## When do you write `&`, and when not?
 
-In `add_lunch` it's `add_price(total, 650)`, without `&mut`. `total` is a `&mut i32` already. In
-`main`, `total` is the number itself, so there you need it. Before you write a `&`, ask: **what do I
-have, and what does the function want?**
+In `add_lunch` you write `add_price(total, 650)`, because `total` already is a `&mut i32`. In `main` you
+write `add_lunch(&mut total)`, because there `total` is the number itself. So before you write a `&`,
+ask: **which type do I have, and which type does the function want?**
 
-| I have | it wants | I write |
+| I have `x`, a | the function wants | I write |
 |---|---|---|
 | `i32` | `&i32` | `&x` |
 | `i32` | `&mut i32` | `&mut x` |
 | `&i32` | `&i32` | `x` |
 | `&mut i32` | `&mut i32` | `x` |
-| `&mut i32` | `&i32` | `x` (a changer may also look) |
+| `&mut i32` | `&i32` | `x` |
 | `&i32` | `&mut i32` | not possible |
 | `&i32` or `&mut i32` | `i32` | `*x` |
 
-The last but one is the point of it all: if somebody lets you look, you can't give anybody the right to
-change it.
+One row says "not possible", and that's important: if you may only read a value, you can't let another
+function change it.

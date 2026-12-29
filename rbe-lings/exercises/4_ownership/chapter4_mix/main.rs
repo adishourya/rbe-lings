@@ -3,12 +3,13 @@
 //   log.rs. `o` goes through them.
 //
 // DO
-//   1. Here, above `main`, announce the modules `money` and `log`.
-//   2. In money.rs, write `euros(cents)`: it gives back an i32 amount as a text like "3.50".
-//   3. In log.rs, write `add(text, total, date, name, cents)`. It puts one line at the end of
+//   1. Here, above `main`, declare the modules `money` and `log`.
+//   2. In money.rs, write `euros(cents)`: it takes an amount in cents, an i32, and
+//      returns it as a text like "3.50".
+//   3. In log.rs, write `add(text, total, date, name, cents)`. It adds one line to the end of
 //      `text`, and adds `cents` to `total`. The line is the date, a space, the name 6 wide on the
 //      left, and the amount 8 wide on the right.
-//   4. In log.rs, write `is_december(date)`: it gives back whether the month of a date like
+//   4. In log.rs, write `is_december(date)`: it returns whether the month of a date like
 //      "2026-12-24" is December.
 //
 // RULES

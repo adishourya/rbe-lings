@@ -14,11 +14,11 @@ fn main() {
     let b = a;
     println!("{b}");
     println!(
-        "a and b live in the same place: {}",
+        "a and b have the same variable address: {}",
         variable == variable_at(&b)
     );
     println!(
-        "Their letters are in the same place: {}",
+        "a and b have the same data address: {}",
         letters == letters_at(&b)
     );
 }

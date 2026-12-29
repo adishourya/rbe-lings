@@ -2,10 +2,10 @@
 //   Build texts piece by piece.
 //
 // DO
-//   1. Finish `order(cups, cakes)`: it gives back a text like "2 x tea, 1 x cake". If `cakes` is
-//      0, it's only "2 x tea".
-//   2. Finish `stars(n)`: it gives back a text of `n` stars. stars(3) is "***", and stars(0) is an
-//      empty text.
+//   1. Finish `order(cups, cakes)`: return a text like "2 x tea, 1 x cake". If `cakes` is 0, it's
+//      only "2 x tea".
+//   2. Finish `stars(n)`: return a text of `n` stars. stars(3) is "***", and stars(0) is an empty
+//      text.
 //
 // RULES
 //   - Leave `main` as it is.

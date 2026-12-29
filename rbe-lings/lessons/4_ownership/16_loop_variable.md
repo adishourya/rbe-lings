@@ -12,9 +12,9 @@ fn main() {
 }
 ```
 
-It prints 350 and 405, so `n` is a number? No: it's a `&i32`. Printing follows references by itself,
-and so it hides what you have. To find out what something really is, write down a type and let the
-compiler object:
+This prints 350 and 405, so is `n` a number? No, it's a `&i32`: a reference to a number in the list.
+Printing follows references for you, so you don't see it. To find out what type a variable has, write
+down a type and look at what the compiler says:
 
 ```rust,compile_fail
 fn show(amounts: &[i32]) {
@@ -26,17 +26,17 @@ fn show(amounts: &[i32]) {
 # fn main() {}
 ```
 
-(Your editor may show the type behind `n`, too.)
+(Your editor may also show the type next to `n`.)
 
-## Getting at the number
+## Two ways to get the number
 
-Two ways, both common:
+Both are common:
 
 ```rust
 fn total(amounts: &[i32]) -> i32 {
     let mut sum = 0;
     for n in amounts {
-        sum += *n; // go there
+        sum += *n; // follow the reference
     }
     sum
 }
@@ -57,13 +57,15 @@ fn main() {
 }
 ```
 
-`for &n in amounts` looks as if it *made* a reference. It's the other way round. What stands after
-`for` is a shape: "each thing looks like `&` something; call that something `n`". So the `&` comes
-off.
+In `total`, `n` is a reference, and `*n` is the number.
 
-## Why doesn't the loop just give me the value?
+In `highest`, it says `for &n in amounts`, and `n` is the number. What you write between `for` and `in` is a
+*pattern*. Each item is a reference, so it matches `&` followed by something, and `n` becomes that
+something. So in a pattern, `&` doesn't make a reference. It **removes** one.
 
-With numbers it could: copying one costs nothing. But think of a list of texts:
+## Why doesn't the loop give me the value itself?
+
+For numbers it could, since copying them is cheap. But look at a list of texts:
 
 ```rust,compile_fail
 fn count_letters(names: &[String]) -> usize {
@@ -76,27 +78,28 @@ fn count_letters(names: &[String]) -> usize {
 # fn main() {}
 ```
 
-Every `String` has one owner, and here that's the list. If the loop gave you the `String` itself, it
-would be yours, and cleaned up at the end of each round. The list would be left with addresses of
-letters that are gone. And the list isn't even yours: `names` is only lent to you.
+Each `String` in the list is owned by the list. If the loop moved it into `name`, then `name` would be the
+owner, and the `String` would be dropped at the end of each round. The list would still have it, with the
+data address of a freed text. Besides, the function only borrows the list, so it can't move anything out
+of it.
 
-So the loop can only do with the parts what you may do with the whole: **if you were lent the list,
-you're lent its parts.** For texts that's all you need, since `name.len()` follows by itself.
+So if you **borrow a list, you also borrow its items**. For texts that's usually enough: `name.len()`
+works with a reference, too.
 
-If the list is your own, you choose:
+If you own the list, you can choose:
 
 ```rust
 fn main() {
     let names = [String::from("Ann"), String::from("Ben")];
     for name in &names {
-        println!("{name}"); // a &String: only lent
+        println!("{name}"); // a &String: borrowed
     }
     for name in names {
-        println!("{name}"); // a String: moved out, now ours
+        println!("{name}"); // a String: moved out of the list
     }
-    // `names` is gone here
+    // `names` can't be used here any more
 }
 ```
 
-> **In short:** `for x in &list` lends you each thing, `for x in list` gives it to you and uses up
-> the list. If `list` is itself a reference, you can only be lent things.
+> **In short:** `for x in &list` gives you a reference to each item. `for x in list` moves each item out, and
+> you can't use the list after that. If `list` is already a reference, you always get references.

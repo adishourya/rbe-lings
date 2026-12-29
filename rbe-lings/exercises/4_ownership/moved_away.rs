@@ -2,7 +2,8 @@
 //   Give Ben a text of his own, so that Ann can change hers.
 //
 // DO
-//   1. Change the line that makes `ben`, so that he gets a copy of the text.
+//   1. `let ben = ann;` moves the text. Change that line, so that `ben` gets a copy, and `ann`
+//      still has the original.
 //   2. Look at `same_cups = cups`: does it have the same problem? Only change it if the compiler
 //      complains.
 //

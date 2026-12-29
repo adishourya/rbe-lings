@@ -1,9 +1,10 @@
 // GOAL
-//   Use all rules of this chapter. None of the six functions compiles, and each breaks one rule.
+//   Use all the rules of this chapter. None of the six functions compiles, and each breaks one
+//   rule.
 //
 // DO
 //   1. For each function, first say to yourself which rule it breaks.
-//   2. Then repair it, so that it gives back what the comment above it says.
+//   2. Then repair it, so that it returns what the comment above it says.
 //
 // RULES
 //   - Don't use `clone`: nothing has to be copied.

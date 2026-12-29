@@ -1,11 +1,11 @@
 # Every value has an owner
 
-The rule Rust uses is short:
+Rust decides when to free memory with two rules:
 
 1. Every value has one **owner**: the variable that holds it.
-2. When the owner goes out of scope, the value is cleaned up.
+2. When the owner goes out of scope, the value is freed.
 
-"Out of scope" is the closing brace you know from chapter 1:
+A variable goes out of scope at the closing brace of its block, as you saw in chapter 1:
 
 ```rust
 fn main() {
@@ -18,14 +18,14 @@ fn main() {
 }
 ```
 
-The compiler puts the cleaning up at that brace. It's in the finished program as if you had written
-it yourself, so nothing has to search for garbage while the program runs. Rust calls this
-*dropping* a value.
+The compiler adds the code that frees the memory at that brace, as if you had written it yourself. So
+nothing has to look for unused memory while the program runs. Rust calls this **dropping** a value.
 
-It works for more than memory: files get closed and network connections end in the same way.
+Dropping isn't only about memory. A file is closed when its variable is dropped, and so is a network
+connection.
 
-> **Curious?** Can I look at it when something is dropped? Yes, a type can run its own code at that
-> moment. That's `Drop`, in chapter 14.
+> **Curious?** Can I see when a value is dropped? Yes, a type can run code of its own at that moment.
+> That's `Drop`, in chapter 14.
 
 ## The usual mistake in C
 
@@ -48,5 +48,6 @@ int main(void) {
 # #include <stdlib.h>
 ```
 
-If a function returns in three places, you need `free` in all three. Forget one, and the program
-takes more and more memory: a *leak*. In Rust, the closing brace does it, wherever you leave.
+If a function can return in three places, you need `free` before all three. Forget one, and the
+program uses more and more memory: a *memory leak*. In Rust the value is dropped wherever the function
+returns.

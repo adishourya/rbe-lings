@@ -1,6 +1,6 @@
 fn sign(mut letter: String, name: String) -> String {
     letter.push_str("\nYours, ");
-    letter.push_str(&name); // you'll see what the & does on the next page
+    letter.push_str(&name); // the next page explains the &
     letter
 }
 

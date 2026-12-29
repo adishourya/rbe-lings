@@ -1,6 +1,6 @@
 # A struct that borrows
 
-So far your structs owned everything. One can also hold a loan. Then it needs a lifetime, because
+So far your structs owned everything. One can also store a reference. Then it needs a lifetime, because
 it mustn't outlive what it points to:
 
 ```rust
@@ -26,7 +26,7 @@ fn main() {
 
 `Entry<'a>` says "an entry that looks at a text of lifetime `'a`". No name is copied: with a
 million lines that saves a million small pieces of memory. `Entry<'_>` means "with the lifetime
-that's obvious here", so nobody overlooks that there's a loan inside.
+that's obvious here", so nobody overlooks that there's a reference inside.
 
 (`.ok()` turns a `Result` into an `Option` and drops the reason.)
 
@@ -52,7 +52,7 @@ fn main() {
 ```
 
 **Should you do this?** Rarely at first. A struct with a `String` can go anywhere: into a list, to
-another function, back to the caller. One with a loan is tied to its text. It's right for something
+another function, back to the caller. One with a reference is tied to its text. It's right for something
 short-lived that goes through a big text. If the lifetimes begin to spread through your program,
 change to `String`.
 

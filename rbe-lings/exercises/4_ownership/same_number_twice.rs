@@ -1,12 +1,13 @@
 // GOAL
-//   See what goes wrong in C when two pointers lead to one number, and what Rust does about it.
+//   See what goes wrong in C when two pointers point to the same number, and what Rust does about
+//   it.
 //
 // DO
-//   1. In C, `bill` is 100, and somebody calls add_twice(&bill, &bill). There, `total` and `extra`
+//   1. In C, `bill` is 100, and somebody calls `add_twice(&bill, &bill)`. So `total` and `extra`
 //      both point to `bill`. Go through the two lines of `add_twice` by hand, and replace `__` by
-//      what `bill` is afterwards.
-//   2. In Rust, that call doesn't compile. Repair it in `main`: the number to add should be a 100
-//      that isn't `bill` itself, so that `bill` ends as 100 + 100 + 100.
+//      the value of `bill` after them.
+//   2. In Rust that call doesn't compile. Repair it in `main`: the second argument should point to
+//      another variable that is 100, so that `bill` ends as 100 + 100 + 100.
 //
 // RULES
 //   - Leave `add_twice` as it is. The call still begins with `add_twice(&mut bill`.

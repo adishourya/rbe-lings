@@ -1,6 +1,7 @@
-# Going to the address: `*`
+# Following a reference: `*`
 
-`&` gives you the address of a value. `*` goes the other way, from the address to the value:
+`&` takes a value and gives you its address. `*` does the opposite: it takes a reference and gives you
+the value at that address.
 
 ```rust
 fn main() {
@@ -11,13 +12,14 @@ fn main() {
 }
 ```
 
-It's called *dereferencing*.
+This is called *dereferencing*, or **following** the reference.
 
-## Point elsewhere, or change what's there?
+## `p = ...` or `*p = ...`?
 
-These two look alike and do very different things. Everybody mixes them up at first.
+They look alike, but they change different things. Nearly everybody mixes them up at first.
 
-**Point elsewhere.** The *variable* gets a new address. The prices stay as they are:
+**`p = ...` changes the reference.** `p` gets another data address, so now it points to something else.
+`tea` and `cake` stay as they are:
 
 ```rust
 fn main() {
@@ -30,7 +32,8 @@ fn main() {
 }
 ```
 
-**Change what's there.** The address stays, and the number *at* it changes:
+**`*p = ...` changes the value it points to.** `p` keeps its data address, and the number at that address
+changes:
 
 ```rust
 fn main() {
@@ -41,9 +44,9 @@ fn main() {
 }
 ```
 
-So `mut` can stand in two places, and each time it's about something else:
+So `mut` can be in two places, and means something different in each:
 
-| | may point elsewhere | may change the value there |
+| | can you write `p = ...`? | can you write `*p = ...`? |
 |---|---|---|
 | `let p = &tea;` | no | no |
 | `let mut p = &tea;` | yes | no |
@@ -52,9 +55,9 @@ So `mut` can stand in two places, and each time it's about something else:
 
 You'll need the first and the third nearly all the time.
 
-## Replacing a whole value
+## Replacing a whole `String`
 
-`*` isn't only for numbers. With `*order = ...` you put a whole new value in the place:
+`*` isn't only for numbers. `*order = ...` replaces the whole value that `order` points to:
 
 ```rust
 fn start_again(order: &mut String) {
@@ -68,9 +71,9 @@ fn main() {
 }
 ```
 
-> **In C** it's the same: `p = &cake` points elsewhere, `*p = 380` changes the value. But C lets you
-> forget the `*`. `p = 380` gives you a pointer to place number 380, with a warning at best. In Rust
-> the types don't fit, so it doesn't compile.
+> **In C** it's the same: `p = &cake` changes the pointer, `*p = 380` changes the value. But if you forget
+> the `*`, C may only warn you: `p = 380` makes `p` point to address 380. In Rust that doesn't compile,
+> because the types don't match.
 
-> **In Python** `x = ...` in a function always means "point elsewhere". That's why it can't change
-> the caller's number, and why `*p = ...` has no counterpart there.
+> **In Python** `x = ...` inside a function only makes `x` refer to something else. So a function can't
+> change the caller's number, and Python has nothing like `*p = ...`.

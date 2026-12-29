@@ -1,6 +1,6 @@
-# What a slice is made of
+# What a slice stores
 
-A `&String` is 8 bytes, an address. And a `&str`?
+A `&String` takes 8 bytes: one address. And a `&str`?
 
 ```rust
 fn main() {
@@ -10,37 +10,38 @@ fn main() {
 }
 ```
 
-Twice as much, because there are two things in it: the address, **and the length**.
+It takes twice as much, because it stores two things: a data address **and a length**.
 
 ```text
-date: String          heap
-┌─────────────┐       ┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐
-│ where   ────┼──────►│ 2 │ 0 │ 2 │ 6 │ - │ 1 │ 2 │ - │ 2 │ 4 │
-│ length  10  │       └───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘
-│ room    10  │         ▲                   ▲
-└─────────────┘         │                   │
-                        │                   │
-year: &str              │   month: &str     │
-┌─────────────┐         │   ┌─────────────┐ │
-│ where   ────┼─────────┘   │ where   ────┼─┘
-│ length  4   │             │ length  2   │
-└─────────────┘             └─────────────┘
+date: String           heap, at 0x900
+┌───────────────┐      ┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐
+│ address 0x900 ┼─────►│ 2 │ 0 │ 2 │ 6 │ - │ 1 │ 2 │ - │ 2 │ 4 │
+│ length  10    │      └───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘
+│ capacity 10   │        ▲                   ▲
+└───────────────┘        │                   │
+                         │                   │
+year: &str               │  month: &str      │
+┌───────────────┐        │  ┌───────────────┐│
+│ address 0x900 ┼────────┘  │ address 0x905 ┼┘
+│ length  4     │           │ length  2     │
+└───────────────┘           └───────────────┘
 ```
 
-**Why does it need the length?** An `i32` always has 4 bytes, so for a `&i32` the address says it all.
-A `String` stores its own length, so the address is enough for a `&String`, too. But a *part* can
-have any length, and nothing in the letters says where it ends. So the reference has to know.
+**Why does it need the length?** An `i32` always has 4 bytes, so for a `&i32` the address is enough. A
+`String` stores its own length, so the address is enough for a `&String`, too. But a part of a text can
+have any length, and the letters don't say where it ends. So the slice has to store it.
 
-And look where the arrows go: straight to the letters, not to `date`. That's one step fewer than with
-a `&String`. There's no *room* in it, because a view can't grow.
+Look at the arrows: **the data address of a slice is the address of its first letter**, not the variable
+address of `date`. So `year` has the same data address as `date`, and that of `month` is 5 bytes further.
+A slice has no capacity, because it can't grow.
 
-## What is `date[0..4]`, without the `&`?
+## What is `date[0..4]` without the `&`?
 
-Coming from C, you might expect an address. But `[]` always means the thing itself:
+If you know C, you might expect an address. But in Rust `[ ]` gives you the thing itself:
 
-- `amounts[0]` is a number. It's small and has a fixed size, so it's simply copied out.
-- `date[0..4]` is the four letters themselves. Their type is `str`, without `&`. How many letters
-  that is can change from run to run, so no variable can hold them:
+- `amounts[0]` is a number. It's copied.
+- `date[0..4]` is the four letters themselves. Their type is `str`, without a `&`. The compiler can't know
+  how many bytes a `str` takes, so you can't store one in a variable:
 
 ```rust,compile_fail
 fn main() {
@@ -50,23 +51,27 @@ fn main() {
 }
 ```
 
-With `&date[0..4]` you lend them instead. That makes a new address and length, and copies no
-letters. Read it as "a reference to the part 0 to 4 of `date`". If `date` is a reference itself, the
-square brackets follow it first, as always: `&date[0..4]` is `&(*date)[0..4]`.
+With `&date[0..4]` you get a reference to those letters: an address and a length. Read it as "a reference
+to the part 0 to 4 of `date`".
 
-For comparing you don't need a variable, so there it works without: `date[0..4] == other[0..4]`. Just
-keep both sides alike.
+If `date` is a reference itself, that works the same way, because `[ ]` follows it for you.
 
-## `&String` becomes `&str` by itself
+To compare two parts you don't need a variable, so there you can leave out the `&` on both sides:
+`date[0..4] == other[0..4]`.
 
-If a function wants a `&str` and you give it a `&String`, Rust makes the view of the whole text for
-you: it reads *where* and *length* and passes those on. The same happens from an array to `&[i32]`.
-It doesn't work the other way round. A `&str` can't become a `&String`, since there may be no `String`
-anywhere.
+## Rust turns a `&String` into a `&str` for you
 
-## Why Rust does it this way
+If a function wants a `&str` and you pass it a `&String`, Rust makes a slice of the whole text: it takes
+the data address and the length out of the `String`. In the same way it turns a reference to an array
+into a `&[i32]`.
 
-C keeps no length. By agreement, a text ends at a hidden zero, and everybody has to remember it:
+It doesn't work the other way round. A `&str` can't become a `&String`, because there may be no `String`:
+think of a text in double quotes.
+
+## Why does Rust do it this way?
+
+C doesn't store the length of a text. Instead, every text has to end with a zero byte, and you have to
+remember to write it:
 
 ```c,wrong
 int main(void) {
@@ -79,9 +84,9 @@ int main(void) {
 # #include <stdio.h>
 ```
 
-`printf` prints until it happens to meet a zero, perhaps far into something else. A `&str` can't run
-on like that. And it can point into the *middle* of a text, where there is no zero, without copying
-the part first.
+`printf` goes on until it finds a zero byte, even if that's far beyond your text. That can't happen with a
+`&str`, since it stores its length. And a `&str` can be a part from the *middle* of a text, where there is
+no zero byte, without copying it first.
 
-> **Curious?** So is a `&str` slower to pass on, with 16 bytes instead of 8? Hardly. And `len()`
-> only has to read a number, while C's `strlen` counts all the letters every time.
+> **Curious?** Is a `&str` slower to pass to a function, with 16 bytes instead of 8? Hardly. And `len()`
+> only reads the stored number, while `strlen` in C counts all letters each time.

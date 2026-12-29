@@ -50,5 +50,5 @@ int main(void) {
 ```
 
 `realloc` may move everything, and then `highest` points to memory that's been given back. In Rust,
-`let highest = &amounts[1];` is a loan, and `amounts.push(...)` doesn't compile while you still use
+`let highest = &amounts[1];` is a reference, and `amounts.push(...)` doesn't compile while you still use
 it.

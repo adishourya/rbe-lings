@@ -19,7 +19,7 @@ fn main() {
 }
 ```
 
-- `iter()` starts going through it. What comes along are loans: `&i32`.
+- `iter()` starts going through it. It gives you references: `&i32`.
 - `filter` lets through only what the closure says `true` to.
 - `map` turns each item into something else.
 - `collect` gathers the results. Say into what: here a `Vec<i32>`.

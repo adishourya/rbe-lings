@@ -1,6 +1,6 @@
 // GOAL
-//   Pass references on to other functions. At each call, ask: what do I have, and what does the
-//   function want?
+//   Pass references on to other functions. At each call, ask: which type do I have, and which type
+//   does the function want?
 //
 // DO
 //   1. In `add_lunch`, repair the two calls of `add_price` by adding or removing a `&` or `&mut`.

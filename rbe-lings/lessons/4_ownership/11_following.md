@@ -1,9 +1,9 @@
-# When does Rust go there by itself?
+# When do you need the `*`?
 
-You wrote `order.len()` and not `(*order).len()`, although `order` was a `&String`. In some places
-Rust follows the address by itself, in others you write the `*`. There's a system to it.
+You wrote `order.len()` and not `(*order).len()`, although `order` was a `&String`. In some places Rust
+follows a reference for you. In others you have to write the `*`.
 
-## By itself: where only the value makes sense
+## Rust follows it for you: `.`, `[ ]` and printing
 
 ```rust
 fn main() {
@@ -17,16 +17,16 @@ fn main() {
 }
 ```
 
-- **The dot** goes on until it finds what you ask for, also through several addresses. An address
-  has no length of its own, so there's no doubt what you mean. C needs `->` for this.
-- **Square brackets** do the same: `p[0]` is `(*p)[0]`.
-- **Printing** shows the value.
+- **A dot:** in `o.len()`, Rust follows `o` until it finds something that has a `len`. That works through
+  several references, too. In C you'd write `->`.
+- **Square brackets:** `p[0]` means `(*p)[0]`.
+- **Printing:** `{o}` prints the value, not the address.
 
-This is also why you often don't notice that you have a reference at all.
+So you can easily overlook that a variable is a reference.
 
-## Comparing: both sides alike
+## `==` and `<` compare the values
 
-`==` and `<` between two references compare the *values*:
+Between two references, `==` and `<` compare the **values** they point to, not the addresses:
 
 ```rust
 fn main() {
@@ -34,15 +34,15 @@ fn main() {
     let yours = String::from("tea");
     let (a, b) = (&mine, &yours);
     println!("{}", a == b); // true: the same letters
-    println!("{}", std::ptr::eq(a, b)); // false: in two places
+    println!("{}", std::ptr::eq(a, b)); // false: two different addresses
 }
 ```
 
-You hardly ever want to know whether two things are in the same place. If you do, `std::ptr::eq`
-says so in words. Python has both as well: `==` for the value, and `is` for the place.
+You rarely need to know whether two references store the same data address. If you do, use
+`std::ptr::eq`. Python has both, too: `==` compares the values, and `is` tells you whether it's the same
+object.
 
-**Why?** Because in C, `==` on two texts compares the addresses, and nearly everybody falls for it
-once:
+In C, `==` between two texts compares the addresses. Nearly everybody gets that wrong once:
 
 ```c,wrong quiet
 int main(void) {
@@ -54,7 +54,7 @@ int main(void) {
 # #include <stdio.h>
 ```
 
-But the two sides have to be the same kind of thing. A reference and a plain number aren't:
+In Rust both sides must have the same type. You can't compare a reference with a number:
 
 ```rust,compile_fail
 fn is_free(cents: &i32) -> bool {
@@ -65,9 +65,10 @@ fn is_free(cents: &i32) -> bool {
 
 `*cents == 0` works.
 
-## You write it: where both could be meant
+## You write the `*`: changing or returning a number
 
-**Changing a number.** `cents = 0` could mean the address or the number, so you have to say which:
+**To change a number**, write `*`. `cents = 0` would change the reference, and `*cents = 0` changes the
+number:
 
 ```rust
 fn add_tip(cents: &mut i32) {
@@ -76,12 +77,13 @@ fn add_tip(cents: &mut i32) {
 # fn main() { let mut bill = 1250; add_tip(&mut bill); println!("{bill}"); }
 ```
 
-In C, `cents += 100` without the `*` compiles, and then `cents` points 100 numbers further on,
-wherever that is.
+In C, `cents += 100` without the `*` compiles. It changes the address, so `cents` then points to some
+other memory.
 
-**Getting the value out.** If a function gives back an `i32` and you have a `&i32`, write `*cents`.
+**To return a number**, write `*` too: if the function returns an `i32` and you have a `&i32`, return
+`*cents`.
 
-## Calculating is an exception
+## With `+`, `-`, `*` and `/` you can leave it out
 
 ```rust
 fn main() {
@@ -91,8 +93,8 @@ fn main() {
 }
 ```
 
-`+`, `-`, `*` and `/` are made for `i32` *and* for `&i32`, because it would be tedious otherwise. So
-`*a + *b` and `a + b` are the same.
+These work for `i32` and for `&i32`. So `*a + *b` and `a + b` give the same result.
 
-> **In short:** `.`, `[]` and printing go there by themselves. `==` wants the same on both sides. To
-> change a number or to take it out, write `*`. If you forget one, the compiler shows you where.
+> **In short:** with `.`, `[ ]` and printing, Rust follows the reference for you. `==` needs the same type
+> on both sides. To change a number, or to return it, write `*`. If you forget it, the compiler tells
+> you where.

@@ -1,12 +1,13 @@
 // GOAL
-//   Get something out of what's only lent to you. None of the three functions compiles yet.
+//   Get something out of a value that you've only borrowed. None of the three functions compiles
+//   yet.
 //
 // DO
-//   1. Repair `first_name(names)`: give back the first name, as a text of its own. This is the
-//      only one where `clone` is right.
-//   2. Repair `letters(names)`: give back how many letters both names have together. Looking at
-//      them is enough.
-//   3. Repair `empty(log)`: give back the old text, and leave an empty text in `log`.
+//   1. Repair `first_name(names)`: return the first name, as a new `String`. This is the only
+//      function where `clone` is right.
+//   2. Repair `letters(names)`: return how many letters both names have together. For that you
+//      don't need to own the names.
+//   3. Repair `empty(log)`: return the old text, and leave an empty text in `log`.
 //      (`std::mem::take` does both.)
 //
 // RULES

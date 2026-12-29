@@ -11,19 +11,19 @@ fn main() {
 
     let (back, variable_inside, letters_inside) = visit(order);
     println!(
-        "The variable inside visit is in the same place as outside: {}",
+        "order has the same variable address in main and in visit: {}",
         variable == variable_inside
     );
     println!(
-        "The letters inside visit are in the same place as outside: {}",
+        "order has the same data address in main and in visit: {}",
         letters == letters_inside
     );
     println!(
-        "The variable back is in the same place as the one inside visit: {}",
+        "back has the same variable address as order in visit: {}",
         variable_inside == format!("{:p}", &back)
     );
     println!(
-        "The letters of back are in the same place as at the start: {}",
+        "back has the same data address as order at the start: {}",
         letters == format!("{:p}", back.as_ptr())
     );
     println!("{back}");

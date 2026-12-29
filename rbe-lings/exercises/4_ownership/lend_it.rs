@@ -1,13 +1,13 @@
 // GOAL
-//   Lend texts to functions, so that you still have them afterwards.
+//   Let functions borrow your texts, so that you still have them afterwards.
 //
 // DO
-//   1. Change `total_length` and `louder`, so that they borrow their texts (`&String`) instead of
-//      taking them.
+//   1. Change the parameters of `total_length` and `louder`, so that they borrow their texts
+//      (`&String`) instead of taking ownership.
 //   2. Change the calls in `main` to match.
 //
 // RULES
-//   - What the functions give back stays the same.
+//   - The functions still return the same.
 //   - Leave the last `println!` as it is, and don't use `clone`.
 //
 // PRINTS, when it's right

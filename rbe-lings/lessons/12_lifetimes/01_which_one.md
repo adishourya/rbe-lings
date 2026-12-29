@@ -1,4 +1,4 @@
-# Which loan is it?
+# Which reference is it?
 
 In chapter 4, a function gave back a `&str` that was part of what came in. With one borrowed
 parameter that's clear. With two, it isn't:

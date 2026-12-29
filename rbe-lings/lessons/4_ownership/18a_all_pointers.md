@@ -1,25 +1,27 @@
 # All of Rust's pointers
 
-You'll meet more pointers than `&` later. They all fit the same three questions: **what's in it, who
-cleans up, and what does `let b = a;` do?**
+Later you'll meet more pointers than `&`. For each one you can ask the same three questions: **what does it
+store, who frees the data, and what does `let b = a;` do?**
 
-| Type | What's in it | Bytes | Who cleans up | `let b = a;` |
+| Type | It stores | Bytes | Who frees the data | `let b = a;` |
 |---|---|---|---|---|
 | `&T` | an address | 8 | the owner | copies it |
 | `&mut T` | an address | 8 | the owner | moves it |
 | `&str`, `&[T]` | address, length | 16 | the owner | copies it |
-| `String` | address, length, room | 24 | itself | moves it |
-| `Box<T>` | an address | 8 | itself | moves it |
-| `Rc<T>` | an address | 8 | the last one | moves it |
-| `*const T` | an address | 8 | nobody knows | copies it |
+| `String` | address, length, capacity | 24 | it does | moves it |
+| `Box<T>` | an address | 8 | it does | moves it |
+| `Rc<T>` | an address | 8 | the last `Rc` | moves it |
+| `*const T` | an address | 8 | you have to know | copies it |
 
-`T` stands for any type. The last line is a **raw pointer**, the kind that C has.
+`T` stands for any type. The address in each of them is its **data address**. The last line is a
+**raw pointer**, like the ones in C.
 
-The bytes are nearly always the same. What differs is what the compiler *knows* about them.
+So in memory they're all much alike. The difference is in what the compiler *knows* about them, and what
+it allows.
 
 ## The two new ones
 
-You don't need them yet. Just see how they fit in:
+You don't need these yet. Just see how they fit in:
 
 ```rust
 use std::rc::Rc;
@@ -33,24 +35,24 @@ fn main() {
 
     // Rc: several owners of the same thing.
     let mine = Rc::new(String::from("Tea"));
-    let yours = Rc::clone(&mine); // one more address, no letters
+    let yours = Rc::clone(&mine); // copies the address, not the letters
     println!("{} {}", yours, Rc::ptr_eq(&mine, &yours)); // Tea true
 }
 ```
 
-- **`Box`** is a `String` without the length and room: it owns *one* thing on the heap, of any type.
-  Chapter 14 shows when you need that.
-- **`Rc`** counts its owners, and the last one cleans up. That's how all of Python works. It's in
-  chapter 14 as well.
-- **Raw pointers** promise nothing: they may be empty, or out of date. You can make one anywhere, but
-  going there needs `unsafe`. That's chapter 16.
+- **`Box`** owns *one* value on the heap, of any type. It's like a `String` without length and capacity.
+  Chapter 14 shows when you need it.
+- **`Rc`** lets one value have several owners. It counts them, and when the last one is dropped, the value
+  is freed. Python does this for every value. `Rc` is in chapter 14, too.
+- **Raw pointers** have no guarantees: one can be null, or point to freed memory. You can make one
+  anywhere, but to follow it you need `unsafe`. That's in chapter 16.
 
-## Which one do I take?
+## Which one do I need?
 
-1. Can the value simply be in a variable? Then you need no pointer.
-2. Does somebody only look at it, or change it for a moment? `&` or `&mut`.
-3. Is it a part of a text or a list? `&str`, `&[T]`.
-4. Must it be on the heap, with one owner? `Box`. For text it's `String`.
-5. Can nobody say who'll be the last to need it? `Rc`.
+1. Can the value simply be in a variable? Then you don't need a pointer.
+2. Does a function only read it, or change it during the call? `&` or `&mut`.
+3. Is it a part of a text or a list? `&str` or `&[T]`.
+4. Does it have to be on the heap, with one owner? `Box`. For text, `String`.
+5. Does it need several owners, and you can't say which one is dropped last? `Rc`.
 
-Most programs get by with the first three nearly everywhere.
+Most programs mostly need the first three.

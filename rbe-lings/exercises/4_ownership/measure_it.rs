@@ -2,9 +2,10 @@
 //   Measure the two parts of a String: the variable itself, and its letters on the heap.
 //
 // DO
-//   1. Finish `variable(text)`: give back how many bytes the String variable takes, with
-//      `size_of_val`. It measures what a reference points to, and `text` is a reference already.
-//   2. Finish `on_heap(text)`: give back how many bytes it has on the heap. That's its room,
+//   1. Finish `variable(text)`: return how many bytes the String variable takes.
+//      `size_of_val(...)` takes a reference and measures what it points to, and `text` is a
+//      reference already.
+//   2. Finish `on_heap(text)`: return how many bytes the String has on the heap. That's its
 //      `capacity()`.
 //   3. In `main`, replace "?" by a comparison with `==`: is `size_of::<String>()` three times
 //      `size_of::<&String>()`?

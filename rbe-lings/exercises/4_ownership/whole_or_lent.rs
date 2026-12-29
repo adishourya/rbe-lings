@@ -1,14 +1,14 @@
 // GOAL
-//   Tell a part from a view of it: `date[5..]` is the letters themselves, `&date[5..]` is a view
-//   of them. None of the five functions compiles yet.
+//   `date[5..]` is the letters themselves, and `&date[5..]` is a slice: a reference to them.
+//   Decide which one is needed where. None of the five functions compiles yet.
 //
 // DO
-//   1. `is_tea` should say whether the name is "tea".
-//   2. `same_day` should say whether two dates like "2026-12-24" have the same day of the month
+//   1. `is_tea` should return whether the name is "tea".
+//   2. `same_day` should return whether two dates like "2026-12-24" have the same day of the month
 //      (their last two digits).
-//   3. `month_and_day` should give back the part from the month on, like "12-24".
-//   4. `without_first` should give back a view of all amounts but the first.
-//   5. `last` should give back the last amount.
+//   3. `month_and_day` should return the part from the month on, like "12-24".
+//   4. `without_first` should return a slice of all amounts but the first.
+//   5. `last` should return the last amount.
 //
 // RULES
 //   - In each function, only add or remove a `*` or a `&`, and only below its first line.
