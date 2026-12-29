@@ -1,12 +1,22 @@
-use std::rc::Rc;
-
-// `Rc::clone` looks like the expensive `clone`. Prove that it isn't.
+// GOAL
+//   `Rc::clone` looks like the expensive `clone`. Show that it copies no letters.
 //
-// TODO:
-// - `share(text)`: one more owner of the same text, without copying a letter.
-// - `same_letters(a, b)`: are the letters of both in the same place? (`as_ptr()`, not `==`: a copy has
-//   equal letters, too)
-// - `owners(text)`: how many owners there are now
+// DO
+//   1. Repair `share(text)`: give back one more owner of the same text. Now it copies the letters.
+//   2. Repair `same_letters(a, b)`: give back whether the letters of both are at the same address.
+//      Compare `as_ptr()` of the texts. `==` isn't enough, because a copy has equal letters too.
+//   3. Finish `owners(text)`: give back how many owners the text has now.
+//
+// RULES
+//   - Leave `main`, the tests and the first lines of the functions as they are.
+//
+// PRINTS, when it's right
+//   2 true
+//   1 false
+//
+// `rbe` also runs the tests at the bottom of this file.
+
+use std::rc::Rc;
 
 fn share(text: &Rc<String>) -> Rc<String> {
     Rc::new(text.to_string())

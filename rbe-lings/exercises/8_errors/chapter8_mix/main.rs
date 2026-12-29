@@ -1,16 +1,25 @@
-// Reading expenses, with errors that tell where the problem is.
+// GOAL
+//   Read expenses, with errors that say in which line the problem is. There are two files: main.rs
+//   (this one) and expense.rs. `o` shows the other one.
 //
-// TODO in expense.rs:
-// - an enum `ParseError` for the three problems you see below
-// - `total(text)`: adds up lines like "Tea,350". On a problem it gives back the number of the line
-//   (from 1) and the ParseError, as a tuple.
-// - `message(error)`: the texts below
-// `main` is finished.
+// DO
+//   1. In expense.rs, make a public enum `ParseError` for three problems: there's no comma, the
+//      amount isn't a number, or the amount is below zero.
+//   2. Write `total(text)`: it adds up lines like "Tea,350" and gives back Ok with the sum (i32).
+//      At the first problem, it gives back an Err with a tuple: the number of the line, counted
+//      from 1, and the `ParseError`.
+//   3. Write `message(error)`: it takes a `&ParseError` and gives back a String. These are the
+//      texts after "line 2: ", "line 3: " and "line 1: " below.
 //
-//     Total 7.55
-//     line 2: no comma in "Cake 405"
-//     line 3: "x" isn't an amount
-//     line 1: -5 is below zero
+// RULES
+//   - Leave main.rs as it is.
+//   - Use `?` at least once. Don't use `unwrap()`, `expect(...)` or `panic!`.
+//
+// PRINTS, when it's right
+//   Total 7.55
+//   line 2: no comma in "Cake 405"
+//   line 3: "x" isn't an amount
+//   line 1: -5 is below zero
 
 mod expense;
 

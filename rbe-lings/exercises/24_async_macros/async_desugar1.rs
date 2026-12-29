@@ -1,9 +1,19 @@
-// Practises: what `async`/`await` really do: calling an async fn runs nothing, an `async`
-// block is a lazy state machine, and every `.await` on a pending future suspends the whole chain.
-// Lesson: 24 · Async & Procedural Macros → What async/await desugars to
+// GOAL
+//   Practise what `async`/`await` really do: calling an async fn runs nothing, an `async` block is
+//   a lazy state machine, and every `.await` on a pending future suspends the whole chain.
 //
-// TODO: predict the log that `scenario` produces and write it in the test. Reason it out first,
-// then run the tests to check.
+// DO
+//   1. Predict the log that `scenario` produces and write it in the test. Reason it out first,
+//      then run the tests to check.
+//
+// RULES
+//   - Leave `main` as it is. In the tests, change only what the steps say.
+//
+// PRINTS
+//   The log that you predict, one entry a line, and then the total. It isn't shown here, because
+//   it's the answer.
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::RefCell;
 use std::future::Future;

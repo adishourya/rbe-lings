@@ -1,13 +1,28 @@
+// GOAL
+//   Keep a diary in a file.
+//
+// DO
+//   1. Write `add(path, line)`: it adds the line, and a line break, at the end of the file. If
+//      there's no file yet, it makes one (`create(true)`). It gives back an `io::Result<()>`.
+//   2. Write `entries(path)`: it gives back an `io::Result<Vec<String>>` with all lines. If the
+//      file doesn't exist, that's an empty Vec and not an error. All other errors are passed on.
+//   3. Write `longest(from)`: it takes anything that is `BufRead`, and gives back an
+//      `io::Result<Option<String>>` with the longest line, or None if there are no lines.
+//
+// RULES
+//   - `path` is a `&Path`.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   []
+//   ["had tea", "had cake"]
+//   Some("had cake")
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::fs;
 use std::io::{self, BufRead, Write};
 use std::path::Path;
-
-// TODO: a diary in a file.
-// - `add(path, line)`: adds a line at the end. If there's no file yet, it's made (`create(true)`).
-// - `entries(path)`: all lines. A file that doesn't exist is no error, but an empty diary. All
-//   other errors are passed on.
-// - `longest(from)`: the longest line of anything one can read lines from. None if there are no
-//   lines.
 
 fn main() -> io::Result<()> {
     let path = std::env::temp_dir().join(format!("rbe-diary-{}.txt", std::process::id()));

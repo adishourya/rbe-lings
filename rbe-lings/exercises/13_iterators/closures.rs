@@ -1,4 +1,25 @@
-// TODO: fill in the closures.
+// GOAL
+//   Write closures that get something, that use a variable from outside, and that change one.
+//
+// DO
+//   1. Repair the closure in `sorted_by_price`, so that it sorts by price, the cheapest first. Now
+//      it sorts by name.
+//   2. Finish `closest_to(numbers, wanted)`: sort the numbers by their distance to `wanted`, the
+//      closest first, and give them back. The closure uses `wanted`. (`.abs()` drops a minus
+//      sign.)
+//   3. In `cups`, make a closure `buy` without parameters. If `money` is enough for one more cup,
+//      it takes `price` off `money`, adds 1 to `cups`, and gives back true. Otherwise it changes
+//      nothing and gives back false.
+//   4. In `cups`, call `buy` until it gives back false: `while buy() {}`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [("tea", 350), ("cake", 405)]
+//   [5, 9, 1] 3
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 fn sorted_by_price(mut items: Vec<(&str, i32)>) -> Vec<(&str, i32)> {
     // Cheapest first.

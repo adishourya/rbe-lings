@@ -1,6 +1,24 @@
-// Practises: `tokio::sync::mpsc` (bounded channels, async `send` and `recv`, closing when every
-// sender is dropped) and `oneshot` replies, in the "actor" pattern.
-// Lesson: 24 · Async & Procedural Macros → Tokio: join!, select!, channels and blocking
+// GOAL
+//   Practise `tokio::sync::mpsc` (bounded channels, async `send` and `recv`, closing when every
+//   sender is dropped) and `oneshot` replies, in the "actor" pattern.
+//
+// DO
+//   1. Write the body of `gather`: make a bounded channel (capacity 4), and spawn one producer
+//      task per id (0, 1, ... below `producers`), each with its own `Sender`. Each one sends
+//      `id * 1000 + k` for `k` in `0..per`. Then receive until the channel is closed, and return
+//      everything in the order it arrived. The loop only ends once every sender is gone.
+//   2. Write the body of `spawn_counter`: make a channel, spawn a task that owns a running total
+//      and handles each `Command` until the channel closes, and return the sender. `Add` adds to
+//      the total, and `Get` is answered through its oneshot.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS
+//   First the six numbers 0, 1, 2, 1000, 1001 and 1002, as a list. Their order may change from run
+//   to run, but the numbers of one producer stay in order. Then: counter = 42
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use tokio::sync::{mpsc, oneshot};
 

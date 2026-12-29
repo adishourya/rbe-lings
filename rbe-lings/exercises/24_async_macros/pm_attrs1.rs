@@ -1,7 +1,23 @@
-// Practises: helper attributes on a derive (`#[describe(skip)]`, `#[describe(rename = "x")]`),
-// parsed with `Attribute::parse_nested_meta`, ignoring other crates' attributes, and returning
-// `syn::Result` instead of panicking.
-// Lesson: 24 · Async & Procedural Macros → Derives that read fields and attributes
+// GOAL
+//   Practise helper attributes on a derive (`#[describe(skip)]`, `#[describe(rename = "x")]`),
+//   parsed with `Attribute::parse_nested_meta`, ignoring other crates' attributes, and returning
+//   `syn::Result` instead of panicking.
+//
+// DO
+//   1. Write the body of `field_options`: go through `field.attrs`, skip the ones whose path isn't
+//      `describe`, and use `attr.parse_nested_meta` to read `skip` and `rename = "..."`. Anything
+//      else is an error made with `meta.error(...)`, with the message the `bad_options` test
+//      expects.
+//   2. In `derive_describe`, collect the names to list: leave out `skip`ped fields, and use
+//      `rename` when given. Propagate attribute errors with `?`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   impl Describe for User { fn field_names () -> & 'static [& 'static str] { & ["id"] } }
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use proc_macro2::TokenStream;
 use quote::quote;

@@ -1,6 +1,22 @@
-// None of these three compiles. Each time, the loop variable isn't what the function takes it for.
-// TODO: find out what it really is (the compiler says so), and repair the loops. The lists are only
-// lent, and nothing needs to be cloned.
+// GOAL
+//   Find out what the loop variable is when you go through a list that's lent to you. None of the
+//   three functions compiles yet.
+//
+// DO
+//   1. Repair `total(amounts)`: the sum of all amounts.
+//   2. Repair `highest(amounts)`: the highest amount.
+//   3. Repair `count_letters(names)`: how many letters all names have together.
+//
+// RULES
+//   - Only change what's inside the loops, or the pattern between `for` and `in`.
+//   - Don't use `clone` or `to_string`: nothing has to be copied.
+//
+// PRINTS, when it's right
+//   755
+//   1200
+//   7
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn total(amounts: &[i32]) -> i32 {
     let mut sum = 0;

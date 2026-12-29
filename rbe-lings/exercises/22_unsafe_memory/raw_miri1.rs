@@ -1,21 +1,30 @@
-// Practises: finding bugs in unsafe code with drop-tracking tests: a leak, a double drop after
-// a panic, and an overlapping `copy_nonoverlapping` that tests can't see but Miri (and std's
-// debug precondition checks) can.
-// Lesson: Unsafe & Raw Memory → Testing unsafe code with Miri
+// GOAL
+//   Practise finding bugs in unsafe code with drop-tracking tests: a leak, a double drop after a
+//   panic, and an overlapping `copy_nonoverlapping` that tests can't see but Miri (and std's debug
+//   precondition checks) can.
 //
-// `retain_raw` is a hand-written `Vec::retain`: it keeps the elements for which `keep` returns
-// true, in order, compacting them to the front with raw pointer moves. It has THREE bugs.
-// The tests record the id of every dropped `Tracked` value, so they catch two of them:
-//   - a value that is never dropped (leak),
-//   - a value dropped twice when `keep` panics halfway (the `Vec` is in a broken state while
-//     the closure runs, and unwinding drops it).
-// The third bug is undefined behaviour that "works" on every real CPU, so no assertion can see
-// it. In debug builds the standard library checks some `unsafe` preconditions and ABORTS the
-// whole test run on this one ("unsafe precondition(s) violated: ..."); in release builds
-// nothing would notice, while `cargo +nightly miri test` reports it either way. Find it by
-// reading the safety requirements of each `ptr` function used.
+//   `retain_raw` is a hand-written `Vec::retain`: it keeps the elements for which `keep` returns
+//   true, in order, compacting them to the front with raw pointer moves. It has THREE bugs.
+//   The tests record the id of every dropped `Tracked` value, so they catch two of them:
+//     - a value that is never dropped (leak),
+//     - a value dropped twice when `keep` panics halfway (the `Vec` is in a broken state while
+//       the closure runs, and unwinding drops it).
+//   The third bug is undefined behaviour that "works" on every real CPU, so no assertion can see
+//   it. In debug builds the standard library checks some `unsafe` preconditions and ABORTS the
+//   whole test run on this one ("unsafe precondition(s) violated: ..."); in release builds
+//   nothing would notice, while `cargo +nightly miri test` reports it either way. Find it by
+//   reading the safety requirements of each `ptr` function used.
 //
-// TODO: fix all three bugs. Keep the raw-pointer approach (don't call `Vec::retain`).
+// DO
+//   1. Fix all three bugs. Keep the raw-pointer approach (don't call `Vec::retain`).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   ["apple", "kiwi", "banana"]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::ptr;
 

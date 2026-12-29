@@ -1,7 +1,22 @@
-// Nothing is colder than -273.15 degrees Celsius. This type should make sure of it.
+// GOAL
+//   Make a type that can't hold an impossible value: nothing is colder than -273.15 degrees
+//   Celsius. There are two files: main.rs (this one) and temperature.rs. `o` shows the other one.
 //
-// TODO: write the type in temperature.rs. `main` stays as it is, apart from what's missing at the
-// top.
+// DO
+//   1. In temperature.rs, make a public struct `Temperature` with one private field, an f64.
+//   2. Write `Temperature::new(degrees)`: below `COLDEST`, it makes one with `COLDEST` instead.
+//   3. Write the method `set(degrees)`: it changes the temperature. Below `COLDEST`, it changes
+//      nothing.
+//   4. Write the method `celsius()`: it gives back the degrees, an f64.
+//   5. Here, above `main`, announce the module and bring in the type with `use`.
+//
+// RULES
+//   - Leave `main` itself as it is.
+//
+// PRINTS, when it's right
+//   21.5
+//   21.5
+//   -273.15
 
 fn main() {
     let mut room = Temperature::new(21.5);

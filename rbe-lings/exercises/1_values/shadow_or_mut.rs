@@ -1,4 +1,17 @@
-// TODO: work out by hand what `price` is in both places, and replace the blanks with that number.
+// GOAL
+//   Work out which `price` is meant when there are several with the same name.
+//
+// DO
+//   1. Replace the first `__` by the value `price` has on that line, inside the inner braces.
+//   2. Replace the second `__` by the value `price` has on that line, after the inner braces.
+//
+// RULES
+//   - Write only the number, like 7 or 7.5. Don't write `price` or a calculation.
+//   - Change nothing else.
+//
+// PRINTS
+//   Your two numbers, after "Inside: " and "Outside: ". They aren't shown here, because they're
+//   the answer.
 
 fn main() {
     let price = 2550;

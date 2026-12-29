@@ -1,15 +1,26 @@
-// Practises: `alloc_zeroed`, `realloc` and `dealloc` with a `Layout` that has a custom
-// alignment; handling allocation failure; freeing with exactly the layout you allocated with.
-// Lesson: Unsafe & Raw Memory → Allocating by hand: `std::alloc` and `Layout`
+// GOAL
+//   Practise `alloc_zeroed`, `realloc` and `dealloc` with a `Layout` that has a custom alignment;
+//   handling allocation failure; freeing with exactly the layout you allocated with.
 //
-// `AlignedBuf` is a zero-initialised byte buffer whose start address is a multiple of `ALIGN`
-// (64 bytes: one cache line; SIMD and GPU code often need this). A `Vec<u8>` can't promise that.
-// Invariant: `ptr` was allocated with `Self::layout(len)`, and all `len` bytes are initialised.
+//   `AlignedBuf` is a zero-initialised byte buffer whose start address is a multiple of `ALIGN`
+//   (64 bytes: one cache line; SIMD and GPU code often need this). A `Vec<u8>` can't promise that.
+//   Invariant: `ptr` was allocated with `Self::layout(len)`, and all `len` bytes are initialised.
 //
-// TODO (1): fill in `new`: allocate `len` zeroed bytes (`len` > 0), and handle a null return.
-// TODO (2): fill in `grow`: `realloc` to `new_len` bytes and zero the new tail (realloc leaves
-// it uninitialised).
-// TODO (3): `AlignedBuf` leaks. Implement `Drop`.
+// DO
+//   1. Fill in `new`: allocate `len` zeroed bytes (`len` > 0), and handle a null return.
+//   2. Fill in `grow`: `realloc` to `new_len` bytes and zero the new tail (realloc leaves it
+//      uninitialised).
+//   3. `AlignedBuf` leaks. Implement `Drop`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   [114, 117, 115, 116, 0, 0] aligned: true
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::alloc::{Layout, alloc_zeroed, dealloc, handle_alloc_error, realloc};
 use std::ptr::NonNull;

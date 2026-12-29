@@ -1,12 +1,21 @@
-// Practises: writing a future by hand as a state machine: a `Join2` combinator that polls two
-// futures, remembers which have finished and their outputs, and is ready once both are.
-// Lesson: 24 · Async & Procedural Macros → The Future trait by hand
+// GOAL
+//   Practise writing a future by hand as a state machine: a `Join2` combinator that polls two
+//   futures, remembers which have finished and their outputs, and is ready once both are.
 //
-// TODO: implement `Join2::poll`. Start with `let this = self.get_mut();` (allowed because
-// `Join2` is `Unpin`). Poll each half that is still `Some` (wrap `&mut A` with `Pin::new`); when
-// one is ready, store its output and set the half to `None` so it is never polled again. Return
-// `Ready` with both outputs once both halves are done, otherwise `Pending`.
-// Both halves should make progress on the same poll: don't wait for `a` before polling `b`.
+// DO
+//   1. Implement `Join2::poll`. Start with `let this = self.get_mut();` (allowed because `Join2`
+//      is `Unpin`). Poll each half that is still `Some` (wrap `&mut A` with `Pin::new`); when one
+//      is ready, store its output and set the half to `None` so it is never polled again. Return
+//      `Ready` with both outputs once both halves are done, otherwise `Pending`. Both halves
+//      should make progress on the same poll: don't wait for `a` before polling `b`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   left and right after 2 polls
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::pin::{Pin, pin};

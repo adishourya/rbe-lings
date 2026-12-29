@@ -1,16 +1,26 @@
-// Practises: the orphan rule (E0117: a foreign trait for a foreign type), and the newtype
-// workaround: a local wrapper struct with `From`, `Deref` and the trait impls you wanted.
-// Lesson: 23 · Advanced Traits & Types → Blanket impls, coherence and the orphan rule
+// GOAL
+//   Practise the orphan rule (E0117: a foreign trait for a foreign type), and the newtype
+//   workaround: a local wrapper struct with `From`, `Deref` and the trait impls you wanted.
 //
-// A scoreboard is a list of (player, points). Someone gave `Vec<(String, u32)>` a `Display`
-// impl and an `AddAssign` impl directly. Neither `Display`, `AddAssign` nor `Vec` is ours, so
-// both impls are rejected.
+//   A scoreboard is a list of (player, points). Someone gave `Vec<(String, u32)>` a `Display` impl
+//   and an `AddAssign` impl directly. Neither `Display`, `AddAssign` nor `Vec` is ours, so both
+//   impls are rejected.
 //
-// TODO (1): introduce `struct Scoreboard(Vec<(String, u32)>);` and move both impls onto it.
-// TODO (2): implement `From<Vec<(String, u32)>>` for `Scoreboard`, and `Deref` with
-//           `Target = [(String, u32)]` so read-only slice methods (`len`, `iter`, indexing)
-//           work on it.
-// TODO (3): update `build` to return a `Scoreboard`. Don't change the tests.
+// DO
+//   1. Introduce `struct Scoreboard(Vec<(String, u32)>);` and move both impls onto it.
+//   2. Implement `From<Vec<(String, u32)>>` for `Scoreboard`, and `Deref` with
+//      `Target = [(String, u32)]` so read-only slice methods (`len`, `iter`, indexing) work on it.
+//   3. Update `build` to return a `Scoreboard`. Don't change the tests.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   ana: 7
+//   bo: 7
+//   cy: 7
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::fmt;
 use std::ops::{AddAssign, Deref};

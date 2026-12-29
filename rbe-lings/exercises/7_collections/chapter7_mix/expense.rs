@@ -4,7 +4,7 @@ pub struct Expense {
     pub cents: i32,
 }
 
-// TODO: parse
+// Step 1 in main.rs: `parse` goes here.
 
 /// "350" gives Some(350). (How to turn text into a number is the next chapter.)
 fn to_number(text: &str) -> Option<i32> {

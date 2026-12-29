@@ -1,16 +1,25 @@
-// Practises: writing an iterator adapter (a struct wrapping an inner iterator, plus its
-// `Iterator` impl) and an extension trait with a blanket impl, so it chains like `.map()`.
-// Lesson: 23 · Advanced Traits & Types → Writing your own iterator adapter
+// GOAL
+//   Practise writing an iterator adapter (a struct wrapping an inner iterator, plus its `Iterator`
+//   impl) and an extension trait with a blanket impl, so it chains like `.map()`.
 //
-// `runs` does run-length encoding lazily: "aaabcc".chars().runs() yields
-// ('a', 3), ('b', 1), ('c', 2).
+//   `runs` does run-length encoding lazily: "aaabcc".chars().runs() yields ('a', 3), ('b', 1),
+//   ('c', 2).
 //
-// TODO (1): write `Runs::next`. It must stay lazy: pull from `inner` only as far as needed to
-//           finish the current run (the first item of the NEXT run goes into `pending`).
-// TODO (2): write the `RunsExt` trait with a `runs` method (default body), and a blanket impl
-//           for every iterator whose items are `PartialEq`.
-// TODO (3): `size_hint`: a run yields at least... and at most... (see the test). Use the
-//           inner iterator's own `size_hint`, and remember `pending`.
+// DO
+//   1. Write `Runs::next`. It must stay lazy: pull from `inner` only as far as needed to finish
+//      the current run (the first item of the NEXT run goes into `pending`).
+//   2. Write the `RunsExt` trait with a `runs` method (default body), and a blanket impl for every
+//      iterator whose items are `PartialEq`.
+//   3. `size_hint`: a run yields at least... and at most... (see the test). Use the inner
+//      iterator's own `size_hint`, and remember `pending`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   3a1b4c1d
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct Runs<I: Iterator> {
     inner: I,

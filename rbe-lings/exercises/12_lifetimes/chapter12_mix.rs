@@ -1,12 +1,25 @@
-// Statistics about a long text, without copying any of it.
+// GOAL
+//   Collect statistics about a text without copying any of it.
 //
-// TODO:
-// - `Stats` holds a loan of the text's longest word and of its first line, and the number of words.
-// - `stats(text)`: None if there are no words. On a draw, the first longest word. (Compare
-//   `len()`.)
-// - `longest_of(a, b)`: takes two `Stats` of texts that may have different owners, and gives back
-//   the longer of the two longest words (on a draw, that of `a`).
-// - `summary(stats)`: a new String: "7 words, longest: teapots"
+// DO
+//   1. Make a struct `Stats` with the fields `longest` (the longest word) and `first_line`, both
+//      `&str` and parts of the text, and `words` (how many words there are).
+//   2. Write `stats(text)`: it gives back an `Option` with the `Stats`, or None if there are no
+//      words. Words are what's between spaces and line breaks. If several are equally long
+//      (`len()`), the first one counts.
+//   3. Write `longest_of(a, b)`: it takes two references to `Stats`, and gives back the longer of
+//      the two longest words, or that of `a` if they're equally long. The result must be allowed
+//      to live longer than the two `Stats`.
+//   4. Write `summary(stats)`: it takes a reference to `Stats` and gives back a new String like "6
+//      words, longest: teapots".
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   6 words, longest: teapots | we sell tea
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 fn main() {
     let text = "we sell tea\nand also teapots";

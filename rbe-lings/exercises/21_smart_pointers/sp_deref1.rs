@@ -1,12 +1,23 @@
-// Practises: implementing `Deref` so a wrapper behaves like a reference to its target, and deref
-// coercion (`&SortedVec<T>` -> `&[T]`) at call sites that expect a slice.
-// Lesson: Smart Pointers & Concurrency → Deref, DerefMut and your own smart pointer
+// GOAL
+//   Practise implementing `Deref` so a wrapper behaves like a reference to its target, and deref
+//   coercion (`&SortedVec<T>` -> `&[T]`) at call sites that expect a slice.
 //
-// `SortedVec<T>` keeps its elements sorted. Reading it like a slice is fine; handing out a
-// `&mut [T]` would let callers break the order, so it gets `Deref` but deliberately NO `DerefMut`.
+//   `SortedVec<T>` keeps its elements sorted. Reading it like a slice is fine; handing out a
+//   `&mut [T]` would let callers break the order, so it gets `Deref` but deliberately NO
+//   `DerefMut`.
 //
-// TODO (1): implement `Deref` for `SortedVec<T>` with `Target = [T]`.
-// TODO (2): fill in `insert` so the vector stays sorted (duplicates allowed).
+// DO
+//   1. Implement `Deref` for `SortedVec<T>` with `Target = [T]`.
+//   2. Fill in `insert` so the vector stays sorted (duplicates allowed).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [1, 2, 3, 4, 5] len=5 first=Some(1) v[1]=2
+//   median: Some(3)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::ops::Deref;
 

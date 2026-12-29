@@ -1,16 +1,26 @@
-// Practises: extension traits (adding methods to `str` and slices you don't own), blanket
-// impls (`impl<T: ...> Trait for T`), and the "conflicting implementations" error (E0119)
-// that coherence raises when two impls could apply to the same type.
-// Lesson: 23 · Advanced Traits & Types → Blanket impls, coherence and the orphan rule
+// GOAL
+//   Practise extension traits (adding methods to `str` and slices you don't own), blanket impls
+//   (`impl<T: ...> Trait for T`), and the "conflicting implementations" error (E0119) that
+//   coherence raises when two impls could apply to the same type.
 //
-// TODO (1): implement `StrExt` for `str`. `initials("ada lovelace")` is "AL";
-//           `squash("a  b \t c")` collapses every run of whitespace into one space: "a b c".
-// TODO (2): implement `Stats` for every slice `[T]` whose elements are `Copy + Into<f64>`
-//           (one blanket impl covers `[u8]`, `[i32]`, `[f32]`, ...). The mean of an empty
-//           slice is `None`.
-// TODO (3): `Label` has a blanket impl for every `Display` type, and a second impl for `Point`.
-//           That's E0119. Keep the blanket impl, delete the `Point` impl, and give `Point` the
-//           `Display` impl it needs so that it still gets the label "(x, y)".
+// DO
+//   1. Implement `StrExt` for `str`. `initials("ada lovelace")` is "AL"; `squash("a  b \t c")`
+//      collapses every run of whitespace into one space: "a b c".
+//   2. Implement `Stats` for every slice `[T]` whose elements are `Copy + Into<f64>` (one blanket
+//      impl covers `[u8]`, `[i32]`, `[f32]`, ...). The mean of an empty slice is `None`.
+//   3. `Label` has a blanket impl for every `Display` type, and a second impl for `Point`. That's
+//      E0119. Keep the blanket impl, delete the `Point` impl, and give `Point` the `Display` impl
+//      it needs so that it still gets the label "(x, y)".
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   GBH
+//   Some(5.0)
+//   [(1, 2)] [3.5]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::fmt::{self, Display};
 

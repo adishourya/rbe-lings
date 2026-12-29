@@ -1,11 +1,21 @@
-// Practises: a leaf future woken from another thread: shared state behind a mutex, storing the
-// waker from the latest poll, and `Waker::will_wake` to skip needless clones.
-// Lesson: 24 · Async & Procedural Macros → Writing block_on
+// GOAL
+//   Practise a leaf future woken from another thread: shared state behind a mutex, storing the
+//   waker from the latest poll, and `Waker::will_wake` to skip needless clones.
 //
-// `Timer::new` starts a thread that sleeps, sets `done` and wakes the stored waker (if any).
-// TODO: implement `Timer::poll`. Lock the shared state; if `done`, return `Ready`. Otherwise
-// make sure the stored waker is the one from THIS poll's context (replace it unless it
-// `will_wake` the same task) and return `Pending`. Do both under one lock.
+//   `Timer::new` starts a thread that sleeps, sets `done` and wakes the stored waker (if any).
+//
+// DO
+//   1. Implement `Timer::poll`. Lock the shared state; if `done`, return `Ready`. Otherwise make
+//      sure the stored waker is the one from THIS poll's context (replace it unless it `will_wake`
+//      the same task) and return `Pending`. Do both under one lock.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS
+//   "two timers took " and the time, which is a little over 10 ms and different on every run.
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::pin::{Pin, pin};

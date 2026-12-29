@@ -1,5 +1,26 @@
-// `date[5..]` is the letters themselves, `&date[5..]` is a view of them.
-// TODO: repair each function by adding or removing a `*` or a `&`, and nothing else.
+// GOAL
+//   Tell a part from a view of it: `date[5..]` is the letters themselves, `&date[5..]` is a view
+//   of them. None of the five functions compiles yet.
+//
+// DO
+//   1. `is_tea` should say whether the name is "tea".
+//   2. `same_day` should say whether two dates like "2026-12-24" have the same day of the month
+//      (their last two digits).
+//   3. `month_and_day` should give back the part from the month on, like "12-24".
+//   4. `without_first` should give back a view of all amounts but the first.
+//   5. `last` should give back the last amount.
+//
+// RULES
+//   - In each function, only add or remove a `*` or a `&`, and only below its first line.
+//   - Leave `main` as it is.
+//
+// PRINTS, when it's right
+//   true false
+//   true
+//   12-24
+//   1200
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn is_tea(name: &str) -> bool {
     *name == "tea"

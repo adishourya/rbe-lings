@@ -1,9 +1,23 @@
-// Somebody hands you a text before and after "something" happened to it. Was it moved, or cloned? The
-// letters look the same in both cases, but the addresses give it away.
+// GOAL
+//   Find out from addresses whether a text was moved or cloned. The letters look the same in both
+//   cases.
 //
-// TODO:
-// - `evidence(text)`: the address of the variable, and the address of the first letter.
-// - `what_happened(before, after)`: "moved", "cloned", or "nothing" if it's the very same variable.
+// DO
+//   1. Finish `evidence(text)`: give back two addresses as texts. First that of the String
+//      variable itself, then that of its first letter.
+//   2. Finish `what_happened(before, after)`, which gets two such pairs. Give back "nothing" if
+//      both addresses are the same, "moved" if only the letters are still in the same place, and
+//      "cloned" if the letters are in another place.
+//
+// RULES
+//   - Leave `main` as it is.
+//
+// PRINTS, when it's right
+//   nothing
+//   cloned
+//   moved
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn evidence(text: &String) -> (String, String) {
     (String::new(), String::new())

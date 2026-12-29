@@ -1,6 +1,16 @@
-// `order` ends too early.
-// TODO: make it compile by moving one line. It should print Tea, Cake, and 8: how many letters both
-// have, plus the space.
+// GOAL
+//   Keep a text for as long as it's needed. `order` ends too early here.
+//
+// DO
+//   1. Move one line to another place, so that `order` still exists where the last lines use it.
+//
+// RULES
+//   - Move that line, and change no other. The inner braces stay.
+//
+// PRINTS, when it's right
+//   Tea
+//   Cake
+//   8
 
 fn main() {
     {

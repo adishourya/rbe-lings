@@ -1,17 +1,26 @@
-// Practises: a generic associated type with a lifetime (`type Item<'a> where Self: 'a`) to
-// write a *lending* iterator, whose items borrow from the iterator itself.
-// Lesson: 23 · Advanced Traits & Types → Generic associated types
+// GOAL
+//   Practise a generic associated type with a lifetime (`type Item<'a> where Self: 'a`) to write a
+//   *lending* iterator, whose items borrow from the iterator itself.
 //
-// `WindowsMut` hands out overlapping `&mut` windows of a buffer: [0..size], then [1..size+1],
-// and so on. A plain `Iterator` can't do that safely; a lending iterator can, because each
-// window is only valid until the next call to `next`.
+//   `WindowsMut` hands out overlapping `&mut` windows of a buffer: [0..size], then [1..size+1],
+//   and so on. A plain `Iterator` can't do that safely; a lending iterator can, because each
+//   window is only valid until the next call to `next`.
 //
-// TODO (1): write `WindowsMut::next`. Return `None` once the window would run past the end
-//           (and also for a window size of 0, which would never end).
-// TODO (2): write `smooth`, which replaces every middle element of a 3-window with the average
-//           of the window (integer division), in place, left to right. Because it runs left
-//           to right, each window already sees the smoothed value of its left neighbour.
-// TODO (3): `count_windows` counts the windows using only the `LendingIterator` trait.
+// DO
+//   1. Write `WindowsMut::next`. Return `None` once the window would run past the end (and also
+//      for a window size of 0, which would never end).
+//   2. Write `smooth`, which replaces every middle element of a 3-window with the average of the
+//      window (integer division), in place, left to right. Because it runs left to right, each
+//      window already sees the smoothed value of its left neighbour.
+//   3. `count_windows` counts the windows using only the `LendingIterator` trait.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [0, 3, 4, 4, 4, 9]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 trait LendingIterator {
     type Item<'a>

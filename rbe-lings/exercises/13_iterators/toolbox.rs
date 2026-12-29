@@ -1,6 +1,28 @@
-use std::collections::HashMap;
+// GOAL
+//   Find the right tool for each task among the methods of iterators.
+//
+// DO
+//   1. Finish `is_sorted(list)`: true if no number is smaller than the one before it. An empty
+//      list is sorted.
+//   2. Finish `total(text)`: "Tea:350,Cake:405" gives Some(755). If one of the parts has no ":" or
+//      no number after it, it's None.
+//   3. Finish `letters(text)`: count how often each character is in the text, without the spaces.
+//   4. Finish `dearest(names, prices)`: give back the name with the highest price, or None if
+//      there are none. The first name belongs to the first price, and so on.
+//
+// RULES
+//   - The words `for` and `while` may not be in your code.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   true false
+//   Some(755) None
+//   Some(2)
+//   Some("cake")
+//
+// `rbe` also runs the tests at the bottom of this file.
 
-// TODO: look into the toolbox.
+use std::collections::HashMap;
 
 /// Is the list sorted, smallest first?
 fn is_sorted(list: &[i32]) -> bool {

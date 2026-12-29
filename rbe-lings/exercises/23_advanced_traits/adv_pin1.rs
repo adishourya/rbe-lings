@@ -1,19 +1,33 @@
-// Practises: a self-referential struct (a raw pointer into its own heap-pinned data),
-// `PhantomPinned` to make it `!Unpin`, `Box::pin`, and `self: Pin<&Self>` methods.
-// Lesson: 23 · Advanced Traits & Types → `Pin`, `Unpin` and self-referential structs
+// GOAL
+//   Practise a self-referential struct (a raw pointer into its own heap-pinned data),
+//   `PhantomPinned` to make it `!Unpin`, `Box::pin`, and `self: Pin<&Self>` methods.
 //
-// `Line` owns a fixed buffer of text and remembers where its current word starts and how long
-// it is, as a raw pointer into `self.buf`. It's only sound because a `Line` never moves after
-// the pointer is set: it is created pinned and only handed out as `Pin<Box<Line>>`.
+//   `Line` owns a fixed buffer of text and remembers where its current word starts and how long it
+//   is, as a raw pointer into `self.buf`. It's only sound because a `Line` never moves after the
+//   pointer is set: it is created pinned and only handed out as `Pin<Box<Line>>`.
 //
-// TODO (1): write `Line::new`: copy `text` into `buf` (at most 32 bytes, ASCII only, pad with
-//           spaces), pin it on the heap, THEN point `word` at the first word of the pinned
-//           buffer (see `word_at`).
-// TODO (2): write `current`, which turns `word`/`word_len` back into a `&str` (unsafe:
-//           explain in a `// SAFETY:` comment why it's fine).
-// TODO (3): write `advance`, which moves `word` to the next word, or returns false at the end.
-//           It needs `Pin<&mut Self>`: use `get_unchecked_mut` (unsafe) to write the fields,
-//           without moving anything.
+// DO
+//   1. Write `Line::new`: copy `text` into `buf` (at most 32 bytes, ASCII only, pad with spaces),
+//      pin it on the heap, THEN point `word` at the first word of the pinned buffer (see
+//      `word_at`).
+//   2. Write `current`, which turns `word`/`word_len` back into a `&str` (unsafe: explain in a
+//      `// SAFETY:` comment why it's fine).
+//   3. Write `advance`, which moves `word` to the next word, or returns false at the end. It needs
+//      `Pin<&mut Self>`: use `get_unchecked_mut` (unsafe) to write the fields, without moving
+//      anything.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   the
+//   quick
+//   brown
+//   fox
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::marker::PhantomPinned;
 use std::pin::Pin;

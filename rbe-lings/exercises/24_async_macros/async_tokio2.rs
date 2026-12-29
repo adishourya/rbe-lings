@@ -1,13 +1,22 @@
-// Practises: what `tokio::spawn` demands of a future: `'static` (it owns everything it uses) and
-// `Send` (no `std::sync::MutexGuard`, `Rc` or other non-`Send` value held across an `.await`).
-// Lesson: 24 · Async & Procedural Macros → Tokio: runtimes, tasks and JoinHandles
+// GOAL
+//   Practise what `tokio::spawn` demands of a future: `'static` (it owns everything it uses) and
+//   `Send` (no `std::sync::MutexGuard`, `Rc` or other non-`Send` value held across an `.await`).
 //
-// TODO: neither function compiles. Read the errors ("async block may outlive the current
-// function", "borrowed data escapes", "future cannot be sent between threads safely") and fix
-// them:
-// - in `count_words`, give each task its own `Arc` and move it in, and make sure the mutex guard
-//   is dropped before the `.await` (keep the `yield_now().await`);
-// - in `longest_line`, give each task an owned copy of its line.
+// DO
+//   1. Neither function compiles. Read the errors ("async block may outlive the current function",
+//      "borrowed data escapes", "future cannot be sent between threads safely") and fix them:
+//      - In `count_words`, give each task its own `Arc` and move it in. Make sure the mutex guard
+//        is dropped before the `.await` (keep the `yield_now().await`).
+//      - In `longest_line`, give each task an owned copy of its line.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   6 words
+//   longest line: 4
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::sync::{Arc, Mutex};
 use tokio::task::yield_now;

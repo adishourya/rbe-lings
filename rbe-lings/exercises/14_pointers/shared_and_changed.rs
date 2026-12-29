@@ -1,13 +1,26 @@
+// GOAL
+//   Two cards share one bank account, and both can change it.
+//
+// DO
+//   1. Write `Card::new(account)`: it takes a reference to the shared account
+//      (`&Rc<RefCell<Account>>`), and gives back a card that shares it.
+//   2. Write the method `pay(cents)` of `Card`: it takes the cents off the account and gives back
+//      true. If there isn't enough, it changes nothing and gives back false. Paying exactly what's
+//      left is allowed.
+//   3. Write the method `text()` of `Reminder`: it gives back a String like "400 cents left", or
+//      "account closed" if the account doesn't exist any more.
+//
+// RULES
+//   - Leave the structs, `main` and the tests as they are. `Reminder` must not keep the account
+//     alive.
+//
+// PRINTS, when it's right
+//   true false 400 cents left
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
-
-// Two cards for one bank account.
-//
-// TODO:
-// - `Card::new(account)`: the card shares the account.
-// - `pay(cents)`: takes it off the account. False, and no change, if there isn't enough.
-// - `Reminder` only watches the account: it must not keep it alive. `text()` gives "755 cents
-//   left", or "account closed" if the account is gone.
 
 struct Account {
     cents: i32,

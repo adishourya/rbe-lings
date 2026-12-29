@@ -1,11 +1,29 @@
-// "After `let b = a;` it's the same thing, only with a new name." Prove that this is wrong, and also
-// what's right about it.
+// GOAL
+//   Somebody says: "After `let b = a;` it's the same thing with a new name." Show with addresses
+//   what's wrong about that, and what's right.
 //
-// TODO:
-// - `variable_at(text)`: the address of the variable, as a text. (`format!` and `{:p}`)
-// - `letters_at(text)`: the address of its first letter.
-// - In `main`, write down both addresses before the move, and compare them with those after it. Let
-//   the program find out what to print: don't write true or false yourself.
+// DO
+//   1. Finish `variable_at(text)`: give back the address of the String variable itself, as a text.
+//      (`format!` with `{:p}`)
+//   2. Finish `letters_at(text)`: give back the address of its first letter, as a text.
+//      (`as_ptr()` gives you that address.)
+//   3. In `main`, before the move, keep the results of `variable_at(&a)` and `letters_at(&a)` in
+//      two variables.
+//   4. Replace the first "?" by a comparison with `==`: the address of `a` from before, and
+//      `variable_at(&b)`.
+//   5. Replace the second "?" by a comparison with `==`: the address of the letters from before,
+//      and `letters_at(&b)`.
+//
+// RULES
+//   - The program has to find the answers: the words `true` and `false` may not be in your code.
+//   - Leave `let b = a;` and the labels as they are.
+//
+// PRINTS, when it's right
+//   Hello!
+//   a and b live in the same place: false
+//   Their letters are in the same place: true
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn variable_at(text: &String) -> String {
     String::new()
@@ -21,6 +39,6 @@ fn main() {
 
     let b = a;
     println!("{b}");
-    println!("The same variable: {}", "?");
-    println!("The same letters: {}", "?");
+    println!("a and b live in the same place: {}", "?");
+    println!("Their letters are in the same place: {}", "?");
 }

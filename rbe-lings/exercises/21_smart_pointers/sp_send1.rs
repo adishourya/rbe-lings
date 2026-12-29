@@ -1,12 +1,24 @@
-// Practises: reading "cannot be sent between threads safely" errors, fixing them by choosing a
-// `Send` type (`Arc` for `Rc`), and opting a raw-pointer type into `Send` with an `unsafe impl`.
-// Lesson: Smart Pointers & Concurrency → Send and Sync
+// GOAL
+//   Practise reading "cannot be sent between threads safely" errors, fixing them by choosing a
+//   `Send` type (`Arc` for `Rc`), and opting a raw-pointer type into `Send` with an `unsafe impl`.
 //
-// TODO (1): `run_jobs` doesn't compile: "`Rc<str>` cannot be sent between threads safely".
-// Make `Job` `Send` by changing the type of its `name` field (and `job`).
-// TODO (2): `fill_in_thread` doesn't compile: "`*mut u32` cannot be sent between threads
-// safely". `Pixels` owns its buffer exclusively, like a `Box<[u32]>` does. Tell the compiler,
-// with an `unsafe impl` and a `// SAFETY:` comment saying why it's sound.
+// DO
+//   1. `run_jobs` doesn't compile: "`Rc<str>` cannot be sent between threads safely". Make `Job`
+//      `Send` by changing the type of its `name` field (and `job`).
+//   2. `fill_in_thread` doesn't compile: "`*mut u32` cannot be sent between threads safely".
+//      `Pixels` owns its buffer exclusively, like a `Box<[u32]>` does. Tell the compiler, with an
+//      `unsafe impl` and a `// SAFETY:` comment saying why it's sound.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   [("a", 3), ("b", 10)]
+//   [255, 255, 255, 255]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::rc::Rc;
 use std::thread;

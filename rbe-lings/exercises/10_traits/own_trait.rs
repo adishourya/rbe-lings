@@ -1,8 +1,24 @@
-// TODO: make a trait `Area` with
-// - `area(&self) -> f64`
-// - `is_larger_than(&self, limit: f64) -> bool`, with a default
-// Implement it for `Square`, `Circle`, and for `f64`, where the number itself is the area.
-// Then write `describe(shape)`: "small" up to 10.0, and "large" above.
+// GOAL
+//   Make a trait of your own, and implement it for three types.
+//
+// DO
+//   1. Make a trait `Area` with the method `area(&self) -> f64`.
+//   2. Give the trait a second method, `is_larger_than(&self, limit: f64) -> bool`, with a default
+//      body: is the area greater than `limit`?
+//   3. Implement `Area` for `Square`, for `Circle` (use `std::f64::consts::PI`), and for `f64`,
+//      where the number itself is the area.
+//   4. Write `describe(shape)`: it takes a reference to anything that has `Area`, and gives back
+//      "large" if its area is greater than 10.0, and otherwise "small".
+//
+// RULES
+//   - Leave the two structs, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   small
+//   large
+//   small
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct Square {
     side: f64,

@@ -1,12 +1,23 @@
-// Practises: building a lock: an `AtomicBool` with Acquire on lock and Release on unlock, an
-// `UnsafeCell` for the protected data, a guard that unlocks on `Drop`, and `unsafe impl Sync`.
-// Lesson: Smart Pointers & Concurrency → Atomics and memory ordering
+// GOAL
+//   Practise building a lock: an `AtomicBool` with Acquire on lock and Release on unlock, an
+//   `UnsafeCell` for the protected data, a guard that unlocks on `Drop`, and `unsafe impl Sync`.
 //
-// TODO (1): `SpinLock<T>` is not `Sync` (because `UnsafeCell` isn't), so the tests can't share
-// it between threads. Add the `unsafe impl` that makes it `Sync`, with the right bound on `T`
-// and a `// SAFETY:` comment.
-// TODO (2): fill in `lock`: spin until you flip `locked` from false to true. Pick the orderings.
-// TODO (3): fill in `Drop for SpinGuard`: unlock, with the ordering that publishes our writes.
+// DO
+//   1. `SpinLock<T>` is not `Sync` (because `UnsafeCell` isn't), so the tests can't share it
+//      between threads. Add the `unsafe impl` that makes it `Sync`, with the right bound on `T`
+//      and a `// SAFETY:` comment.
+//   2. Fill in `lock`: spin until you flip `locked` from false to true. Pick the orderings.
+//   3. Fill in `Drop for SpinGuard`: unlock, with the ordering that publishes our writes.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   [0, 1, 2]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::UnsafeCell;
 use std::ops::{Deref, DerefMut};

@@ -1,18 +1,27 @@
-// Practises: using `Pin<&mut T>` APIs: `Pin::new` (only for `Unpin` types), `pin!` and
-// `Box::pin` for `!Unpin` ones, `get_mut` on an `Unpin` pin, and reborrowing a pin with
-// `as_mut()` so it can be used more than once.
-// Lesson: 23 · Advanced Traits & Types → `Pin`, `Unpin` and self-referential structs
+// GOAL
+//   Practise using `Pin<&mut T>` APIs: `Pin::new` (only for `Unpin` types), `pin!` and `Box::pin`
+//   for `!Unpin` ones, `get_mut` on an `Unpin` pin, and reborrowing a pin with `as_mut()` so it
+//   can be used more than once.
 //
-// `Step` is shaped like `Future::poll`: its method takes `self: Pin<&mut Self>`. `drive` keeps
-// calling `step` until it returns `Some`. None of this compiles yet.
+//   `Step` is shaped like `Future::poll`: its method takes `self: Pin<&mut Self>`. `drive` keeps
+//   calling `step` until it returns `Some`. None of this compiles yet.
 //
-// TODO (1): `Counter` is `Unpin`, so its `step` can get a plain `&mut Counter` out of the pin.
-//           Write it: count `left` down and return `Some(total_steps)` when it reaches 0.
-// TODO (2): `drive` uses `p` in a loop, but each call to `step` consumes the `Pin<&mut T>`.
-//           Reborrow it on each iteration instead.
-// TODO (3): in `run_both`, `Pin::new` is rejected for `Sticky` (it's `!Unpin`). Pin it on the
-//           stack with `pin!` instead; for the counter, keep `Pin::new`.
-// TODO (4): `run_boxed` must return `drive`'s result for a heap-pinned `Sticky`. Use `Box::pin`.
+// DO
+//   1. `Counter` is `Unpin`, so its `step` can get a plain `&mut Counter` out of the pin. Write
+//      it: count `left` down and return `Some(total_steps)` when it reaches 0.
+//   2. `drive` uses `p` in a loop, but each call to `step` consumes the `Pin<&mut T>`. Reborrow it
+//      on each iteration instead.
+//   3. In `run_both`, `Pin::new` is rejected for `Sticky` (it's `!Unpin`). Pin it on the stack
+//      with `pin!` instead; for the counter, keep `Pin::new`.
+//   4. `run_boxed` must return `drive`'s result for a heap-pinned `Sticky`. Use `Box::pin`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   (4, 300) 300
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::marker::PhantomPinned;
 use std::pin::{Pin, pin};

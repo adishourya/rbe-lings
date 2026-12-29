@@ -1,5 +1,19 @@
-// TODO: only add `derive` lines, nothing else. Which traits does the code below need? Give
-// `Version` and `Color` all they need, and no more than that.
+// GOAL
+//   Let the compiler write the traits. Which ones does the code below need?
+//
+// DO
+//   1. Above each of the three types, add a `derive` line with the traits it needs. The compiler
+//      names the ones that are missing.
+//
+// RULES
+//   - Only add `derive` lines, and change nothing else.
+//   - Give `Version` and `Color` no more than they need. (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   Version { major: 1, minor: 2 } true
+//   Settings { name: "", volume: 0, muted: false }
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct Version {
     major: u32,

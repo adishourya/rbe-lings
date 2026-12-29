@@ -1,10 +1,25 @@
-use std::collections::HashMap;
+// GOAL
+//   Write two macros with `macro_rules!`.
+//
+// DO
+//   1. Write `map!`: `map! { "tea" => 350, "cake" => 405 }` makes a HashMap with these pairs. A
+//      comma after the last pair is allowed, and so is nothing at all.
+//   2. Write `check!(condition, "message")`: if the condition is false, the function that uses it
+//      gives back `Err(String::from("message"))` right away. If it's true, nothing happens.
+//   3. In `order`, use `check!` twice, before the last line: "no cups" if `cups` isn't above 0,
+//      and "too expensive" if 300 a cup is more than `money`.
+//
+// RULES
+//   - Both macros must be above the place where they're used.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Some(350)
+//   Ok(400) Err("no cups") Err("too expensive")
+//
+// `rbe` also runs the tests at the bottom of this file.
 
-// TODO:
-// - `map!{ "tea" => 350, "cake" => 405 }` makes a HashMap. A comma at the end is allowed, and so
-//   is nothing at all.
-// - `check!(condition, "message")`: gives back from the function with Err(String::from("message"))
-//   if the condition is false. (That's something no function can do.)
+use std::collections::HashMap;
 
 fn order(cups: i32, money: i32) -> Result<i32, String> {
     // TODO: use `check!` here. "no cups" if cups isn't above 0, "too expensive" if 300 a cup is

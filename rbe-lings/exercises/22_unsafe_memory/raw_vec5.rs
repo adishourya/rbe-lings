@@ -1,16 +1,25 @@
-// Practises: zero-sized types in a raw container: no allocation at all, a capacity of
-// `usize::MAX`, pointer arithmetic that never moves, and never calling `alloc`/`dealloc` with a
-// zero-size layout (UB).
-// Lesson: Unsafe & Raw Memory → Zero-sized types
+// GOAL
+//   Practise zero-sized types in a raw container: no allocation at all, a capacity of
+//   `usize::MAX`, pointer arithmetic that never moves, and never calling `alloc`/`dealloc` with a
+//   zero-size layout (UB).
 //
-// The complete `MyVec` so far. It refuses ZSTs: `MyVec::<()>::new()` panics.
+//   The complete `MyVec` so far. It refuses ZSTs: `MyVec::<()>::new()` panics.
 //
-// TODO (1): in `new`, accept ZSTs: they need no buffer, so give them a capacity of `usize::MAX`
-// (then `push` never calls `grow`). Make `grow` panic with "capacity overflow" if it's ever
-// reached for a ZST.
-// TODO (2) and (3): the two `Drop` impls must not `dealloc` a buffer that was never allocated.
-// Everything else (`push`, `pop`, `insert`, `remove`, `Deref`, `IntoIter`) already works for
-// ZSTs. Convince yourself why before you run the tests.
+// DO
+//   1. In `new`, accept ZSTs: they need no buffer, so give them a capacity of `usize::MAX` (then
+//      `push` never calls `grow`). Make `grow` panic with "capacity overflow" if it's ever reached
+//      for a ZST.
+//   2. In `Drop for MyVec`, don't `dealloc` for a ZST: no buffer was ever allocated.
+//   3. Do the same in `Drop for IntoIter`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   len=1000 cap=18446744073709551615
+//   1000
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::alloc::{self, Layout};
 use std::marker::PhantomData;

@@ -1,15 +1,25 @@
-// Practises: declaring a GAT (`type View<'a> where Self: 'a`), implementing it with a borrowed
-// and an owned type, and bounding it in generic code with `for<'a>`.
-// Lesson: 23 · Advanced Traits & Types → Generic associated types
+// GOAL
+//   Practise declaring a GAT (`type View<'a> where Self: 'a`), implementing it with a borrowed and
+//   an owned type, and bounding it in generic code with `for<'a>`.
 //
-// A `Store` looks a key up and returns a *view* of the value. `Plain` hands out a `&str` that
-// borrows from the store (no copy); `Upper` must build a new `String`. With a GAT each
-// implementor picks its own view type, borrowed or not.
+//   A `Store` looks a key up and returns a *view* of the value. `Plain` hands out a `&str` that
+//   borrows from the store (no copy); `Upper` must build a new `String`. With a GAT each
+//   implementor picks its own view type, borrowed or not.
 //
-// TODO (1): the trait doesn't compile: "missing required bound on `View`". Add it.
-// TODO (2): implement `Store` for `Upper`: its view is an owned, upper-cased `String`.
-// TODO (3): `render` must work for any store whose views can be displayed, for every lifetime.
-//           Add the bound in its `where` clause (it's a higher-ranked bound: `for<'a> ...`).
+// DO
+//   1. The trait doesn't compile: "missing required bound on `View`". Add it.
+//   2. Implement `Store` for `Upper`: its view is an owned, upper-cased `String`.
+//   3. `render` must work for any store whose views can be displayed, for every lifetime. Add the
+//      bound in its `where` clause (it's a higher-ranked bound: `for<'a> ...`).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   name=ferris, age=?
+//   name=FERRIS, kind=CRAB
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::collections::HashMap;
 use std::fmt::Display;

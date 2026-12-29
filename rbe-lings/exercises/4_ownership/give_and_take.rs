@@ -1,5 +1,23 @@
-// TODO: make it compile without `clone`. Change `sign` so that it gives the text back, and `main`
-// so that it uses what comes back. `length` should give back both the text and its length.
+// GOAL
+//   Give a text to a function, and get it back.
+//
+// DO
+//   1. Change `sign` so that it gives back the letter with the signature at the end, as a
+//      `String`.
+//   2. Change `length` so that the number it gives back is the length of the letter. Now it's
+//      always 0.
+//   3. In `main`, keep what `sign` gives back, and use it in the next line.
+//
+// RULES
+//   - Both functions still take their texts away: leave the types of the parameters as they are.
+//   - Don't use `clone`.
+//
+// PRINTS, when it's right
+//   Dear Ann, see you on Sunday.
+//   Yours, Ben
+//   (39 bytes)
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn sign(mut letter: String, name: String) {
     letter.push_str("\nYours, ");

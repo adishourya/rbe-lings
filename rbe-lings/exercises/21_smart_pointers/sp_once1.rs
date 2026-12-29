@@ -1,12 +1,22 @@
-// Practises: `OnceCell` for a lazily computed field behind `&self`, `LazyLock` for a `static`
-// that needs a non-const initialiser, and `OnceLock::set` for a global decided at runtime.
-// Lesson: Smart Pointers & Concurrency → Initialise once: OnceCell, OnceLock and LazyLock
+// GOAL
+//   Practise `OnceCell` for a lazily computed field behind `&self`, `LazyLock` for a `static` that
+//   needs a non-const initialiser, and `OnceLock::set` for a global decided at runtime.
 //
-// TODO (1): `static PRIMES` doesn't compile: "cannot call non-const fn `primes_below` in
-// statics". Make it a `LazyLock` so the table is built on first use. `nth_prime` can stay as is.
-// TODO (2): fill in `Catalog::position`: build the name -> index map in `index` the first time
-// it's needed (count each build in `builds`), and look the name up in it.
-// TODO (3): fill in `set_motto` and `motto`, using the `MOTTO` static.
+// DO
+//   1. `static PRIMES` doesn't compile: "cannot call non-const fn `primes_below` in statics". Make
+//      it a `LazyLock` so the table is built on first use. `nth_prime` can stay as is.
+//   2. Fill in `Catalog::position`: build the name -> index map in `index` the first time it's
+//      needed (count each build in `builds`), and look the name up in it.
+//   3. Fill in `set_motto` and `motto`, using the `MOTTO` static.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Some(2) Some(541) Some(1)
+//   motto: measure twice
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::{Cell, OnceCell};
 use std::collections::HashMap;

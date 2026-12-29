@@ -1,6 +1,6 @@
 //! Proves the exercises: each one is rejected as it starts out and accepted with its solution, by
 //! the check the learner uses. Works on throwaway copies of the course.
-//! Only chapters 1 to 16. Run with: `cargo test -- --ignored every_exercise`
+//! Only chapters 1 to 20. Run with: `cargo test -- --ignored every_exercise`
 
 use crate::app::save_tests::Copy;
 use crate::check::check;
@@ -10,10 +10,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 const COPIES: usize = 6;
 
-/// Whether a chapter is one of ours: "1 · Values" to "16 · Macros".
+/// Whether a chapter is one of ours: "1 · Values" to "20 · Async".
 fn ours(chapter: &str) -> bool {
     let number = chapter.split(' ').next().and_then(|n| n.parse().ok());
-    number.is_some_and(|n: u32| n <= 16)
+    number.is_some_and(|n: u32| n <= 20)
 }
 
 #[test]

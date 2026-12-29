@@ -1,9 +1,22 @@
-// A whole package this time: Cargo.toml, src/ and tests/. (`o` goes through the files.)
+// GOAL
+//   Turn a program into a library with a small program. It's a whole package: Cargo.toml,
+//   src/main.rs (this file), src/lib.rs, src/money.rs and tests/totals.rs. `o` goes through them.
+//   The library is called `shop`.
 //
-// TODO: turn it into a library with a small program.
-// 1. lib.rs announces money.rs, and has the function `total`.
-// 2. main.rs uses both from the library `shop`.
-// 3. tests/totals.rs has to compile: it shows what should be public.
+// DO
+//   1. In lib.rs, announce money.rs as a public module.
+//   2. Move `total` from here to lib.rs, and make it public.
+//   3. In money.rs, make `euros` public.
+//   4. Here, remove `mod money;`, and bring in both functions from the library with
+//      `use shop::...`.
+//
+// RULES
+//   - Leave `main`, Cargo.toml and tests/totals.rs as they are. `rbe` runs the tests in totals.rs
+//     too.
+//   - Announce money.rs only once, in lib.rs.
+//
+// PRINTS, when it's right
+//   Tea and cake: 7.55
 
 mod money;
 

@@ -1,10 +1,20 @@
-// Practises: thin vs fat pointers (data pointer + length, or data pointer + vtable), and the
-// size and alignment that a vtable records for the concrete type behind a `dyn`.
-// Lesson: 23 · Advanced Traits & Types → Trait objects in depth
+// GOAL
+//   Practise thin vs fat pointers (data pointer + length, or data pointer + vtable), and the size
+//   and alignment that a vtable records for the concrete type behind a `dyn`.
 //
-// TODO: predict every number, then replace the 0s in the tests. `words::<T>()` is the size of
-// `T` in machine words (so the answers are the same on 32- and 64-bit targets). Work them out
-// before running anything: the point is to know *why* each one is what it is.
+// DO
+//   1. Predict every number, then replace the 0s in the tests. `words::<T>()` is the size of `T`
+//      in machine words (so the answers are the same on 32- and 64-bit targets). Work them out
+//      before running anything: the point is to know *why* each one is what it is.
+//
+// RULES
+//   - Leave `main` as it is. In the tests, change only what the steps say.
+//
+// PRINTS
+//   Two lines about the layout of shapes, and one about the size of `&dyn Shape`. They aren't
+//   shown here, because they're among the answers.
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::fmt::Debug;
 use std::mem::{align_of_val, size_of, size_of_val};

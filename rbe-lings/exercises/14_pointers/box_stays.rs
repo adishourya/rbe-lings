@@ -1,9 +1,24 @@
-// A thousand numbers in a Box go into a function and come back. What's really on the move?
+// GOAL
+//   A thousand numbers in a Box go into a function and come back. Find out what's really copied on
+//   the way.
 //
-// TODO: in `visit`, collect the evidence:
-// - `box_at`: the place of the Box itself, as text (`{:p}`)
-// - `contents_at`: the place of the numbers
-// - `bytes`: how many bytes a move of this Box copies (`size_of_val`)
+// DO
+//   1. In `visit`, replace `todo!()`: collect the three pieces of evidence below, and give back a
+//      tuple with the Box and the `Evidence`.
+//   2. `box_at`: the address of the variable `numbers` itself, as a text. (`format!` with `{:p}`)
+//   3. `contents_at`: the address of the thousand numbers on the heap, as a text.
+//   4. `bytes`: how many bytes the Box itself takes, which is what a move copies. (`size_of_val`)
+//
+// RULES
+//   - Leave the struct, the first line of `visit`, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   A move copies 8 bytes
+//   The Box is a new variable: true
+//   The contents stayed: true
+//   350
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct Evidence {
     box_at: String,

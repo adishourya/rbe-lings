@@ -1,12 +1,24 @@
-// Practises: a real `block_on` executor: a waker built from the `Wake` trait that unparks the
-// blocked thread, and a poll loop that sleeps with `thread::park` while the future is pending.
-// Lesson: 24 · Async & Procedural Macros → Writing block_on
+// GOAL
+//   Practise a real `block_on` executor: a waker built from the `Wake` trait that unparks the
+//   blocked thread, and a poll loop that sleeps with `thread::park` while the future is pending.
 //
-// `Delay` is a future that completes on a helper thread and wakes whoever polled it.
-// TODO (1) is on the `Wake` impl below.
-// TODO (2): write `block_on`: pin the future, make a `ThreadWaker` for the current thread (keep
-// an `Arc` to it so you can read `wakes` at the end), turn it into a `Waker` with `Waker::from`,
-// then poll; on `Pending` park the thread, on `Ready` return the output and the wake count.
+//   `Delay` is a future that completes on a helper thread and wakes whoever polled it.
+//
+// DO
+//   1. Implement `Wake` for `ThreadWaker`: count the wake-up in `wakes` and unpark `thread`.
+//      (`wake` is required; overriding `wake_by_ref` too saves an `Arc` clone.)
+//   2. Write `block_on`: pin the future, make a `ThreadWaker` for the current thread (keep an
+//      `Arc` to it so you can read `wakes` at the end), and turn it into a `Waker` with
+//      `Waker::from`. Then poll: on `Pending` park the thread, on `Ready` return the output and
+//      the wake count.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   42 after 1 wake-up(s)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::pin::pin;

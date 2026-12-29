@@ -1,5 +1,23 @@
-// None of these compiles yet.
-// TODO: repair each function by adding or removing a `*` or a `&`, and nothing else.
+// GOAL
+//   Tell a reference from the number it points to. None of the five functions compiles yet.
+//
+// DO
+//   1. `add_tip` should add the tip to the bill.
+//   2. `clear` should set the bill to 0.
+//   3. `is_free` should say whether the price is 0.
+//   4. `same_price` should say whether both prices are the same number.
+//   5. `first_price` should give back the first of the two prices.
+//
+// RULES
+//   - In each function, only add or remove a `*` or a `&`, and only below its first line.
+//   - Leave `main` as it is.
+//
+// PRINTS, when it's right
+//   1350 false
+//   0 true
+//   true 350
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn add_tip(bill: &mut i32, tip: &i32) {
     bill += tip;

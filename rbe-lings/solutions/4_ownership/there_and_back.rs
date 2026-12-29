@@ -10,14 +10,20 @@ fn main() {
     let variable = format!("{:p}", &order);
 
     let (back, variable_inside, letters_inside) = visit(order);
-    println!("Inside, the same variable: {}", variable == variable_inside);
-    println!("Inside, the same letters: {}", letters == letters_inside);
     println!(
-        "Back again, the variable from inside: {}",
+        "The variable inside visit is in the same place as outside: {}",
+        variable == variable_inside
+    );
+    println!(
+        "The letters inside visit are in the same place as outside: {}",
+        letters == letters_inside
+    );
+    println!(
+        "The variable back is in the same place as the one inside visit: {}",
         variable_inside == format!("{:p}", &back)
     );
     println!(
-        "Back again, the same letters: {}",
+        "The letters of back are in the same place as at the start: {}",
         letters == format!("{:p}", back.as_ptr())
     );
     println!("{back}");

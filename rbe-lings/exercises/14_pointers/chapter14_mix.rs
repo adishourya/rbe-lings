@@ -1,15 +1,25 @@
+// GOAL
+//   A shop tells everybody who's interested when a price changes, without knowing who they are.
+//
+// DO
+//   1. Make a trait `Listener` with the method `price_changed(&self, item: &str, cents: i32)`.
+//   2. Implement it for `History`: it adds a text like "tea 350" to the shared `lines`.
+//   3. Implement it for `Alarm`: it adds 1 to the shared `count` if `cents` is below `limit`.
+//   4. Make a struct `Shop` with `Shop::new()` and `listen(listener)`, which takes any
+//      `Box<dyn Listener>` and keeps it.
+//   5. Write the method `set_price(item, cents)` of `Shop`: it remembers the price, and tells all
+//      listeners. If the item already has exactly this price, it tells nobody.
+//
+// RULES
+//   - Leave `History`, `Alarm`, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   ["tea 350", "tea 290"], alarms: 1
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::cell::RefCell;
 use std::rc::Rc;
-
-// A shop tells everybody who's interested when a price changes. Who's interested, it doesn't know:
-// that's what `dyn` is for.
-//
-// TODO:
-// - the trait `Listener` with `price_changed(&self, item: &str, cents: i32)`
-// - `History` writes "tea 350" into a shared list of texts.
-// - `Alarm` adds one to a shared counter if the price is below its limit.
-// - `Shop::new()`, `listen(listener)`, which takes any boxed listener, and
-//   `set_price(item, cents)`, which tells all of them, but only if the price is really a new one.
 
 struct History {
     lines: Rc<RefCell<Vec<String>>>,

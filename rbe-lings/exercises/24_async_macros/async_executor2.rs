@@ -1,9 +1,23 @@
-// Practises: cooperative scheduling: a task only gives up the thread at an `.await` that returns
-// `Pending`, a yield puts it at the back of the run queue, and a task that is pending without a
-// wake-up is silently dropped.
-// Lesson: 24 · Async & Procedural Macros → A tiny task executor
+// GOAL
+//   Practise cooperative scheduling: a task only gives up the thread at an `.await` that returns
+//   `Pending`, a yield puts it at the back of the run queue, and a task that is pending without a
+//   wake-up is silently dropped.
 //
-// The executor is the one from the last exercise (finished).
+//   The executor is the one from the last exercise (finished).
+//
+// DO
+//   1. Fill in `YieldNow::poll`: the first call makes sure that the executor will poll this task
+//      again, and returns `Pending`. The second call returns `Ready`.
+//   2. In the test `predict_the_interleaving`, predict what `scenario` returns: the log, and the
+//      number of polls. Work it out before you run it.
+//
+// RULES
+//   - Leave `main` as it is. In the tests, change only what the steps say.
+//
+// PRINTS
+//   The log and the number of polls. They aren't shown here, because they're the answer to step 2.
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::pin::Pin;

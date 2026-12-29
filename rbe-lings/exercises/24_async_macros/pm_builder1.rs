@@ -1,10 +1,31 @@
-// Practises: a `Builder` derive: generating a second struct and its methods from a struct's
-// fields, treating `Option<T>` fields differently by inspecting their syntax, and absolute paths
-// in generated code.
-// Lesson: 24 · Async & Procedural Macros → Derives that read fields and attributes
+// GOAL
+//   Practise a `Builder` derive: generating a second struct and its methods from a struct's
+//   fields, treating `Option<T>` fields differently by inspecting their syntax, and absolute paths
+//   in generated code.
 //
-// The expected expansion is spelled out in full in the `expansion` test. The builder struct and
-// `builder()` are done; fill in the three TODOs.
+//   The expected expansion is spelled out in full in the `expansion` test. The builder struct and
+//   `builder()` are done; fill in the three TODOs.
+//
+// DO
+//   1. Write the body of `option_inner`: match `Type::Path`, take the last path segment, and check
+//      that its ident is `Option` and that it has exactly one angle-bracketed generic argument
+//      which is a type. Return that type, and otherwise `None`.
+//   2. In `setters`, generate one setter per field:
+//      `pub fn <field>(mut self, value: <T>) -> Self`. It stores
+//      `::std::option::Option::Some(value)` and returns `self`. For an `Option<T>` field the
+//      setter takes `T`.
+//   3. In `build_fields`, generate one `field: expr` per field. Required fields:
+//      `self.<field>.ok_or("missing field `<field>`")?` (build the message with `format!` and
+//      interpolate the string). `Option` fields: just `self.<field>`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS
+//   The code that `derive_builder` generates, on one line. The `expansion` test shows what it
+//   should be.
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use proc_macro2::TokenStream;
 use quote::{format_ident, quote};

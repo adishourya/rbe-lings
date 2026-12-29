@@ -1,9 +1,25 @@
-// TODO:
-// - `Fibonacci`: 0, 1, 1, 2, 3, 5... each is the sum of the two before. It never ends.
-//   `Fibonacci::new()`.
-// - `even_sum(limit)`: all even Fibonacci numbers below the limit, added up. In one chain.
-// - `Pages`: goes through a list in pages of a given size: Pages { items: &[1, 2, 3, 4, 5], size:
-//   2 } gives &[1, 2], &[3, 4] and &[5].
+// GOAL
+//   Make two iterators of your own.
+//
+// DO
+//   1. Make a struct `Fibonacci` with `Fibonacci::new()`, and implement `Iterator` for it. It
+//      gives 0, 1, 1, 2, 3, 5 and so on: each number is the sum of the two before it. It never
+//      ends.
+//   2. Write `even_sum(limit)`: the sum of all even Fibonacci numbers below `limit`, in one chain.
+//   3. Implement `Iterator` for `Pages`. Each `next()` gives the next `size` items as a slice. The
+//      last page may be shorter, and after that it's None.
+//
+// RULES
+//   - Leave the struct `Pages`, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [0, 1, 1, 2, 3, 5, 8, 13]
+//   44
+//   [1, 2]
+//   [3, 4]
+//   [5]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct Pages<'a> {
     items: &'a [i32],

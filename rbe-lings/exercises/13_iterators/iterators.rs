@@ -1,4 +1,23 @@
-// TODO: one chain each, without a loop.
+// GOAL
+//   Write chains of iterators instead of loops.
+//
+// DO
+//   1. Write `lengths(words)` again without its loop: it gives back the length of each word.
+//   2. Finish `sum_over(amounts, limit)`: add up all amounts greater than `limit`.
+//   3. Finish `names(text)`: give back all words that begin with a capital, in lower case. (`char`
+//      has `is_uppercase()`.)
+//
+// RULES
+//   - One chain in each function. The words `for` and `while` and the call `.push(` may not be in
+//     your code.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [3, 4]
+//   2700
+//   ["ann", "ben"]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 /// The lengths of the words.
 fn lengths(words: &[&str]) -> Vec<usize> {

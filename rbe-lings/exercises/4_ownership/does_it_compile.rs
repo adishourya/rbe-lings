@@ -1,8 +1,21 @@
-// Six functions, and none of them compiles. Each breaks one of the rules of this chapter.
-// TODO: say to yourself which rule it is, and then repair the function. The comment says what it should
-// give back. Don't use `clone`: nothing here has to be copied.
+// GOAL
+//   Use all rules of this chapter. None of the six functions compiles, and each breaks one rule.
+//
+// DO
+//   1. For each function, first say to yourself which rule it breaks.
+//   2. Then repair it, so that it gives back what the comment above it says.
+//
+// RULES
+//   - Don't use `clone`: nothing has to be copied.
+//   - Don't write the finished answer as a text: keep using the variables that are there.
+//   - Leave `main` and the first lines of the functions as they are.
+//
+// PRINTS, when it's right
+//   Tea and Tea / Tea!? / 3 12
+//   3 / Te / Tea, still Tea
+//
+// `rbe` also calls your functions with other values than `main` does.
 
-// "Tea and Tea"
 fn twice() -> String {
     let order = String::from("Tea");
     let other = order;

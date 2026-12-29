@@ -1,15 +1,26 @@
-// Practises: associated consts in traits (`const EMPTY: Self;`), read through a generic type
-// parameter (`M::EMPTY`, `U::SYMBOL`) without any value of that type.
-// Lesson: 23 · Advanced Traits & Types → Associated consts
+// GOAL
+//   Practise associated consts in traits (`const EMPTY: Self;`), read through a generic type
+//   parameter (`M::EMPTY`, `U::SYMBOL`) without any value of that type.
 //
-// Part 1, a monoid: a type with an "empty" value and a way to combine two values. One generic
-// `fold_all` then works for sums, maxima and strings alike.
-// TODO (1): implement `Monoid` for `Max` (what's the empty maximum?) and for `String`.
-// TODO (2): write `fold_all`: start from `M::EMPTY` and combine every item into it.
+//   Part 1, a monoid: a type with an "empty" value and a way to combine two values. One generic
+//   `fold_all` then works for sums, maxima and strings alike.
 //
-// Part 2, units in the type: a `Length<Feet>` stores only an `f64`; the unit's symbol and size
-// come from associated consts.
-// TODO (3): write `Length::convert`, and the `Display` impl (e.g. "3.5 ft").
+//   Part 2, units in the type: a `Length<Feet>` stores only an `f64`; the unit's symbol and size
+//   come from associated consts.
+//
+// DO
+//   1. Implement `Monoid` for `Max` (what's the empty maximum?) and for `String`.
+//   2. Write `fold_all`: start from `M::EMPTY` and combine every item into it.
+//   3. Write `Length::convert`, and the `Display` impl (e.g. "3.5 ft").
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Sum(12)
+//   100 m = 328.1 ft
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::fmt;
 use std::marker::PhantomData;

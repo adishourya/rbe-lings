@@ -1,8 +1,27 @@
+// GOAL
+//   Tell the compiler what a type must be able to do, with bounds.
+//
+// DO
+//   1. Add the bounds that `unique` needs to its first line. Its body is right.
+//   2. Add the bounds that `between` needs to its first line. Its body is right too.
+//   3. Write `total(list)`: it takes a slice, and gives back the sum of all items as an f64. It
+//      works for every type that can be copied and turned into an f64 (`Into<f64>`: i32, f32, u8
+//      and others).
+//
+// RULES
+//   - Leave the bodies of `unique` and `between`, `main` and the tests as they are.
+//   - Add no more bounds than each function needs. (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   ["a", "b"]
+//   3 is between 1 and 5
+//   3.5
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::collections::HashMap;
 use std::fmt::Display;
 use std::hash::Hash;
-
-// TODO: the bodies are fine, but the bounds are missing. Add exactly what each function needs.
 
 /// The items without repeats, in the order they came.
 fn unique<T>(items: &[T]) -> Vec<T> {
@@ -25,9 +44,6 @@ fn between<T>(low: T, x: T, high: T) -> String {
         format!("{x} is outside")
     }
 }
-
-// TODO: write `total_with`. It adds up a list of anything that can be turned into an f64
-// (`Into<f64>`: i32, f32, u8 and others) and copied.
 
 fn main() {
     println!("{:?}", unique(&["a", "b", "a"]));

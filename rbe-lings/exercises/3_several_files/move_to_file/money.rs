@@ -1,1 +1,1 @@
-// TODO: the functions of `money` go here, without `mod money { }` around them.
+// Steps 1 and 2 are explained in main.rs. The functions of `money` go here.

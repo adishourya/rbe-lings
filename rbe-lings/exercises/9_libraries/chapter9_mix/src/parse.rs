@@ -1,7 +1,7 @@
 // Reads lines like "Tea,350".
 //
-// TODO: `parse(text)` is finished, but has a mistake. Write a test for a normal text and one for
-// an empty line in the middle, which should simply be skipped. Then correct it.
+// Steps 3 and 4 in src/main.rs: `parse(text)` is finished, but has a mistake. Write the two tests at
+// the bottom, and then correct it.
 
 #[derive(Debug, PartialEq)]
 pub struct Expense {

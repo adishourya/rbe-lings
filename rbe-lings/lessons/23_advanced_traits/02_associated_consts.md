@@ -1,6 +1,6 @@
 # Associated consts
 
-RBE showed *associated types*: a trait says "every implementor names a type `Item`". A trait
+Chapter 13 showed an *associated type*, `Item`: a trait says "every implementor names a type `Item`". A trait
 (or a plain `impl` block) can also carry **associated constants**: a value every implementor
 provides, known at compile time, reached through the type rather than through a value.
 

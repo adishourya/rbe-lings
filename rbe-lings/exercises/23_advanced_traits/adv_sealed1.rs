@@ -1,17 +1,28 @@
-// Practises: the sealed-trait pattern (a public trait with a supertrait in a private module),
-// so only this module can add implementors, while everyone can use it as a bound.
-// Lesson: 23 · Advanced Traits & Types → Sealed traits, marker traits and auto traits
+// GOAL
+//   Practise the sealed-trait pattern (a public trait with a supertrait in a private module), so
+//   only this module can add implementors, while everyone can use it as a bound.
 //
-// `audio::Sample` describes the sample formats an audio library supports: `i16` (CD audio),
-// `u8` (old 8-bit WAV, silence at 128) and `f32` (silence at 0.0, full scale ±1.0). The library
-// relies on knowing every format, so outsiders must not add their own.
+//   `audio::Sample` describes the sample formats an audio library supports: `i16` (CD audio), `u8`
+//   (old 8-bit WAV, silence at 128) and `f32` (silence at 0.0, full scale ±1.0). The library
+//   relies on knowing every format, so outsiders must not add their own.
 //
-// TODO (1): seal `Sample`: add a module `private` inside `audio` with a `pub trait Sealed {}`,
-//           make it a supertrait of `Sample`, and implement it for the three formats.
-// TODO (2): with the seal in place, `impl audio::Sample for u32` at the bottom no longer
-//           compiles. Delete it: that's the seal working.
-// TODO (3): write `peak`, the largest absolute value among the samples, as an `f32` in 0..=1
-//           (0 for no samples), using only what the trait provides.
+// DO
+//   1. Seal `Sample`: add a module `private` inside `audio` with a `pub trait Sealed {}`, make it
+//      a supertrait of `Sample`, and implement it for the three formats.
+//   2. With the seal in place, `impl audio::Sample for u32` at the bottom no longer compiles.
+//      Delete it: that's the seal working.
+//   3. Write `peak`, the largest absolute value among the samples, as an `f32` in 0..=1 (0 for no
+//      samples), using only what the trait provides.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   peak 1
+//   [128, 128, 128]
+//   0.5
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 mod audio {
     pub trait Sample: Copy {

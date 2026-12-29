@@ -86,8 +86,8 @@ uncovered `T`), `impl<T> ForeignTrait for T` is not.
 
 ## The newtype workaround
 
-To implement a foreign trait for a foreign type, wrap the type in a local one. RBE showed the
-newtype pattern for type safety; here it's for coherence:
+To implement a foreign trait for a foreign type, wrap the type in a local one. This is
+the newtype pattern. It's often used for type safety; here it's for coherence:
 
 ```rust
 use std::fmt;

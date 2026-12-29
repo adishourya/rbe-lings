@@ -1,3 +1,20 @@
+// GOAL
+//   See when Rust fills in the wrong lifetime, or none, and write the right one yourself.
+//
+// DO
+//   1. Repair `available`: its result consists of parts of `wishes`, not of the menu. Say so with
+//      a lifetime in its first line.
+//   2. Repair `state`: "open" and "closed" are part of the program and live as long as it runs.
+//      Give the result the lifetime for that.
+//
+// RULES
+//   - Change only the first lines of these two functions.
+//
+// PRINTS, when it's right
+//   Some("cake 405") ["tea"] open
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 struct Menu {
     text: String,
 }
@@ -14,7 +31,7 @@ impl Menu {
     }
 
     /// Those of the wishes that we have. They're parts of `wishes`, not of the menu.
-    // TODO: this doesn't compile. Which one does the result come from?
+    // Step 1: this doesn't compile. Which one does the result come from?
     fn available(&self, wishes: &str) -> Vec<&str> {
         let mut found = Vec::new();
         for wish in wishes.split(',') {
@@ -26,7 +43,7 @@ impl Menu {
     }
 }
 
-// TODO: "open" or "closed". Neither is made here, so give back a &str. Which lifetime does it have?
+// Step 2: "open" or "closed". Neither is made here, so it gives back a &str.
 fn state(open: bool) -> &str {
     if open { "open" } else { "closed" }
 }

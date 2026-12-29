@@ -1,12 +1,25 @@
+// GOAL
+//   Search several files at the same time. Each thread sends what it finds through a channel.
+//
+// DO
+//   1. Write `search(files, word)`. It takes a `Vec<(String, String)>`, with the name and the text
+//      of each file, and a `&str`.
+//   2. Start one thread for each file. For each line that contains the word, it sends a tuple: the
+//      name of the file and the number of the line, counted from 1.
+//   3. Collect everything that arrives, and give it back as a sorted `Vec<(String, usize)>`.
+//
+// RULES
+//   - Use `mpsc` and spawned threads. The program must come to an end: the receiver waits as long
+//     as any sender still exists.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [("a.txt", 1), ("a.txt", 3), ("b.txt", 2)]
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::sync::mpsc;
 use std::thread;
-
-// Several files are searched at the same time. Each thread sends what it finds.
-//
-// TODO:
-// - `search(files, word)`: one thread for each file (a name and its text). For each line that
-//   contains the word, it sends (name, line number from 1). Gives back everything, sorted.
-// - The program must not hang.
 
 fn main() {
     let files = vec![

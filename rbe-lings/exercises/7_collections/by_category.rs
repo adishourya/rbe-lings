@@ -1,9 +1,22 @@
-use std::collections::HashMap;
+// GOAL
+//   Add up expenses by category in a `HashMap`.
+//
+// DO
+//   1. Finish `totals(expenses)`: from pairs like ("food", 350), give back a map with each
+//      category and the sum of its cents.
+//   2. Finish `most(totals)`: replace the TODO in the loop, so that `best` ends as the category
+//      with the highest total. If two have the same total, take the one that comes first in the
+//      alphabet. For an empty map, the result stays None.
+//
+// RULES
+//   - Leave `main` and the first lines of the functions as they are.
+//
+// PRINTS, when it's right
+//   Some(755) Some("food")
+//
+// `rbe` also calls your functions with other values than `main` does.
 
-// TODO:
-// - `totals(expenses)`: from pairs like ("food", 350), what was spent in each category
-// - `most(totals)`: the category with the highest total, or None if there's nothing. If two are the
-//   same, take the one that comes first in the alphabet. (Texts can be compared with <.)
+use std::collections::HashMap;
 
 fn totals(expenses: &[(&str, i32)]) -> HashMap<String, i32> {
     HashMap::new()

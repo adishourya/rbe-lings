@@ -1,13 +1,24 @@
-// Practises: the heart of a `Vec`: a `NonNull<T>` buffer from `std::alloc`, growing it with
-// `alloc`/`realloc` and `Layout::array`, and moving values in and out with `ptr::write`/`read`.
-// Lesson: Unsafe & Raw Memory → Building MyVec: allocation, push and pop
+// GOAL
+//   Practise the heart of a `Vec`: a `NonNull<T>` buffer from `std::alloc`, growing it with
+//   `alloc`/`realloc` and `Layout::array`, and moving values in and out with `ptr::write`/`read`.
 //
-// This is the first of five `MyVec` exercises; each one starts from the previous solution.
-// The struct, its invariant and `Drop` are given.
+//   This is the first of five `MyVec` exercises; each one starts from the previous solution. The
+//   struct, its invariant and `Drop` are given.
 //
-// TODO (1): fill in `grow`: new capacity 4 if empty, else double. First allocation with
-// `alloc::alloc`, later ones with `alloc::realloc`; handle a null result.
-// TODO (2): fill in `push` and `pop`.
+// DO
+//   1. Fill in `grow`: new capacity 4 if empty, else double. First allocation with `alloc::alloc`,
+//      later ones with `alloc::realloc`; handle a null result.
+//   2. Fill in `push` and `pop`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   len=5 cap=8 pop=Some("e")
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::alloc::{self, Layout};
 use std::marker::PhantomData;

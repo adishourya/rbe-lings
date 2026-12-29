@@ -1,6 +1,23 @@
-// TODO: write each function in the way its comment says.
+// GOAL
+//   Get the value out of an `Option` in three ways.
+//
+// DO
+//   1. Finish `greeting(name)` with `match`: "Hello, Ann!" for Some("Ann"), and "Hello, whoever
+//      you are!" for None.
+//   2. Finish `to_pay(cents, voucher)` with `unwrap_or`: the price minus the voucher, or the whole
+//      price if there's no voucher.
+//   3. Finish `both(a, b)` with `let ... else`: Some with the sum, or None if one of them is None.
+//
+// RULES
+//   - Leave `main` and the first lines of the functions as they are.
+//
+// PRINTS, when it's right
+//   Hello, Ann! Hello, whoever you are!
+//   700 1200
+//   Some(3) None
+//
+// `rbe` also calls your functions with other values than `main` does.
 
-// With `match`: "Hello, Ann!" or "Hello, whoever you are!"
 fn greeting(name: Option<&str>) -> String {
     String::new()
 }

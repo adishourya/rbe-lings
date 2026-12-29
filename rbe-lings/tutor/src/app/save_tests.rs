@@ -28,6 +28,22 @@ fn copy_dir(from: &Path, to: &Path) {
     }
 }
 
+/// Does what appendix/README.md says, so the tests also cover pages of the book, optional chapters,
+/// and that the appendix still fits the course.
+fn put_appendix_back(from: &Path, root: &Path) {
+    for dir in ["exercises", "solutions", "lessons", "notes"] {
+        copy_dir(&from.join(dir), &root.join(dir));
+    }
+    let read = |f: PathBuf| std::fs::read_to_string(f).unwrap();
+    for f in ["course.toml", "info.toml"] {
+        let both = read(root.join(f)) + "\n" + &read(from.join(f));
+        std::fs::write(root.join(f), both).unwrap();
+    }
+    let bins = format!("bin = [\n{}", read(from.join("bins.txt")));
+    let cargo = read(root.join("Cargo.toml")).replacen("bin = [\n", &bins, 1);
+    std::fs::write(root.join("Cargo.toml"), cargo).unwrap();
+}
+
 impl Copy {
     pub(crate) fn root(&self) -> PathBuf {
         self.0.join("rbe-lings")
@@ -44,7 +60,6 @@ impl Copy {
             "solutions",
             "checks",
             "lessons",
-            "notes",
             "capstone/milestones",
         ] {
             copy_dir(&here.join(dir), &root.join(dir));
@@ -67,6 +82,7 @@ impl Copy {
         ] {
             std::fs::copy(here.join(f), root.join(f)).unwrap();
         }
+        put_appendix_back(&here.join("appendix"), &root);
         Copy(top)
     }
 
@@ -218,6 +234,43 @@ fn results_count_tries_and_survive_a_restart() {
     let r = app.results.as_ref().unwrap();
     assert!(r.cleared.previous_best.is_some() && r.cleared.is_best);
     assert_eq!(r.xp, 0, "no XP twice for the same stars");
+}
+
+#[test]
+fn a_save_outlives_steps_taken_out_of_the_course() {
+    let copy = Copy::new("taken-out");
+    older_progress(&copy, "exercise:hello1");
+    let mut app = copy.open();
+    choose(&mut app, Entry::Continue);
+    let hello = app.exercise_file().unwrap();
+    std::fs::write(&hello, "// my answer\n").unwrap();
+    result(&mut app, true);
+    app.quit();
+    let done = app.progress.done.clone();
+    assert!(done.contains("exercise:hello1"));
+
+    // The appendix goes, with the exercise they were on.
+    let here = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    for f in ["course.toml", "info.toml", "Cargo.toml"] {
+        std::fs::copy(here.join(f), copy.root().join(f)).unwrap();
+    }
+    std::fs::remove_dir_all(hello.parent().unwrap()).unwrap();
+    let mut app = copy.open();
+    choose(&mut app, Entry::Continue);
+    assert!(
+        app.course
+            .steps
+            .iter()
+            .all(|s| s.key() != "exercise:hello1")
+    );
+    assert!(!app.locked(app.idx));
+    text(&mut app);
+    app.quit();
+    assert!(done.is_subset(&app.progress.done), "nothing is forgotten");
+    let solved = copy
+        .root()
+        .join(".rbe-saves/slot1/solved/exercises/00_hello/hello1.rs");
+    assert_eq!(std::fs::read_to_string(solved).unwrap(), "// my answer\n");
 }
 
 #[test]

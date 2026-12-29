@@ -1,19 +1,29 @@
-// Practises: auto traits (`Send`, `Sync`) and how a type gets or loses them through its
-// fields; compile-time assertions with `fn assert_send_sync<T: Send + Sync>()`; opting out
-// with `PhantomData<*const ()>`; and a marker trait of your own.
-// Lesson: 23 · Advanced Traits & Types → Sealed traits, marker traits and auto traits
+// GOAL
+//   Practise auto traits (`Send`, `Sync`) and how a type gets or loses them through its fields;
+//   compile-time assertions with `fn assert_send_sync<T: Send + Sync>()`; opting out with
+//   `PhantomData<*const ()>`; and a marker trait of your own.
 //
-// `Stats` is shared by several worker threads through an `Arc`. That needs `Stats: Send + Sync`,
-// and it's neither, because of the types of its fields.
+//   `Stats` is shared by several worker threads through an `Arc`. That needs `Stats: Send + Sync`,
+//   and it's neither, because of the types of its fields.
 //
-// TODO (1): change the field types (not the struct's purpose) so `Stats` is `Send + Sync`:
-//           `Rc<str>` → a thread-safe shared string; `Cell<u64>` → an atomic counter. Then
-//           update the methods to match.
-// TODO (2): `LocalToken` must stay on the thread that made it (think: a GUI handle). It holds
-//           only a `u32`, so it's `Send` today. Add a zero-sized field that makes it `!Send` and
-//           `!Sync` (and fix `LocalToken::new`).
-// TODO (3): `Audited` is a marker trait: "every change to this type is logged". Implement it
-//           for `Stats` (only), so `publish` accepts it.
+// DO
+//   1. Change the field types (not the struct's purpose) so `Stats` is `Send + Sync`: `Rc<str>` →
+//      a thread-safe shared string; `Cell<u64>` → an atomic counter. Then update the methods to
+//      match.
+//   2. `LocalToken` must stay on the thread that made it (think: a GUI handle). It holds only a
+//      `u32`, so it's `Send` today. Add a zero-sized field that makes it `!Send` and `!Sync` (and
+//      fix `LocalToken::new`).
+//   3. `Audited` is a marker trait: "every change to this type is logged". Implement it for
+//      `Stats` (only), so `publish` accepts it.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   token 7 published
+//   requests: 4000
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::Cell;
 use std::rc::Rc;

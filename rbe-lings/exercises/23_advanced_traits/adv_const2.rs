@@ -1,13 +1,22 @@
-// Practises: declaring const parameters, building `[T; N]` for a non-`Copy` `T` with
-// `array::from_fn`, and giving the compiler a const argument it can't infer.
-// Lesson: 23 · Advanced Traits & Types → Const generics
+// GOAL
+//   Practise declaring const parameters, building `[T; N]` for a non-`Copy` `T` with
+//   `array::from_fn`, and giving the compiler a const argument it can't infer.
 //
-// A fixed-capacity ring buffer: it keeps the last CAP values pushed, with no heap allocation
-// for the slots. The logic is done; it just doesn't compile.
+//   A fixed-capacity ring buffer: it keeps the last CAP values pushed, with no heap allocation for
+//   the slots. The logic is done; it just doesn't compile.
 //
-// TODO (1): the struct's parameter list is wrong: `CAP` is meant to be a value, not a type.
-// TODO (2): `[None; CAP]` needs `Option<T>: Copy`. Build the array another way.
-// TODO (3): in `main`, nothing tells the compiler what `CAP` is. Say it's 3.
+// DO
+//   1. The struct's parameter list is wrong: `CAP` is meant to be a value, not a type.
+//   2. `[None; CAP]` needs `Option<T>: Copy`. Build the array another way.
+//   3. In `main`, nothing tells the compiler what `CAP` is. Say it's 3.
+//
+// RULES
+//   - Leave the tests as they are. In `main`, change only what the steps say.
+//
+// PRINTS, when it's right
+//   last 3: ["beta", "gamma", "delta"]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct Ring<T, CAP: usize> {
     slots: [Option<T>; CAP],

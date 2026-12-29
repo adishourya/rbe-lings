@@ -1,5 +1,21 @@
-// TODO: `total_length` and `louder` take their texts away for no good reason. Let them borrow
-// instead, and change the calls in `main` as well. Don't use `clone`.
+// GOAL
+//   Lend texts to functions, so that you still have them afterwards.
+//
+// DO
+//   1. Change `total_length` and `louder`, so that they borrow their texts (`&String`) instead of
+//      taking them.
+//   2. Change the calls in `main` to match.
+//
+// RULES
+//   - What the functions give back stays the same.
+//   - Leave the last `println!` as it is, and don't use `clone`.
+//
+// PRINTS, when it's right
+//   7
+//   TEA! CAKE!
+//   tea and cake are still ours
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn total_length(first: String, second: String) -> usize {
     first.len() + second.len()

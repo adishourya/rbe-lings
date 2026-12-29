@@ -1,7 +1,21 @@
-// Four files: main.rs, report.rs, report/monthly.rs and report/yearly.rs.
+// GOAL
+//   Reach modules in a folder. There are four files: main.rs (this one), report.rs,
+//   report/monthly.rs and report/yearly.rs. `o` goes through them.
 //
-// TODO: don't change `main`. Finish report.rs, and look at what the two files in the folder still
-// need.
+// DO
+//   1. In report.rs, announce `monthly` and `yearly`, so that `main` can reach both.
+//   2. In report.rs, pass on `monthly::print` under the name `print_month`, with
+//      `pub use ... as ...`.
+//   3. In report/yearly.rs, make `print` reachable from outside. (report/monthly.rs is already
+//      right.)
+//
+// RULES
+//   - Leave main.rs as it is, and leave what the functions do as it is.
+//
+// PRINTS, when it's right
+//   March: 120.00
+//   Year: 1440.00
+//   March: 120.00
 
 mod report;
 

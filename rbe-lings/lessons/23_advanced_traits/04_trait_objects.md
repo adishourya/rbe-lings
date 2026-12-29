@@ -1,6 +1,6 @@
 # Trait objects in depth
 
-RBE introduced `Box<dyn Trait>` as "a pointer to something that implements `Trait`". This
+Chapter 14 introduced `Box<dyn Trait>` as "a pointer to something that implements `Trait`". This
 lesson looks at what that pointer actually is, what it costs, and how to get the concrete
 type back out with `dyn Any`.
 

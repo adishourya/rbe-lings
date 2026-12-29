@@ -11,12 +11,12 @@ fn main() {
     let yours = String::from("tea");
     let look = &mine;
     println!(
-        "mine and yours: {} {}",
+        "mine and yours: equal {}, same {}",
         equal(&mine, &yours),
         same(&mine, &yours)
     );
     println!(
-        "mine and look: {} {}",
+        "mine and look: equal {}, same {}",
         equal(&mine, look),
         same(&mine, look)
     );

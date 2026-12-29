@@ -1,12 +1,22 @@
-// Practises: `RefCell` borrow tracking at runtime: `borrow`/`borrow_mut` guards, when they are
-// released, the `BorrowMutError` panic, and `try_borrow*` to ask without panicking.
-// Lesson: Smart Pointers & Concurrency → Interior mutability: Cell and RefCell
+// GOAL
+//   Practise `RefCell` borrow tracking at runtime: `borrow`/`borrow_mut` guards, when they are
+//   released, the `BorrowMutError` panic, and `try_borrow*` to ask without panicking.
 //
-// TODO (1): predict `probe`: which of the four `try_borrow*` calls succeed? Replace the
-// `[false; 4]` in the test `probe_borrows`.
-// TODO (2): `Memo::fib` panics with "already borrowed: BorrowMutError" (run the tests to see).
-// Find the guard that is alive for too long and restructure `fib` so it never holds a borrow
-// of `cache` across the recursive calls. Keep `fib(&self, ...)`.
+// DO
+//   1. Predict `probe`: which of the four `try_borrow*` calls succeed? Replace the `[false; 4]` in
+//      the test `probe_borrows`.
+//   2. `Memo::fib` panics with "already borrowed: BorrowMutError" (run the tests to see). Find the
+//      guard that is alive for too long and restructure `fib` so it never holds a borrow of
+//      `cache` across the recursive calls. Keep `fib(&self, ...)`.
+//
+// RULES
+//   - Leave `main` as it is. In the tests, change only what the steps say.
+//
+// PRINTS
+//   First what `probe` returns, which isn't shown here because it's the answer to step 1. Then:
+//   fib(80) = 23416728348467685 (79 misses)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;

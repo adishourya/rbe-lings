@@ -1,13 +1,22 @@
-// Practises: a bounded producer/consumer queue from a `Mutex` and two `Condvar`s: waiting in a
-// loop (or with `wait_while`) for a condition, notifying after a change, and shutting down.
-// Lesson: Smart Pointers & Concurrency → Mutex, RwLock and Condvar
+// GOAL
+//   Practise a bounded producer/consumer queue from a `Mutex` and two `Condvar`s: waiting in a
+//   loop (or with `wait_while`) for a condition, notifying after a change, and shutting down.
 //
-// `Channel<T>` holds at most `capacity` items. `send` blocks while it is full; `recv` blocks
-// while it is empty. After `close`, `send` refuses new items and `recv` drains what's left, then
-// returns `None` instead of blocking forever.
+//   `Channel<T>` holds at most `capacity` items. `send` blocks while it is full; `recv` blocks
+//   while it is empty. After `close`, `send` refuses new items and `recv` drains what's left, then
+//   returns `None` instead of blocking forever.
 //
-// TODO: fill in `send`, `recv` and `close`. Remember: every change that could let a waiting
-// thread proceed must be followed by a notify on the right `Condvar`.
+// DO
+//   1. Fill in `send`, `recv` and `close`. Remember: every change that could let a waiting thread
+//      proceed must be followed by a notify on the right `Condvar`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [1, 2, 3, 4, 5]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::collections::VecDeque;
 use std::sync::{Arc, Condvar, Mutex};

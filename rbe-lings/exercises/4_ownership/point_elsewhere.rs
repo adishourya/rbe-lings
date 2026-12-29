@@ -1,7 +1,22 @@
-// TODO: finish the two functions, and add one line in `main`.
-// - `move_all` puts everything from one till into the other, so that `from` has 0 afterwards.
-// - `change_order` replaces the whole text by "Water".
-// - In `main`, `price` should point to `cake`. `tea` stays as it is.
+// GOAL
+//   Change what a reference points to, and make a reference point to something else.
+//
+// DO
+//   1. Finish `move_all(from, to)`: add the number in `from` to the one in `to`, and then set
+//      `from` to 0.
+//   2. Finish `change_order(order)`: replace the whole text by "Water".
+//   3. In `main`, replace the line `// here` by one line that makes `price` point to `cake`.
+//
+// RULES
+//   - Leave the rest of `main` as it is. `tea` and `cake` keep their values.
+//
+// PRINTS, when it's right
+//   0 1550
+//   Water
+//   350
+//   405 350 405
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn move_all(from: &mut i32, to: &mut i32) {
     // from, to

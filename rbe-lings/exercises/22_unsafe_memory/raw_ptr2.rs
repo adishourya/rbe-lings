@@ -1,12 +1,23 @@
-// Practises: bitwise moves with `ptr::read`, `ptr::copy` (overlapping) and `ptr::write`, and
-// filling a `Vec`'s spare capacity with `ptr::copy_nonoverlapping` + `set_len`.
-// Lesson: Unsafe & Raw Memory → Raw pointers in depth
+// GOAL
+//   Practise bitwise moves with `ptr::read`, `ptr::copy` (overlapping) and `ptr::write`, and
+//   filling a `Vec`'s spare capacity with `ptr::copy_nonoverlapping` + `set_len`.
 //
-// TODO (1): `rotate_right_one`: move the last element to the front and shift the rest one slot
-// right, WITHOUT `Clone`: `read` the last element out, `copy` the others over, `write` it back.
-// The tests use `String`s and count drops, so a duplicated or lost value will show.
-// TODO (2): `concat`: allocate once with `Vec::with_capacity`, copy both slices into the spare
-// capacity with `copy_nonoverlapping`, then `set_len`.
+// DO
+//   1. `rotate_right_one`: move the last element to the front and shift the rest one slot right,
+//      WITHOUT `Clone`: `read` the last element out, `copy` the others over, `write` it back. The
+//      tests use `String`s and count drops, so a duplicated or lost value will show.
+//   2. `concat`: allocate once with `Vec::with_capacity`, copy both slices into the spare capacity
+//      with `copy_nonoverlapping`, then `set_len`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   ["c", "a", "b"] [1, 2, 3]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::ptr;
 

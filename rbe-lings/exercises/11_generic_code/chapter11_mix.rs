@@ -1,14 +1,30 @@
-use std::fmt::Display;
-
-// A ranking for anything: names with points, dishes with votes.
+// GOAL
+//   Make a ranking for anything: names with points, or dishes with votes.
 //
-// TODO:
-// - `Ranking<T>` keeps pairs of an item and its points (i32).
-// - `new()`, `add(item, points)`: if the item is there already, add the points to it.
-// - `best()`: an Option with a reference to the item with the most points. On a draw, the one that
-//   came first.
-// - Display: one line for each, in the order they came. The best one has a star: "tea (7) *".
-// Use separate `impl` blocks, so that each asks only for what it needs. (Display needs `best`, too.)
+// DO
+//   1. Make a struct `Ranking<T>` that keeps pairs of an item and its points (i32), and write
+//      `Ranking::new()`, which gives back an empty one.
+//   2. Write the method `add(item, points)`: it adds the item at the end. If an equal item is
+//      there already, it adds the points to that one instead.
+//   3. Write the method `best()`: it gives back an Option with a reference to the item with the
+//      most points, or None if there are no items. If several have the most, it's the one that
+//      came first.
+//   4. Implement `Display`: one line for each item, in the order they came, like "milk (5)". The
+//      best one has a star at the end, like "tea (7) *". Every line ends with a line break.
+//
+// RULES
+//   - Use separate `impl` blocks, so that each one asks only for the bounds it needs. `Display`
+//     needs `best` as well. (`rbe` doesn't check this one.)
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Some("tea")
+//   tea (7) *
+//   milk (5)
+//
+// `rbe` also runs the tests at the bottom of this file.
+
+use std::fmt::Display;
 
 fn main() {
     let mut drinks = Ranking::new();

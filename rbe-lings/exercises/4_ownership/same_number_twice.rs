@@ -1,7 +1,18 @@
-// TODO, part 1: in C, `bill` is 100, and somebody calls add_twice(&bill, &bill). What is `bill`
-// afterwards? Go through the two lines of the function by hand, and fill in the blank.
-// TODO, part 2: `main` should add 100 twice to the 100 that are there, and get 300. Repair the call
-// in Rust. Leave `add_twice` as it is.
+// GOAL
+//   See what goes wrong in C when two pointers lead to one number, and what Rust does about it.
+//
+// DO
+//   1. In C, `bill` is 100, and somebody calls add_twice(&bill, &bill). There, `total` and `extra`
+//      both point to `bill`. Go through the two lines of `add_twice` by hand, and replace `__` by
+//      what `bill` is afterwards.
+//   2. In Rust, that call doesn't compile. Repair it in `main`: the number to add should be a 100
+//      that isn't `bill` itself, so that `bill` ends as 100 + 100 + 100.
+//
+// RULES
+//   - Leave `add_twice` as it is. The call still begins with `add_twice(&mut bill`.
+//
+// PRINTS
+//   Two lines: "In C: " with the number you worked out, and "In Rust: 300".
 
 const IN_C: i32 = __;
 

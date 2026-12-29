@@ -1,11 +1,21 @@
-// Practises: `thread::scope` to let threads borrow from the caller's stack, instead of `move` +
-// `Arc` + `'static`; joining scoped threads to collect their results.
-// Lesson: Smart Pointers & Concurrency → Scoped threads
+// GOAL
+//   Practise `thread::scope` to let threads borrow from the caller's stack, instead of `move` +
+//   `Arc` + `'static`; joining scoped threads to collect their results.
 //
-// TODO (1): `parallel_sum` doesn't compile: "borrowed data escapes outside of function" (a
-// `thread::spawn` closure must be `'static`, but it borrows `values`). Rewrite it with
-// `thread::scope`, keeping the borrow: no `Arc`, no copying the data.
-// TODO (2): fill in `parallel_max` the same way.
+// DO
+//   1. `parallel_sum` doesn't compile: "borrowed data escapes outside of function" (a
+//      `thread::spawn` closure must be `'static`, but it borrows `values`). Rewrite it with
+//      `thread::scope`, keeping the borrow: no `Arc`, no copying the data.
+//   2. Fill in `parallel_max` the same way.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   5050 Some(100)
+//   100
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::thread;
 

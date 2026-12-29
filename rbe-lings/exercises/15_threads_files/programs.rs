@@ -1,12 +1,28 @@
-use std::process::Command;
+// GOAL
+//   Read the arguments of a program, and start another program.
+//
+// DO
+//   1. Write `parse_args(args)`: it takes a `&[String]` (what comes after the program's name), and
+//      gives back a `Result<Action, String>`.
+//   2. ["add", "Tea", "350"] gives Action::Add with this name and these cents. ["list"] gives
+//      Action::List. Anything else is an error that begins with "usage: ", also if there are too
+//      many words or the cents aren't a number.
+//   3. Write `first_line(program, args)`: it takes a `&str` and a `&[&str]`, starts that program,
+//      and gives back the first line it prints, as an `Option<String>`. If it can't be started,
+//      ends with a failure, or prints nothing, that's None.
+//
+// RULES
+//   - Leave `Action`, `main` and the tests as they are.
+//
+// `rbe` starts this program without arguments, so it also prints your "usage: ..." line as an
+// error.
+//
+// PRINTS, when it's right
+//   true
+//
+// `rbe` also runs the tests at the bottom of this file.
 
-// TODO:
-// - `parse_args(args)`: reads what comes after the program's name.
-//   - ["add", "Tea", "350"] is Action::Add { name, cents }
-//   - ["list"] is Action::List
-//   - anything else is an error that begins with "usage: "
-// - `first_line(program, args)`: starts a program and gives back the first line it prints. None if
-//   it can't be started, fails, or prints nothing.
+use std::process::Command;
 
 #[derive(Debug, PartialEq)]
 enum Action {

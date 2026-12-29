@@ -1,7 +1,21 @@
-// An empty list of prices isn't a mistake in the program: a new shop has none.
+// GOAL
+//   Give back an `Option` instead of stopping the program. A new shop has no prices yet, and
+//   that's no mistake.
 //
-// TODO: `average` panics for an empty list. Change it so that it gives back an Option, and finish
-// `print_average`.
+// DO
+//   1. Change `average` so that it gives back an `Option<i32>`: None for an empty list, and
+//      otherwise Some with the average (whole cents, drop the rest).
+//   2. Finish `print_average`: print "average: " and the number, or "no prices, no average" if
+//      there is none.
+//
+// RULES
+//   - Leave `total` and `main` as they are.
+//   - Don't use `unwrap()`.
+//
+// PRINTS, when it's right
+//   average: 400
+//   no prices, no average
+//   total: 1200
 
 fn total(prices: &[i32]) -> i32 {
     let mut sum = 0;

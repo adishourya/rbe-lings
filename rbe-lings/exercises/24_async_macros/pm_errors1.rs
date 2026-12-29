@@ -1,7 +1,25 @@
-// Practises: reporting errors from a macro: `syn::Error::new_spanned` to point at the offending
-// tokens, `Error::combine` to report several at once, and `into_compile_error` to turn them
-// into `compile_error!` invocations instead of panicking.
-// Lesson: 24 · Async & Procedural Macros → Reporting errors from a macro
+// GOAL
+//   Practise reporting errors from a macro: `syn::Error::new_spanned` to point at the offending
+//   tokens, `Error::combine` to report several at once, and `into_compile_error` to turn them into
+//   `compile_error!` invocations instead of panicking.
+//
+// DO
+//   1. In `expand`, don't panic: return a `syn::Error` built with `Error::new_spanned`, using the
+//      messages above it. Span enum and union errors on the `enum` or `union` keyword token, and
+//      the unnamed-fields error on the fields.
+//   2. In the loop of `expand`, don't stop at the first bad attribute: gather them all into
+//      `errors` (`Error::combine`), and return them after the loop.
+//   3. Write the body of `derive_describe`: parse, expand, and turn any error into tokens with
+//      `into_compile_error`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   impl Describe for P { fn field_names () -> & 'static [& 'static str] { & ["x"] } }
+//   :: core :: compile_error ! { "Describe can't be derived for enums: use it on a struct" }
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use proc_macro2::TokenStream;
 use quote::quote;

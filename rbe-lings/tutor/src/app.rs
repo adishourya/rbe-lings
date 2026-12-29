@@ -1545,6 +1545,7 @@ fn colour_output(text: &str) -> Vec<Line<'static>> {
 
 #[cfg(test)]
 mod tests {
+    use super::save_tests::Copy;
     use super::*;
     use crate::course::Check;
     use ratatui::Terminal;
@@ -1561,6 +1562,13 @@ mod tests {
             std::env::temp_dir().join(format!("rbe-test-{name}-{}.toml", std::process::id()));
         let _ = std::fs::remove_file(&course.progress_file);
         App::new(course)
+    }
+
+    /// A copy of the course with the appendix put back. The copy lasts as long as the first value.
+    fn with_appendix(name: &str) -> (Copy, App) {
+        let copy = Copy::new(name);
+        let app = App::new(Course::load(&copy.root()).unwrap());
+        (copy, app)
     }
 
     fn press(app: &mut App, c: char) {
@@ -1613,11 +1621,12 @@ mod tests {
 
     #[test]
     fn contents_start_collapsed() {
-        let mut app = app("collapse");
+        let (_copy, mut app) = with_appendix("collapse");
         press(&mut app, 't');
         // The topics of the appendix share one line.
         let topics = (0..app.course.chapters.len()).filter(|&c| app.topic(c).is_some());
-        let chapters = app.course.chapters.len() - topics.count() + 1;
+        let topics = topics.count();
+        let chapters = app.course.chapters.len() - topics + topics.min(1);
         let here = app.course.steps[app.idx].chapter;
         let in_here = app.chapter_steps(here).count();
         assert_eq!(app.contents_items.len(), chapters + in_here);
@@ -1643,7 +1652,7 @@ mod tests {
 
     #[test]
     fn a_page_read_before_needs_no_scrolling() {
-        let mut app = app("reread");
+        let (_copy, mut app) = with_appendix("reread");
         let long = step_key(&app, "read:hello/print.md");
         app.enter(long);
         screen(&mut app);
@@ -1656,7 +1665,7 @@ mod tests {
 
     #[test]
     fn reading_ahead_is_allowed() {
-        let mut app = app("ahead");
+        let (_copy, mut app) = with_appendix("ahead");
         let lesson = step_key(&app, "lesson:22_unsafe_memory/06_myvec.md");
         open_from_contents(&mut app, lesson);
         assert_eq!(app.screen, Screen::Step);
@@ -1700,7 +1709,7 @@ mod tests {
 
     #[test]
     fn appendix_is_one_line_at_the_end() {
-        let mut app = app("appendix");
+        let (_copy, mut app) = with_appendix("appendix");
         app.screen = Screen::Step;
         press(&mut app, 't');
         press(&mut app, 'G');
@@ -1733,7 +1742,7 @@ mod tests {
 
     #[test]
     fn optional_chapter_does_not_gate() {
-        let mut app = app("optional");
+        let (_copy, mut app) = with_appendix("optional");
         assert!(app.course.steps.iter().any(|s| s.optional));
         // The exercises unlock one after the other.
         assert!(!app.locked(step_of(&app, "first_line")));
@@ -1775,7 +1784,7 @@ mod tests {
     #[test]
     fn exercise_must_pass_before_next() {
         let mut app = app("exercise");
-        let i = step_of(&app, "print1");
+        let i = step_of(&app, "first_display");
         app.enter(i);
         press(&mut app, 'n');
         assert_eq!(app.idx, i);
@@ -1790,7 +1799,7 @@ mod tests {
         // The learner may be working on this very file, so only check that the outcome and the
         // progress agree, not whether it passes.
         let mut app = app("submit");
-        let i = step_of(&app, "print1");
+        let i = step_of(&app, "first_display");
         app.enter(i);
         press(&mut app, 's');
         assert!(app.checking.is_some());
@@ -1808,18 +1817,18 @@ mod tests {
     #[test]
     fn solutions_pass_the_check() {
         let app = app("solution");
-        let StepKind::Task(ex) = &app.course.steps[step_of(&app, "print1")].kind else {
+        let StepKind::Task(ex) = &app.course.steps[step_of(&app, "first_display")].kind else {
             unreachable!()
         };
         let mut ex = ex.clone();
-        ex.name = "print1_sol".into();
+        ex.name = "first_display_sol".into();
         let result = check::check(&app.course.root, &ex);
         assert!(result.ok, "{}", result.output);
     }
 
     #[test]
     fn screens_render() {
-        let mut app = app("render");
+        let (_copy, mut app) = with_appendix("render");
         let read = screen(&mut app);
         assert!(read.contains("Rust by Example"), "{read}");
         println!("{read}\n");
@@ -1882,7 +1891,7 @@ mod tests {
 
     #[test]
     fn notes_wrap_the_book_page() {
-        let mut app = app("notes");
+        let (_copy, mut app) = with_appendix("notes");
         let enums = step_key(&app, "read:custom_types/enum.md");
         app.enter(enums);
         let text: Vec<String> = app.page.iter().map(|l| l.to_string()).collect();

@@ -1,12 +1,23 @@
-// Practises: desugaring an `async fn` into the state machine the compiler builds: an enum with
-// one variant per suspension point, holding the locals live across that `.await`.
-// Lesson: 24 · Async & Procedural Macros → What async/await desugars to
+// GOAL
+//   Practise desugaring an `async fn` into the state machine the compiler builds: an enum with one
+//   variant per suspension point, holding the locals live across that `.await`.
 //
-// TODO: implement `FetchSum::poll` so it behaves exactly like `fetch_sum`: same result, same
-// number of polls (a ready inner future moves on to the next state within the same poll; a
-// pending one returns `Pending`), and polling after `Done` panics with
-// "`async fn` resumed after completion", like the compiler's version.
-// Tip: `loop { match &mut *self { ... } }`, replacing `*self` with the next state.
+//   Tip: `loop { match &mut *self { ... } }`, replacing `*self` with the next state.
+//
+// DO
+//   1. Implement `FetchSum::poll` so it behaves exactly like `fetch_sum`: same result, same number
+//      of polls (a ready inner future moves on to the next state within the same poll; a pending
+//      one returns `Pending`), and polling after `Done` panics with "`async fn` resumed after
+//      completion", like the compiler's version.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   compiler: (5, 3)
+//   by hand:  (5, 3)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::pin::{Pin, pin};

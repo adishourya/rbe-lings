@@ -1,13 +1,29 @@
-// Practises: the logic of a derive macro: parse the input with `syn::DeriveInput`, walk the
-// struct's fields, and generate an `impl` with `quote!`, keeping the struct's generics.
-// Lesson: 24 · Async & Procedural Macros → Procedural macros with syn and quote
+// GOAL
+//   Practise the logic of a derive macro: parse the input with `syn::DeriveInput`, walk the
+//   struct's fields, and generate an `impl` with `quote!`, keeping the struct's generics.
 //
-// `derive_describe` is what would sit inside `#[proc_macro_derive(Describe)]`. For
-// `struct Point { x: f64, y: f64 }` it should generate
-//     impl Describe for Point {
-//         fn type_name() -> &'static str { "Point" }
-//         fn field_names() -> &'static [&'static str] { &["x", "y"] }
-//     }
+//   `derive_describe` is what would sit inside `#[proc_macro_derive(Describe)]`. For
+//   `struct Point { x: f64, y: f64 }` it should generate
+//       impl Describe for Point {
+//           fn type_name() -> &'static str { "Point" }
+//           fn field_names() -> &'static [&'static str] { &["x", "y"] }
+//       }
+//
+// DO
+//   1. In `derive_describe`, collect the field names as strings: the identifiers of named fields,
+//      "0", "1", ... for tuple fields, nothing for a unit struct. Panic on enums and unions.
+//   2. Then generate the impl. Keep the struct's generics (lifetimes, bounds, `where` clause): see
+//      `Generics::split_for_impl`. Interpolate the names with `#(...),*`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS
+//   Point ["_x", "_y"]
+//   Then, on one line, the code that `derive_describe` generates: an `impl Describe for Point` like
+//   the one written by hand in this file.
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use proc_macro2::TokenStream;
 use quote::quote;

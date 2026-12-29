@@ -1,3 +1,3 @@
-// TODO: a public struct with one private field, and the methods `new`, `set` and `celsius`.
+// Steps 1 to 4 in main.rs: the struct `Temperature` and its functions go here.
 
 const COLDEST: f64 = -273.15;

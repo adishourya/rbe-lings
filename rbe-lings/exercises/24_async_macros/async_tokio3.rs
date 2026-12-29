@@ -1,6 +1,22 @@
-// Practises: running futures concurrently inside one task with `tokio::join!`, racing them with
-// `tokio::select!`, and cancellation (the losing branch of a `select!` is dropped).
-// Lesson: 24 · Async & Procedural Macros → Tokio: join!, select!, channels and blocking
+// GOAL
+//   Practise running futures concurrently inside one task with `tokio::join!`, racing them with
+//   `tokio::select!`, and cancellation (the losing branch of a `select!` is dropped).
+//
+// DO
+//   1. `ping_pong` deadlocks: `a` waits forever for an answer that `b` never gets to send. Change
+//      its last line, so that both futures run concurrently, without spawning.
+//   2. Write the body of `with_timeout`: race `fut` against `sleep(limit)` with `tokio::select!`.
+//      Return `Some(output)` if `fut` is first, and `None` if the time is up.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   (12, 100)
+//   Some(5)
+//   None
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::time::Duration;

@@ -1,4 +1,4 @@
-// TODO: `print_line` lives in money.rs. Tell this file where to find it.
+// Step 2 in main.rs: `print_line` is in money.rs. Tell this file where to find it.
 
 pub fn print_menu() {
     let tea = 350;

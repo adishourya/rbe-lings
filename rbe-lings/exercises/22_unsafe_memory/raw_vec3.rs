@@ -1,12 +1,23 @@
-// Practises: `Deref<Target = [T]>` over a raw buffer with `slice::from_raw_parts(_mut)` (so
-// every slice method works on `MyVec`), and `insert`/`remove` with the overlapping `ptr::copy`.
-// Lesson: Unsafe & Raw Memory → MyVec as a slice: Deref, insert, remove, IntoIter
+// GOAL
+//   Practise `Deref<Target = [T]>` over a raw buffer with `slice::from_raw_parts(_mut)` (so every
+//   slice method works on `MyVec`), and `insert`/`remove` with the overlapping `ptr::copy`.
 //
-// `MyVec` so far, with `len()` removed: it now comes from the slice, through `Deref`.
+//   `MyVec` so far, with `len()` removed: it now comes from the slice, through `Deref`.
 //
-// TODO (1): implement `Deref` and `DerefMut` to `[T]`.
-// TODO (2): fill in `insert` and `remove`. Bounds checks are part of the job: the tests expect
-// panics whose messages contain "out of bounds".
+// DO
+//   1. Implement `Deref` and `DerefMut` to `[T]`.
+//   2. Fill in `insert` and `remove`. Bounds checks are part of the job: the tests expect panics
+//      whose messages contain "out of bounds".
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   [5, 8, 100] removed 3, len 3, max Some(100)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::alloc::{self, Layout};
 use std::marker::PhantomData;

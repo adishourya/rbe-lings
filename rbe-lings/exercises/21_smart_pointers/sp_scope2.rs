@@ -1,11 +1,22 @@
-// Practises: giving each scoped thread its own disjoint `&mut` part of a buffer with
-// `chunks_mut`, so threads write in place with no lock at all.
-// Lesson: Smart Pointers & Concurrency → Scoped threads
+// GOAL
+//   Practise giving each scoped thread its own disjoint `&mut` part of a buffer with `chunks_mut`,
+//   so threads write in place with no lock at all.
 //
-// An image is stored row by row in one `Vec<u8>` (`width` bytes per row).
+//   An image is stored row by row in one `Vec<u8>` (`width` bytes per row).
 //
-// TODO: fill in `brighten_rows`: add `amounts[r]` to every pixel of row `r` (saturating at 255),
-// in place, using scoped threads. Give each thread a block of `rows_per_thread` whole rows.
+// DO
+//   1. Fill in `brighten_rows`: add `amounts[r]` to every pixel of row `r` (saturating at 255), in
+//      place, using scoped threads. Give each thread a block of `rows_per_thread` whole rows.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [10, 10, 10, 10]
+//   [110, 110, 110, 110]
+//   [255, 255, 255, 255]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::thread;
 

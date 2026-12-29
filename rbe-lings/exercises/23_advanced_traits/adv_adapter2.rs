@@ -1,19 +1,31 @@
-// Practises: an adapter that stores a closure (`struct TakeUntil<I, P>` with `P: FnMut`), the
-// `FusedIterator` marker, and an extension trait carrying more than one adapter.
-// Lesson: 23 · Advanced Traits & Types → Writing your own iterator adapter
+// GOAL
+//   Practise an adapter that stores a closure (`struct TakeUntil<I, P>` with `P: FnMut`), the
+//   `FusedIterator` marker, and an extension trait carrying more than one adapter.
 //
-// `take_until(pred)` is like `take_while`, but *inclusive*: it yields items up to and
-// including the first one for which `pred` is true, then stops for good.
-// `[1, 3, 4, 5].take_until(is_even)` yields 1, 3, 4.
+//   `take_until(pred)` is like `take_while`, but *inclusive*: it yields items up to and including
+//   the first one for which `pred` is true, then stops for good.
+//   On the items 1, 3, 4, 5, `take_until(is_even)` yields 1, 3, 4.
 //
-// `chunked(n)` groups items into `Vec`s of n (the last one may be shorter).
+//   `chunked(n)` groups items into `Vec`s of n (the last one may be shorter).
 //
-// TODO (1): write `TakeUntil::next`. After the matching item, never touch `inner` again
-//           (that's what makes it fused).
-// TODO (2): write `Chunked::next` and `Chunked::size_hint` (exact when the inner hint is).
-// TODO (3): add `take_until` and `chunked` to `IterExt`. `chunked(0)` should panic with a
-//           message containing "chunk size".
-// TODO (4): mark `TakeUntil` as a `FusedIterator` (it's an empty impl, with bounds).
+// DO
+//   1. Write `TakeUntil::next`. After the matching item, never touch `inner` again (that's what
+//      makes it fused).
+//   2. Write `Chunked::next` and `Chunked::size_hint` (exact when the inner hint is).
+//   3. Add `take_until` and `chunked` to `IterExt`. `chunked(0)` should panic with a message
+//      containing "chunk size".
+//   4. Mark `TakeUntil` as a `FusedIterator` (it's an empty impl, with bounds).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   ["parse", "until", "the", "STOP"]
+//   [1, 2, 3]
+//   [4, 5, 6]
+//   [7]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::iter::FusedIterator;
 

@@ -1,13 +1,25 @@
-// Practises: an owning iterator over a raw buffer: taking the buffer out of a vector without
-// running its `Drop` (`ManuallyDrop`), moving elements out from both ends, and a `Drop` that
-// cleans up exactly the elements nobody took.
-// Lesson: Unsafe & Raw Memory → MyVec as a slice: Deref, insert, remove, IntoIter
+// GOAL
+//   Practise an owning iterator over a raw buffer: taking the buffer out of a vector without
+//   running its `Drop` (`ManuallyDrop`), moving elements out from both ends, and a `Drop` that
+//   cleans up exactly the elements nobody took.
 //
-// `IntoIter<T>` owns the consumed vector's buffer. Its invariant is written above the struct.
+//   `IntoIter<T>` owns the consumed vector's buffer. Its invariant is written above the struct.
 //
-// TODO (1): fill in `into_iter`. `MyVec`'s own `Drop` must NOT run (why not?).
-// TODO (2): fill in `next` and `next_back`.
-// TODO (3): fill in `Drop for IntoIter`: drop slots `start..end`, then free the buffer.
+// DO
+//   1. Fill in `into_iter`. `MyVec`'s own `Drop` must NOT run (why not?).
+//   2. Fill in `next` and `next_back`.
+//   3. Fill in `Drop for IntoIter`: drop slots `start..end`, then free the buffer.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   Some("x") Some("z")
+//   y
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::alloc::{self, Layout};
 use std::marker::PhantomData;

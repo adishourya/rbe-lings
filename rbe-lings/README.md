@@ -14,14 +14,15 @@ has an order of its own, in which **nothing is used before it's taught**.
 - **Chapters 17 to 20** go deeper: smart pointers, raw memory, advanced traits, async and procedural macros.
 - **The capstones**: an allocator, a tensor library, autograd, multi-threaded code and GPU kernels. It all
   runs on any computer; only an optional last chapter needs an NVIDIA GPU.
-- **The appendix**: all pages of RBE by topic, with our notes and an exercise after most of them. They're
-  optional, always open, and don't count towards the course.
+- **Set aside**: the pages of RBE by topic, with our notes and exercises, are in `appendix/`. They aren't part of
+  the course at the moment; [appendix/README.md](appendix/README.md) says how to put them back.
 
-After a change to chapters 1 to 16:
+After a change to the chapters:
 
 ```sh
 rbe verify                                      # every page and exercise is in course.toml, once
 python3 tools/check_order.py                    # nothing is used before it's taught
+python3 tools/check_headers.py                  # every header says what's wanted, and what the program prints
 python3 tools/check_pages.py                    # the Rust examples work, and the C ones go wrong (needs gcc)
 cd tutor && cargo test -- --ignored every_exercise   # every start fails, every solution passes
 ```
@@ -62,7 +63,7 @@ rough time estimate, and the header shows the time left in this step, this chapt
 Estimates come from the size of each page (about 180 words or 6 lines of code a minute) and each
 exercise; they're guides, not targets.
 
-Reading is open: from the contents you can open any book page or lesson, in any chapter, to read
+Reading is open: from the contents you can open any lesson, in any chapter, to read
 ahead. Exercises and milestones unlock in order, as you pass the ones before them; `n` from a
 page you're reading ahead skips over locked ones. When a page you've read changes in an
 update, it's marked NEW and unread again; nothing locks because of it.
@@ -120,9 +121,8 @@ Exercises solved before `rbe` kept stats say so, and have no time or stars until
 | I · Rust from the start | 1 values and printing · 2 functions, choices, loops · 3 several files · 4 ownership · 5 structs and methods · 6 enums, `match`, `Option` · 7 lists, text, maps · 8 errors · 9 tests, libraries, crates · 10 traits · 11 generics · 12 lifetimes · 13 closures and iterators · 14 `Box`, `dyn`, `Rc`, error types · 15 threads, files, programs · 16 macros, `unsafe`, C, async |
 | II · Going deeper | 17 smart pointers & concurrency · 18 unsafe & raw memory · 19 advanced traits & types · 20 async & proc macros |
 | III · Capstones (`capstone/`) | 21 `alloc` (arena and free-list allocators, `GlobalAlloc`) → 22 `tensor` (strided tensors on that allocator) → 23 `autograd` → 24 `parallel` (CPU threads, std only) → 25 `wgpu` (GPU kernels for any GPU, or none) → 26 `gpu` (optional: the same in CUDA) |
-| Appendix (optional) | Rust for Python programmers, then the 197 pages of RBE (77 with our notes) |
 
-All of it is written: 186 pages of our own, 197 of RBE, 358 exercises and 30 capstone milestones.
+All of it is written: 173 pages, 185 exercises and 30 capstone milestones.
 
 ## Hardware
 
@@ -135,13 +135,13 @@ All of it is written: 186 pages of our own, 197 of RBE, 358 exercises and 30 cap
 ## Layout
 
 ```
-course.toml         the course: every book page and lesson in order, each exercise or milestone
+course.toml         the course: every lesson in order, each exercise or milestone
                     after the page it practises
 info.toml           exercise metadata and hints (rustlings format)
 lessons/N_topic     our own pages (markdown). 1_values to 16_macros_unsafe are chapters 1 to 16;
                     21_... to 30_... belong to chapters 17 to 26
-notes/              our notes on book pages, same paths as in the book's src/
-exercises/N_topic   what the learner edits. 00_hello to 20_meta go with the pages of RBE
+appendix/           the pages of RBE with our notes and exercises, set aside: not part of the course
+exercises/N_topic   what the learner edits
 solutions/N_topic   reference solutions, same file names
 checks/N_topic      tests for exercises that come before tests are taught
 Cargo.toml          bin list, generated: don't edit by hand (its [dependencies] are kept)
@@ -162,11 +162,11 @@ then fold them in with `python3 tools/merge_fragments.py fragments/<dir>.toml` a
 
 For a single exercise:
 
-1. Write `exercises/<dir>/<name>.rs`: a header comment saying what it practises and which RBE
-   section it follows, at least one `// TODO` comment, and `#[cfg(test)]` tests unless it's a
-   `test = false` exercise.
+1. Write `exercises/<dir>/<name>.rs`: a header that says what's wanted, with GOAL, DO, RULES and PRINTS
+   (`python3 tools/check_headers.py --run` checks it), at least one `// TODO` comment, and
+   `#[cfg(test)]` tests unless it's a `test = false` exercise.
 2. Write `solutions/<dir>/<name>.rs`, formatted with `rustfmt --edition 2024`.
-3. Add an `[[exercises]]` entry to `info.toml` with a hint that ends in the RBE link, and a
+3. Add an `[[exercises]]` entry to `info.toml` with a hint, and a
    `{ exercise = "<name>" }` step in `course.toml` right after the page it practises.
 4. Run `rbe verify` (every book page and exercise appears exactly once in `course.toml`), then
    `rustlings dev update` (regenerates `Cargo.toml`) and `rustlings dev check`. It checks
@@ -175,8 +175,8 @@ For a single exercise:
 
 ## Adding notes to a book page
 
-Write `notes/<page>.md`, with the same path as the page in `../src`. Whatever comes before the line
-`<!-- page -->` is shown above the book page, and the rest below it. Above: the idea in a few
+This is for the pages of RBE, once the appendix is back in the course. Write `notes/<page>.md`, with the
+same path as the page in `../src`. Whatever comes before the line `<!-- page -->` is shown above the book page, and the rest below it. Above: the idea in a few
 sentences, without Rust the reader doesn't know yet. Below: when to use it, how C does it (and Python
 where that helps), and why Rust differs. The book's own files stay as they are. `rbe verify` checks
 that every note belongs to a page.

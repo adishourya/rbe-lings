@@ -1,13 +1,24 @@
-// Practises: spotting a reference cycle, proving it leaks (a `Drop` impl that never runs), and
-// breaking it with `Weak`.
-// Lesson: Smart Pointers & Concurrency → Rc, Weak, and reference cycles
+// GOAL
+//   Practise spotting a reference cycle, proving it leaks (a `Drop` impl that never runs), and
+//   breaking it with `Weak`.
 //
-// A `Person` owns their pets; each `Pet` remembers its owner. Every value counts its own drop in
-// a shared counter. The tests show that nothing is ever dropped: owner -> pet -> owner is a cycle.
+//   A `Person` owns their pets; each `Pet` remembers its owner. Every value counts its own drop in
+//   a shared counter. The tests show that nothing is ever dropped: owner -> pet -> owner is a
+//   cycle.
 //
-// TODO (1): break the cycle. Decide which direction owns, and make the other one a `Weak`.
-// Update `adopt` and `owner_name` to match.
-// TODO (2): predict the counts in the test `counts_while_alive` (replace the 0s).
+// DO
+//   1. Break the cycle. Decide which direction owns, and make the other one a `Weak`. Update
+//      `adopt` and `owner_name` to match.
+//   2. Predict the counts in the test `counts_while_alive` (replace the 0s).
+//
+// RULES
+//   - Leave `main` as it is. In the tests, change only what the steps say.
+//
+// PRINTS, when it's right
+//   Rex belongs to Some("Alice")
+//   dropped: 2
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;

@@ -1,3 +1,18 @@
+// GOAL
+//   Say how your own types look when they're printed with `{}`.
+//
+// DO
+//   1. Implement `Display` for `Time`: hours and minutes with two digits each, like "09:05".
+//   2. Implement `Display` for `Size`: "small" or "large".
+//
+// RULES
+//   - Leave the types, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   09:05 small
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::fmt;
 
 struct Time {
@@ -9,10 +24,6 @@ enum Size {
     Small,
     Large,
 }
-
-// TODO: implement Display for both.
-// - Time looks like "09:05"
-// - Size looks like "small" or "large"
 
 fn main() {
     println!(

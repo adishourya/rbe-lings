@@ -1,8 +1,26 @@
-// Practises: a small single-threaded task executor: tasks are `Arc`s that implement `Wake` by
-// sending themselves back onto a channel, the run queue.
-// Lesson: 24 · Async & Procedural Macros → A tiny task executor
+// GOAL
+//   Practise a small single-threaded task executor: tasks are `Arc`s that implement `Wake` by
+//   sending themselves back onto a channel, the run queue.
 //
-// Fill in the three TODOs below; the structs and `new_executor` are done.
+//   Fill in the three TODOs below; the structs and `new_executor` are done.
+//
+// DO
+//   1. In `wake`, put this task back on the run queue.
+//   2. In `spawn`, wrap the future in a new `Task` and queue it.
+//   3. In `run`, receive tasks until `recv` fails. For each, take its future out of the slot (skip
+//      it if it is `None`), poll it once with a waker made from the task, and put it back if it is
+//      still pending. Return how many polls there were.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   task 0 done
+//   task 1 done
+//   task 2 done
+//   6 polls
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::pin::Pin;

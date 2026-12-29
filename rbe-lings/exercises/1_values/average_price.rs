@@ -1,5 +1,15 @@
-// TODO: this doesn't compile, because it mixes whole numbers and decimals. Convert with `as`, and
-// don't change the first two lines. It should print "Average: 3.5 euro".
+// GOAL
+//   Calculate the average price of a cup, in euros, from an amount in cents.
+//
+// DO
+//   1. Repair only the line `let average: f64 = ...`. It mixes whole numbers and decimals, so
+//      convert `total_cents` and `cups` with `as`.
+//
+// RULES
+//   - Leave the other lines as they are.
+//
+// PRINTS, when it's right
+//   Average: 3.5 euro
 
 fn main() {
     let total_cents = 1050;

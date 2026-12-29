@@ -1,9 +1,26 @@
-// Practises: generating code with `quote!`: interpolating with `#var`, building identifiers
-// with `format_ident!`, parsing a type with `syn::parse_str`, and repetition with `#(...),*`.
-// Lesson: 24 · Async & Procedural Macros → Procedural macros with syn and quote
+// GOAL
+//   Practise generating code with `quote!`: interpolating with `#var`, building identifiers with
+//   `format_ident!`, parsing a type with `syn::parse_str`, and repetition with `#(...),*`.
 //
-// These are plain functions returning `proc_macro2::TokenStream`: the building blocks of a
-// procedural macro, testable without a proc-macro crate. The tests compare token streams.
+//   These are plain functions returning `proc_macro2::TokenStream`: the building blocks of a
+//   procedural macro, testable without a proc-macro crate. The tests compare token streams.
+//
+// DO
+//   1. Write the body of `getter`: build the identifiers with `format_ident!`, parse `ty` into a
+//      `syn::Type` with `syn::parse_str`, and `quote!` the function
+//      `pub fn get_<field>(&self) -> &<ty> { &self.<field> }`.
+//   2. Write the body of `simple_enum`: generate the enum and its impl, exactly like the expected
+//      output in the `enums` test. Use `#(...),*` repetition for the variants, and watch how the
+//      array length is printed.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS
+//   The code that `getter` generates, on one line, and then the code of `simple_enum`. The tests
+//   show what it should be.
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use proc_macro2::{Literal, TokenStream};
 use quote::{format_ident, quote};

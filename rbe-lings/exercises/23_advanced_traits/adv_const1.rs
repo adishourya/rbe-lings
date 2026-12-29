@@ -1,12 +1,21 @@
-// Practises: const generics on a type: `Matrix<R, C>` whose shape is part of its type, so a
-// product only type-checks when the inner dimensions agree.
-// Lesson: 23 · Advanced Traits & Types → Const generics
+// GOAL
+//   Practise const generics on a type: `Matrix<R, C>` whose shape is part of its type, so a
+//   product only type-checks when the inner dimensions agree.
 //
-// TODO (1): `identity` returns the N × N identity matrix (1 on the diagonal, 0 elsewhere).
-// TODO (2): `mul` multiplies an R × K matrix by a K × C one. Entry (i, j) of the result is
-//           the sum over k of self[i][k] * other[k][j].
-// TODO (3): `main` has a product whose shapes don't match. Fix it by transposing one side
-//           (don't change the matrices themselves).
+// DO
+//   1. `identity` returns the N × N identity matrix (1 on the diagonal, 0 elsewhere).
+//   2. `mul` multiplies an R × K matrix by a K × C one. Entry (i, j) of the result is the sum over
+//      k of self[i][k] * other[k][j].
+//   3. `main` has a product whose shapes don't match. Fix it by transposing one side (don't change
+//      the matrices themselves).
+//
+// RULES
+//   - Leave the tests as they are. In `main`, change only what the steps say.
+//
+// PRINTS, when it's right
+//   [[50, 68], [122, 167]]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 struct Matrix<const R: usize, const C: usize> {

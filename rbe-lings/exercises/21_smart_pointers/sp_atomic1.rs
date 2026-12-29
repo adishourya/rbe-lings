@@ -1,13 +1,22 @@
-// Practises: atomic read-modify-write operations (`fetch_add`, `fetch_max`), a
-// `compare_exchange` retry loop, and `Relaxed` ordering for values nobody synchronises on.
-// Lesson: Smart Pointers & Concurrency → Atomics and memory ordering
+// GOAL
+//   Practise atomic read-modify-write operations (`fetch_add`, `fetch_max`), a `compare_exchange`
+//   retry loop, and `Relaxed` ordering for values nobody synchronises on.
 //
-// `Stats` is shared by many threads through `&Stats` (no lock).
+//   `Stats` is shared by many threads through `&Stats` (no lock).
 //
-// TODO (1): fill in `next_id`: unique ids 0, 1, 2, ... even when called from many threads.
-// TODO (2): fill in `record`: count the request and keep the largest latency seen.
-// TODO (3): fill in `saturating_add`: add to `budget` but never go above `limit`, using a
-// `compare_exchange` loop (`fetch_add` can't do this: it would overshoot first).
+// DO
+//   1. Fill in `next_id`: unique ids 0, 1, 2, ... even when called from many threads.
+//   2. Fill in `record`: count the request and keep the largest latency seen.
+//   3. Fill in `saturating_add`: add to `budget` but never go above `limit`, using a
+//      `compare_exchange` loop (`fetch_add` can't do this: it would overshoot first).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   ids=4 requests=4 max=30
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread;

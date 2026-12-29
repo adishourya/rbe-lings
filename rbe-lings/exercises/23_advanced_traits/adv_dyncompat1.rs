@@ -1,18 +1,30 @@
-// Practises: the dyn compatibility rules (no generic methods, no `Self` by value, no
-// receiver-less functions in the vtable) and the two fixes: `where Self: Sized`, and replacing
-// a generic parameter with `&mut dyn ...`.
-// Lesson: 23 · Advanced Traits & Types → Dyn compatibility
+// GOAL
+//   Practise the dyn compatibility rules (no generic methods, no `Self` by value, no receiver-less
+//   functions in the vtable) and the two fixes: `where Self: Sized`, and replacing a generic
+//   parameter with `&mut dyn ...`.
 //
-// A tiny widget tree. `main` and the tests keep widgets in a `Vec<Box<dyn Widget>>`, and that
-// fails with E0038: "the trait `Widget` is not dyn compatible". Read the "...because" notes.
+//   A tiny widget tree. `main` and the tests keep widgets in a `Vec<Box<dyn Widget>>`, and that
+//   fails with E0038: "the trait `Widget` is not dyn compatible". Read the "...because" notes.
 //
-// TODO (1): `named` has no receiver and returns `Self`. Keep it in the trait, but exclude it
-//           from the vtable.
-// TODO (2): `with_label` returns `Self` by value: same fix.
-// TODO (3): `walk` is generic over `F`, and the tests DO call it through `dyn Widget`, so
-//           excluding it is not an option. Change its parameter to a `&mut dyn FnMut(...)` (in
-//           the trait and in both impls; the bodies barely change), then fix the call sites.
-// Don't change the tests.
+// DO
+//   1. `named` has no receiver and returns `Self`. Keep it in the trait, but exclude it from the
+//      vtable.
+//   2. `with_label` returns `Self` by value: same fix.
+//   3. `walk` is generic over `F`, and the tests DO call it through `dyn Widget`, so excluding it
+//      is not an option. Change its parameter to a `&mut dyn FnMut(...)` (in the trait and in both
+//      impls; the bodies barely change), then fix the call sites.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   window
+//     toolbar
+//       save
+//       quit
+//     ok
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 trait Widget {
     fn named(label: &str) -> Self;

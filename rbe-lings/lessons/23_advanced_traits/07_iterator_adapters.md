@@ -1,6 +1,6 @@
 # Writing your own iterator adapter
 
-RBE showed how to implement `Iterator` for a type of your own. `map`, `filter`, `zip` and
+Chapter 13 showed how to implement `Iterator` for a type of your own. `map`, `filter`, `zip` and
 friends are a different kind of iterator: **adapters**, which wrap *another* iterator and
 transform what it yields. std has a few dozen; the `itertools` crate adds a hundred more. This
 lesson shows how they are built, so you can write the one you need.

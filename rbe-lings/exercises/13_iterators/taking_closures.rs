@@ -1,9 +1,26 @@
-// TODO:
-// - `keep(list, wanted)`: your own `filter`: the numbers for which the closure says true.
-// - `first_working(tries, action)`: calls `action(1)`, `action(2)`, ... up to `tries`, until one
-//   gives Some. Gives back that value.
-// - `counter(step)`: gives back a closure. Each call gives the next number: with step 5 it's 5,
-//   10, 15... (That one changes something it holds. Which of the three traits is it?)
+// GOAL
+//   Write functions that take a closure, and one that gives one back.
+//
+// DO
+//   1. Write `keep(list, wanted)`: it takes a `&[i32]` and a closure, and gives back a `Vec<i32>`
+//      with the numbers for which the closure says true. The closure gets the number itself, an
+//      i32.
+//   2. Write `first_working(tries, action)`: it calls `action(1)`, `action(2)` and so on, up to
+//      and including `action(tries)`. As soon as one gives a Some, it stops and gives back that
+//      Some. If none does, it gives back None. The value can be of any type, and the closure may
+//      change something.
+//   3. Write `counter(step)`: it gives back a closure. The first call gives `step`, the second
+//      twice that, and so on: 5, 10, 15 for step 5.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [2, 4]
+//   Some(4)
+//   5 10 15
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 fn main() {
     println!("{:?}", keep(&[1, 2, 3, 4], |n| n % 2 == 0));

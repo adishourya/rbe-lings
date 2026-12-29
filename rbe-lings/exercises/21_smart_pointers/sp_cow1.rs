@@ -1,11 +1,22 @@
-// Practises: returning `Cow<str>` to allocate only when the output differs from the input, and
-// `Cow<'static, str>` to mix string literals with formatted strings.
-// Lesson: Smart Pointers & Concurrency → Cow: borrow when you can, own when you must
+// GOAL
+//   Practise returning `Cow<str>` to allocate only when the output differs from the input, and
+//   `Cow<'static, str>` to mix string literals with formatted strings.
 //
-// TODO (1): fill in `escape_html`: replace `&`, `<` and `>` with `&amp;`, `&lt;` and `&gt;`.
-// If there is nothing to escape, return the input itself (no allocation).
-// TODO (2): fill in `status_text`: known codes give a string literal (borrowed), anything else
-// a formatted `"status {code}"` (owned).
+// DO
+//   1. Fill in `escape_html`: replace `&`, `<` and `>` with `&amp;`, `&lt;` and `&gt;`. If there
+//      is nothing to escape, return the input itself (no allocation).
+//   2. Fill in `status_text`: known codes give a string literal (borrowed), anything else a
+//      formatted `"status {code}"` (owned).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   plain text
+//   a &lt; b &amp;&amp; c
+//   Not Found / status 418
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::borrow::Cow;
 

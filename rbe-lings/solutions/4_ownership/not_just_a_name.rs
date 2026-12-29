@@ -13,6 +13,12 @@ fn main() {
 
     let b = a;
     println!("{b}");
-    println!("The same variable: {}", variable == variable_at(&b));
-    println!("The same letters: {}", letters == letters_at(&b));
+    println!(
+        "a and b live in the same place: {}",
+        variable == variable_at(&b)
+    );
+    println!(
+        "Their letters are in the same place: {}",
+        letters == letters_at(&b)
+    );
 }

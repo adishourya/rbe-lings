@@ -1,9 +1,25 @@
-// `discount` has two mistakes, both at an edge. The rules are:
-// - from 5000 cents: 5 percent off. From 10000 cents: 10 percent off.
-// - it's never more than 2000 cents.
+// GOAL
+//   Find two mistakes with tests of your own, and correct them.
 //
-// TODO: add tests below that fail, until you've found both mistakes. Then correct the function.
-// Have at least three tests in the end.
+// DO
+//   1. Add at least two tests at the bottom, for the amounts where one of the rules below begins
+//      or ends, until you have found both mistakes. Each mistake should make a test fail.
+//   2. Then correct `discount`, so that all tests pass.
+//
+// RULES
+//   - Have at least three tests in the end, and use `assert_eq!`.
+//   - Leave `main` as it is.
+//
+// What `discount(cents)` should give back:
+//     below 5000 cents         nothing off
+//     from 5000 cents on       5 percent off
+//     from 10000 cents on      10 percent off
+//     but never more than      2000 cents off
+//
+// PRINTS, when it's right
+//   0 250 1200
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 /// How much is taken off.
 fn discount(cents: i32) -> i32 {

@@ -1,10 +1,23 @@
-// TODO: write three functions below. `main` shows how they're used.
+// GOAL
+//   Write three functions from a description.
 //
-// - `minutes(hours, minutes)`: the whole time in minutes. minutes(2, 15) is 135.
-// - `celsius(fahrenheit)`: from f64 to f64. Subtract 32, then multiply by 5 and divide by 9.
-// - `change(paid, price)`: what the customer gets back, in cents.
+// DO
+//   1. `minutes(hours, minutes)` takes two i32 and gives back the whole time in minutes, as an
+//      i32. minutes(2, 15) is 135.
+//   2. `celsius(fahrenheit)` takes an f64 and gives back an f64: subtract 32, then multiply by 5
+//      and divide by 9.
+//   3. `change(paid, price)` takes two amounts in cents (i32) and gives back what the customer
+//      gets back, in cents (i32).
 //
-// Whole numbers are i32 here.
+// RULES
+//   - Leave `main` as it is. It shows how the functions are called.
+//
+// PRINTS, when it's right
+//   135 minutes
+//   20.0 degrees
+//   750 cents back
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn main() {
     println!("{} minutes", minutes(2, 15));

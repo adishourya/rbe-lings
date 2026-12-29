@@ -1,10 +1,18 @@
-// TODO: make it compile without `clone`. Every `println!` stays, and the output should be:
+// GOAL
+//   Sort out loans that get in each other's way.
 //
-//     First: tea
-//     Now: tea, cake, jam
-//     Length: 14
+// DO
+//   1. Make the program compile. You may move lines, and remove loans that aren't needed.
 //
-// You may change the order of the lines, and leave out loans that aren't needed.
+// RULES
+//   - Keep the three `println!` lines and both `push_str` calls. You may move them, and call
+//     `push_str` on another name.
+//   - Don't use `clone`.
+//
+// PRINTS, when it's right
+//   First: tea
+//   Now: tea, cake, jam
+//   Length: 14
 
 fn main() {
     let mut order = String::from("tea");

@@ -1,16 +1,26 @@
-// Practises: working around a trait that can't be `dyn` (`Clone`, because `clone` returns
-// `Self`) with a dyn-compatible `clone_box` method, a blanket impl that writes it once for
-// every `Clone` type, and `impl Clone for Box<dyn Shape>`.
-// Lesson: 23 · Advanced Traits & Types → Dyn compatibility
+// GOAL
+//   Practise working around a trait that can't be `dyn` (`Clone`, because `clone` returns `Self`)
+//   with a dyn-compatible `clone_box` method, a blanket impl that writes it once for every `Clone`
+//   type, and `impl Clone for Box<dyn Shape>`.
 //
-// A drawing is a `Vec<Box<dyn Shape>>`. `duplicate` wants to `.clone()` it, which needs
-// `Box<dyn Shape>: Clone`, and `trait Shape: Clone` is not allowed (try it: E0038).
+//   A drawing is a `Vec<Box<dyn Shape>>`. `duplicate` wants to `.clone()` it, which needs
+//   `Box<dyn Shape>: Clone`, and `trait Shape: Clone` is not allowed (try it: E0038).
 //
-// TODO (1): give `ShapeClone` a blanket impl for every `T: Shape + Clone + 'static`, so no
-//           shape has to write `clone_box` by hand.
-// TODO (2): implement `Clone` for `Box<dyn Shape>` using `clone_box`.
-// TODO (3): `duplicate` returns a copy of the drawing with every shape moved by (dx, dy). The
-//           original must be unchanged.
+// DO
+//   1. Give `ShapeClone` a blanket impl for every `T: Shape + Clone + 'static`, so no shape has to
+//      write `clone_box` by hand.
+//   2. Implement `Clone` for `Box<dyn Shape>` using `clone_box`.
+//   3. `duplicate` returns a copy of the drawing with every shape moved by (dx, dy). The original
+//      must be unchanged.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [Point { x: 1, y: 1 }, Polyline { points: [Point { x: 0, y: 0 }, Point { x: 5, y: 2 }] }]
+//   [Point { x: 11, y: 1 }, Polyline { points: [Point { x: 10, y: 0 }, Point { x: 15, y: 2 }] }]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::fmt::Debug;
 

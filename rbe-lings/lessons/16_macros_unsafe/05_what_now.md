@@ -10,9 +10,8 @@ practice, and looking things up.
   runner, and macros that work like `derive`. Take what interests you.
 - **The capstones** after that: larger projects in steps. A memory allocator, tensors, automatic
   derivatives, and parallel programs for any processor and any graphics card.
-- **The appendix**, at the very end: the pages of Rust by Example, by topic. They're for when you
-  need something once, such as formatting numbers in hexadecimal. Nothing there is locked, and
-  nothing has to be done.
+- **To look things up**: [Rust by Example](https://doc.rust-lang.org/rust-by-example/) has short examples by
+  topic, for when you need something once, such as formatting numbers in hexadecimal.
 
 **Or build something of your own.** It's the best way to learn from here on. Ideas that fit in a
 weekend:

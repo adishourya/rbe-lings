@@ -13,12 +13,12 @@ fn main() {
     let mut order = String::with_capacity(12);
     order.push_str("Tea");
 
-    println!("Cake fits: {}", fits(&order, &cake));
-    println!("Letters stayed: {}", add(&mut order, &cake));
-    println!("Room: {}", order.capacity());
+    println!("There is room for the cake: {}", fits(&order, &cake));
+    println!("The letters stayed in place: {}", add(&mut order, &cake));
+    println!("Room for letters in all: {}", order.capacity());
 
-    println!("Jam fits: {}", fits(&order, &jam));
+    println!("There is room for the jam: {}", fits(&order, &jam));
     add(&mut order, &jam); // whether they stay now depends on what's behind them
-    println!("More room than before: {}", order.capacity() > 12);
+    println!("There is more room than before: {}", order.capacity() > 12);
     println!("{order}");
 }

@@ -1,4 +1,1 @@
-// TODO:
-// - `add` puts a line at the end of the text, and adds the cents to the total. The line has the
-//   date, a space, the name 6 wide on the left, and the amount 8 wide on the right.
-// - `is_december(date)`
+// Steps 3 and 4 in main.rs: `add` and `is_december` go here.

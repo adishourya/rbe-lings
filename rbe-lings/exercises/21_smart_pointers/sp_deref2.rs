@@ -1,14 +1,24 @@
-// Practises: `DerefMut` (assigning and calling `&mut self` methods through a smart pointer), and
-// using it as a hook: the pointer notices every mutable access.
-// Lesson: Smart Pointers & Concurrency → Deref, DerefMut and your own smart pointer
+// GOAL
+//   Practise `DerefMut` (assigning and calling `&mut self` methods through a smart pointer), and
+//   using it as a hook: the pointer notices every mutable access.
 //
-// `Tracked<T>` wraps a value and remembers whether anyone has had mutable access to it, like a
-// "dirty" flag that tells an editor whether to save.
+//   `Tracked<T>` wraps a value and remembers whether anyone has had mutable access to it, like a
+//   "dirty" flag that tells an editor whether to save.
 //
-// TODO (1): `bump_retries` and `rename` don't compile: "cannot assign to data in dereference of
-// `Tracked<Config>`". Implement `DerefMut` for `Tracked<T>` so that it sets `dirty`.
-// TODO (2): `Tracked::is_dirty` and `Tracked::mark_clean` are associated functions, not methods
-// (`Tracked::is_dirty(&t)`, like `Rc::strong_count`). Fill them in.
+// DO
+//   1. `bump_retries` and `rename` don't compile: "cannot assign to data in dereference of
+//      `Tracked<Config>`". Implement `DerefMut` for `Tracked<T>` so that it sets `dirty`.
+//   2. `Tracked::is_dirty` and `Tracked::mark_clean` are associated functions, not methods
+//      (`Tracked::is_dirty(&t)`, like `Rc::strong_count`). Fill them in.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   dev dirty=false
+//   dev retries=4 dirty=true
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::ops::Deref;
 

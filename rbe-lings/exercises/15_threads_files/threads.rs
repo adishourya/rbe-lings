@@ -1,11 +1,26 @@
-use std::thread;
+// GOAL
+//   Divide work over threads.
+//
+// DO
+//   1. Write `slow_squares(numbers)`: it takes a `Vec<i32>`, and starts one thread for each number
+//      that calls `slow_square`. It gives back a `Vec<i32>` with the results, in the same order as
+//      the numbers.
+//   2. Write `parallel_max(list, parts)`: it takes a `&[i32]` and a usize, and gives back the
+//      largest number as an `Option<i32>`, or None for an empty list. Up to `parts` threads each
+//      look through one piece of the list. (`list.chunks(size)` gives the pieces, and
+//      `list.len().div_ceil(parts)` the size, rounded up. A size of 0 isn't allowed.)
+//
+// RULES
+//   - Don't copy the list in `parallel_max`: use `thread::scope`.
+//   - Leave `slow_square`, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [1, 4, 9, 16]
+//   Some(9)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
-// TODO:
-// - `slow_squares(numbers)`: one thread for each number. The results must be in the same order as
-//   the numbers.
-// - `parallel_max(list, parts)`: the largest number, with up to `parts` threads, each for one
-//   piece of the list. Nothing may be copied, so use a scope. (`list.chunks(size)` gives the
-//   pieces, and `len.div_ceil(parts)` rounds up.)
+use std::thread;
 
 /// Something that takes a while.
 fn slow_square(n: i32) -> i32 {

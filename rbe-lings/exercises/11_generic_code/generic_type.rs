@@ -1,7 +1,27 @@
-// TODO: a `Stack<T>`, where the last one in is the first one out.
-// - `new()`, `push(item)`, `pop()` (an Option), `peek()` (an Option with a reference to the top
-//   one), and `len()`
-// - `contains(&item)`, only for types that have ==
+// GOAL
+//   Make a stack for any type of item. The last one in is the first one out.
+//
+// DO
+//   1. Make a struct `Stack<T>`, and write `Stack::new()`, which gives back an empty one.
+//   2. Write the method `push(item)`: it puts the item on top.
+//   3. Write the method `pop()`: it takes the top item off and gives it back in Some, or gives
+//      back None if the stack is empty.
+//   4. Write the method `peek()`: it gives back an Option with a reference to the top item, and
+//      leaves it there.
+//   5. Write the method `len()`: it gives back how many items there are, as a usize.
+//   6. Write the method `contains(item)`: it takes a reference to an item, and gives back whether
+//      an equal one is in the stack.
+//
+// RULES
+//   - Only `contains` may need a type with `==`. All other methods work for every type, so put
+//     `contains` in an `impl` block of its own.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Some("red") true
+//   Some("red") Some("blue") None 0
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 fn main() {
     let mut plates = Stack::new();

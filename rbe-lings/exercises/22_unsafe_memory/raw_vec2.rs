@@ -1,14 +1,25 @@
-// Practises: cleaning up an owning raw buffer: `ptr::drop_in_place` on the initialised part,
-// then `dealloc` with the same layout, in the right order; and keeping `len` consistent in case
-// a destructor panics.
-// Lesson: Unsafe & Raw Memory → Building MyVec: allocation, push and pop
+// GOAL
+//   Practise cleaning up an owning raw buffer: `ptr::drop_in_place` on the initialised part, then
+//   `dealloc` with the same layout, in the right order; and keeping `len` consistent in case a
+//   destructor panics.
 //
-// `MyVec` from the previous exercise, now WITHOUT its `Drop`: write it yourself. Tests count
-// drops, so dropping too little (a leak) or too much (a double drop) both fail.
+//   `MyVec` from the previous exercise, now WITHOUT its `Drop`: write it yourself. Tests count
+//   drops, so dropping too little (a leak) or too much (a double drop) both fail.
 //
-// TODO (1): implement `Drop for MyVec<T>`: drop the `len` elements, then free the buffer, if
-// there is one.
-// TODO (2): fill in `truncate`.
+// DO
+//   1. Implement `Drop for MyVec<T>`: drop the `len` elements, then free the buffer, if there is
+//      one.
+//   2. Fill in `truncate`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   len=2 last=Some([1, 1, 1])
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::alloc::{self, Layout};
 use std::marker::PhantomData;

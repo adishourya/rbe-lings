@@ -1,11 +1,27 @@
+// GOAL
+//   Ask for several prices at the same time, with async functions.
+//
+// DO
+//   1. Write the async function `fetch_price(item)`: it takes a `String`, which can move into a
+//      task, and gives back a `Result<i32, String>`. It first waits 50 ms, as if it asked a
+//      server. "tea" is Ok(350) and "cake" Ok(405). For anything else it's an Err with "no " and
+//      the item, like "no soup".
+//   2. Write the async function `total(items)`: it takes a `&[&str]` and gives back a
+//      `Result<i32, String>`. It asks for all prices at the same time, one task each with
+//      `tokio::spawn`, and adds them up. If there are errors, it gives back the one of the first
+//      item that has one.
+//
+// RULES
+//   - Don't wait for one price before you ask for the next: the tests measure the time.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Ok(1105) true
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::time::{Duration, Instant};
 use tokio::time::sleep;
-
-// TODO:
-// - `fetch_price(item)`: async. Waits 50 ms, as if it asked a server. "tea" is Ok(350), "cake"
-//   Ok(405), anything else an Err with "no soup", for example.
-// - `total(items)`: asks for all prices *at the same time*, with `tokio::spawn`, and adds them up.
-//   The first error wins. (Awaiting what `spawn` gives you is a Result, as with `join`.)
 
 fn main() {
     let runtime = tokio::runtime::Runtime::new().unwrap(); // what #[tokio::main] does for you

@@ -1,3 +1,23 @@
+// GOAL
+//   Pass errors on with `?`.
+//
+// DO
+//   1. Write `parse_line(line)`: it gives back a `Result<Expense, String>`. "Tea,350" gives the
+//      expense. If `halves` or `number` gives an error, pass on that error.
+//   2. Write `parse_all(text)`: it gives back a `Result<Vec<Expense>, String>`, with all lines of
+//      the text, or the error of the first bad line. Use `parse_line`.
+//
+// RULES
+//   - Use `halves` and `number`, which are given, with `?`. Leave them, the struct and `main` as
+//     they are.
+//   - Don't use `unwrap`.
+//
+// PRINTS, when it's right
+//   Ok(Expense { name: "Tea", cents: 350 })
+//   Err("no comma: Cake 405")
+//
+// `rbe` also calls your functions with other values than `main` does.
+
 #[derive(Debug, PartialEq)]
 struct Expense {
     name: String,
@@ -17,10 +37,6 @@ fn halves(line: &str) -> Result<(&str, &str), String> {
         None => Err(format!("no comma: {line}")),
     }
 }
-
-// TODO: use `?` with the two functions above.
-// - `parse_line("Tea,350")` gives the expense, or the first error.
-// - `parse_all(text)` gives all lines, or the first error.
 
 fn main() {
     println!("{:?}", parse_line("Tea,350"));

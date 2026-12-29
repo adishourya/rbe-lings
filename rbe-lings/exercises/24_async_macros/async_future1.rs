@@ -1,12 +1,22 @@
-// Practises: the `Future` trait by hand: `poll` returns `Poll::Pending` or `Poll::Ready`, a
-// pending future arranges a wake-up through `cx.waker()`, and something has to keep polling it.
-// Lesson: 24 · Async & Procedural Macros → The Future trait by hand
+// GOAL
+//   Practise the `Future` trait by hand: `poll` returns `Poll::Pending` or `Poll::Ready`, a
+//   pending future arranges a wake-up through `cx.waker()`, and something has to keep polling it.
 //
-// TODO (1): implement `poll` for `Countdown`. Every call counts as one poll. If `left` is 0 the
-// future is ready with the number of polls so far (this one included); otherwise decrease `left`,
-// wake the waker (so a real executor would poll again) and return `Pending`.
-// TODO (2): write `busy_poll`: pin the future, build a `Context` from `Waker::noop()`, and poll
-// in a loop until it is ready.
+// DO
+//   1. Implement `poll` for `Countdown`. Every call counts as one poll. If `left` is 0 the future
+//      is ready with the number of polls so far (this one included); otherwise decrease `left`,
+//      wake the waker (so a real executor would poll again) and return `Pending`.
+//   2. Write `busy_poll`: pin the future, build a `Context` from `Waker::noop()`, and poll in a
+//      loop until it is ready.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Countdown(3) took 4 polls
+//   async block gave 42
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::future::Future;
 use std::pin::{Pin, pin};

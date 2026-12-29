@@ -1,9 +1,23 @@
-// Practises: why blocking inside async code is bad, `tokio::task::spawn_blocking` for blocking
-// or CPU-heavy work, and `tokio::time::sleep` instead of `std::thread::sleep`.
-// Lesson: 24 · Async & Procedural Macros → Tokio: join!, select!, channels and blocking
+// GOAL
+//   Practise why blocking inside async code is bad, `tokio::task::spawn_blocking` for blocking or
+//   CPU-heavy work, and `tokio::time::sleep` instead of `std::thread::sleep`.
 //
-// Both functions "work", but they block the thread that runs async tasks. The tests use a
-// single-threaded runtime, where that is easy to observe.
+//   Both functions "work", but they block the thread that runs async tasks. The tests use a
+//   single-threaded runtime, where that is easy to observe.
+//
+// DO
+//   1. `checksum_all` runs the blocking work on the async thread. Move each call onto tokio's
+//      blocking pool (`spawn_blocking`), starting them all before awaiting any. Return the results
+//      in the order of the inputs.
+//   2. `pause` blocks the thread. Make it wait asynchronously instead, for the same time.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [602801, 625640]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::sync::Mutex;
 use std::thread::{self, ThreadId};

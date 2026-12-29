@@ -1,14 +1,25 @@
-// Practises: `Option<NonNull<T>>` as an owning link, `Box::into_raw`/`Box::from_raw` to hand
-// ownership of heap nodes to and from raw pointers, and a `Drop` that frees every node once.
-// Lesson: Unsafe & Raw Memory → NonNull and MaybeUninit
+// GOAL
+//   Practise `Option<NonNull<T>>` as an owning link, `Box::into_raw`/`Box::from_raw` to hand
+//   ownership of heap nodes to and from raw pointers, and a `Drop` that frees every node once.
 //
-// `Stack<T>` is a singly linked list whose nodes are owned through raw pointers, not `Box`es.
-// Invariant: `head` is `None` or points at a node created by `Box::into_raw` that only this
-// stack owns, and the same holds for every `next`.
+//   `Stack<T>` is a singly linked list whose nodes are owned through raw pointers, not `Box`es.
+//   Invariant: `head` is `None` or points at a node created by `Box::into_raw` that only this
+//   stack owns, and the same holds for every `next`.
 //
-// TODO (1): fill in `push` and `pop`.
-// TODO (2): fill in `peek_mut`.
-// TODO (3): `Stack` leaks every node it still holds when it's dropped. Implement `Drop`.
+// DO
+//   1. Fill in `push` and `pop`.
+//   2. Fill in `peek_mut`.
+//   3. `Stack` leaks every node it still holds when it's dropped. Implement `Drop`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   Some("c!") Some("b") len=2
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::ptr::NonNull;
 

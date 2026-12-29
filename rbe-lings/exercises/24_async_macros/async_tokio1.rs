@@ -1,9 +1,25 @@
-// Practises: tokio basics: `#[tokio::main]` vs building a `Runtime` yourself, `tokio::spawn`,
-// awaiting `JoinHandle`s, and how a panicking task shows up as a `JoinError`.
-// Lesson: 24 · Async & Procedural Macros → Tokio: runtimes, tasks and JoinHandles
+// GOAL
+//   Practise tokio basics: `#[tokio::main]` vs building a `Runtime` yourself, `tokio::spawn`,
+//   awaiting `JoinHandle`s, and how a panicking task shows up as a `JoinError`.
 //
-// The tests show both ways to get a runtime: a hand-built one with `Builder`, and
-// `#[tokio::test]`. (The `job failed on purpose` panic message in the test output is expected.)
+//   The tests show both ways to get a runtime: a hand-built one with `Builder`, and
+//   `#[tokio::test]`. (The `job failed on purpose` panic message in the test output is expected.)
+//
+// DO
+//   1. Write the body of `parallel_sum`: spawn one task per chunk
+//      (`tokio::spawn(async move { ... })`), keep the `JoinHandle`s, then await them all and
+//      return the sum of their results.
+//   2. Write the body of `run_jobs`: spawn each job, then await the handles in order. Return the
+//      values of the jobs that finished, and how many panicked (their `JoinError` says so).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   sum = 15
+//   ok = [1, 2], panicked = 0
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use tokio::task::JoinHandle;
 

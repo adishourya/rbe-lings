@@ -1,14 +1,26 @@
-// Practises: initialising an array element by element with `MaybeUninit`, and staying correct
-// when producing an element fails (returns `Err`) or panics: drop exactly the elements that
-// were initialised, no more, no less.
-// Lesson: Unsafe & Raw Memory → NonNull and MaybeUninit
+// GOAL
+//   Practise initialising an array element by element with `MaybeUninit`, and staying correct when
+//   producing an element fails (returns `Err`) or panics: drop exactly the elements that were
+//   initialised, no more, no less.
 //
-// `try_array(f)` calls `f(0)`, `f(1)`, ..., `f(N - 1)` and builds `[T; N]` from the results.
-// If some `f(i)` returns `Err(e)`, it returns `Err(e)` and must drop the `i` values it already
-// made. If `f(i)` panics, those `i` values must be dropped during unwinding too.
+//   `try_array(f)` calls `f(0)`, `f(1)`, ..., `f(N - 1)` and builds `[T; N]` from the results. If
+//   some `f(i)` returns `Err(e)`, it returns `Err(e)` and must drop the `i` values it already
+//   made. If `f(i)` panics, those `i` values must be dropped during unwinding too.
 //
-// TODO (1): fill in the loop and the final conversion in `try_array`.
-// TODO (2): fill in `Drop for Guard`, which is what cleans up on `Err` AND on panic.
+// DO
+//   1. Fill in the loop and the final conversion in `try_array`.
+//   2. Fill in `Drop for Guard`, which is what cleans up on `Err` AND on panic.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   Ok(["item0", "item1", "item2"])
+//   Err("out of range integral type conversion attempted")
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::mem::MaybeUninit;
 

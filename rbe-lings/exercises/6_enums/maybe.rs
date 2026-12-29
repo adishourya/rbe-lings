@@ -1,8 +1,23 @@
-// TODO: finish the three functions. Each gives back an Option<i32>.
-// - `highest(amounts)`: None if the slice is empty (`amounts.is_empty()`)
-// - `divide(a, b)`: None if b is 0
-// - `price(name)`: "tea" costs 350, "cake" 405, and we don't have anything else.
-//   (`match` works for texts too, with `_ =>` for all the rest.)
+// GOAL
+//   Give back `None` when there's no answer.
+//
+// DO
+//   1. Repair `highest(amounts)`: Some with the highest amount, or None if the list is empty.
+//   2. Write `divide(a, b)`: Some with `a / b` for two i32 (whole numbers, drop the rest), or None
+//      if `b` is 0.
+//   3. Write `price(name)`: it takes a `&str`. Some(350) for "tea", Some(405) for "cake", and None
+//      for everything else.
+//
+// RULES
+//   - `divide` and `price` give back an `Option<i32>`.
+//   - Leave `main` as it is.
+//
+// PRINTS, when it's right
+//   Some(9) None
+//   Some(4) None
+//   Some(350) None
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn highest(amounts: &[i32]) -> Option<i32> {
     let mut most = amounts[0];

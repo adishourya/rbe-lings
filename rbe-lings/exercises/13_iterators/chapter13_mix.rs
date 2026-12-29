@@ -1,11 +1,29 @@
-use std::collections::BTreeMap;
-
-// The expense report again, in chains. (A `BTreeMap` is a `HashMap` that keeps its keys sorted.)
+// GOAL
+//   Write the expense report again, in chains.
 //
-// TODO:
-// - `parse(text)`: all expenses, or a message with the number of the first bad line: "line 2: Cake"
-// - `by_category(expenses)`: the total of each category
-// - `top(expenses, n, wanted)`: the names of the n highest expenses among those the closure wants
+// DO
+//   1. Write `parse(text)`: it gives back a `Result` with a `Vec<Expense>` for all lines. If
+//      `parse_line` gives None for a line, it's an Err with a String for the first such line, like
+//      "line 2: Cake". Lines are counted from 1.
+//   2. Write `by_category(expenses)`: it takes a `&[Expense]` and gives back a `BTreeMap` with the
+//      total of each category. (That's a `HashMap` that keeps its keys sorted.) The keys are
+//      `&str`.
+//   3. Write `top(expenses, n, wanted)`: among the expenses for which the closure `wanted` says
+//      true, take the `n` highest, and give back their names in a `Vec`, the highest first. If
+//      there are fewer than `n`, it gives back all of them.
+//
+// RULES
+//   - Use chains instead of `for` and `while` loops.
+//   - Leave `Expense`, `parse_line`, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   {"food": 755, "travel": 280}
+//   ["Cake"]
+//   Err("line 2: Cake")
+//
+// `rbe` also runs the tests at the bottom of this file.
+
+use std::collections::BTreeMap;
 
 #[derive(Debug, PartialEq)]
 struct Expense {

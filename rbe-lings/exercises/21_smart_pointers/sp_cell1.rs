@@ -1,14 +1,25 @@
-// Practises: `Cell<T>` for mutation behind `&self`: `get`/`set` for `Copy` values, `replace`
-// and `take` for the rest. A `Cell` never hands out a reference to its contents.
-// Lesson: Smart Pointers & Concurrency → Interior mutability: Cell and RefCell
+// GOAL
+//   Practise `Cell<T>` for mutation behind `&self`: `get`/`set` for `Copy` values, `replace` and
+//   `take` for the rest. A `Cell` never hands out a reference to its contents.
 //
-// A `Sensor` is shared by reference (`&Sensor`) between several readers, but it has to count how
-// often it was read and remember the last reading.
+//   A `Sensor` is shared by reference (`&Sensor`) between several readers, but it has to count how
+//   often it was read and remember the last reading.
 //
-// TODO (1): `read` doesn't compile: "cannot assign to `self.reads`, which is behind a `&`
-// reference". Change the types of the fields `reads` and `last` to `Cell`s (keep `read(&self)`!)
-// and update `new`, `read` and `reads`.
-// TODO (2): fill in `take_last`: it returns the last reading and leaves `None` behind.
+// DO
+//   1. `read` doesn't compile: "cannot assign to `self.reads`, which is behind a `&` reference".
+//      Change the types of the fields `reads` and `last` to `Cell`s (keep `read(&self)`!) and
+//      update `new`, `read` and `reads`.
+//   2. Fill in `take_last`: it returns the last reading and leaves `None` behind.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   ui: temp = 21
+//   logger: temp = 22
+//   2 reads, last Some(22)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::Cell;
 

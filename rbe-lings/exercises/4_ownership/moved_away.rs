@@ -1,5 +1,20 @@
-// TODO: make it compile. Ben should get his own copy, so that Ann can change hers. Look closely:
-// does `cups` have the same problem?
+// GOAL
+//   Give Ben a text of his own, so that Ann can change hers.
+//
+// DO
+//   1. Change the line that makes `ben`, so that he gets a copy of the text.
+//   2. Look at `same_cups = cups`: does it have the same problem? Only change it if the compiler
+//      complains.
+//
+// RULES
+//   - Leave the `println!` lines as they are.
+//
+// PRINTS, when it's right
+//   Ann ordered tea
+//   Ben ordered tea
+//   Then Ann added cake: tea and cake
+//   Ben still has: tea
+//   2 cups
 
 fn main() {
     let mut ann = String::from("tea");

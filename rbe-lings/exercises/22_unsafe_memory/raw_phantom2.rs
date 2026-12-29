@@ -1,16 +1,26 @@
-// Practises: variance. A container that stores `*mut T` is invariant in `T`; storing
-// `NonNull<T>` (covariant) plus `PhantomData<T>` (ownership, for drop check) makes it behave
-// like `Box<T>`.
-// Lesson: Unsafe & Raw Memory → Variance, PhantomData and drop check
+// GOAL
+//   Practise variance. A container that stores `*mut T` is invariant in `T`; storing `NonNull<T>`
+//   (covariant) plus `PhantomData<T>` (ownership, for drop check) makes it behave like `Box<T>`.
 //
-// `MyBox<T>` is a hand-made `Box<T>`.
+//   `MyBox<T>` is a hand-made `Box<T>`.
 //
-// TODO (1): the test `covariant` doesn't compile: "lifetime may not live long enough". A
-// `MyBox<&'static str>` can't be used as a `MyBox<&'a str>` because `*mut T` makes `MyBox`
-// invariant. Change the `ptr` field to `NonNull<T>` and add a `PhantomData<T>` field saying
-// that `MyBox` owns a `T`. Update the methods.
-// TODO (2): fill in `into_inner`: move the value out and free the allocation WITHOUT dropping the
-// value (and without running `MyBox`'s own `Drop`).
+// DO
+//   1. The test `covariant` doesn't compile: "lifetime may not live long enough". A
+//      `MyBox<&'static str>` can't be used as a `MyBox<&'a str>` because `*mut T` makes `MyBox`
+//      invariant. Change the `ptr` field to `NonNull<T>` and add a `PhantomData<T>` field saying
+//      that `MyBox` owns a `T`. Update the methods.
+//   2. Fill in `into_inner`: move the value out and free the allocation WITHOUT dropping the value
+//      (and without running `MyBox`'s own `Drop`).
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   static
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::marker::PhantomData;
 use std::ptr::NonNull;

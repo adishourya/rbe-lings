@@ -1,14 +1,26 @@
-// Practises: raw pointer arithmetic (`add`, `sub`, `offset_from`), reading through `*const T`,
-// and `ptr::swap`, keeping every pointer inside its allocation.
-// Lesson: Unsafe & Raw Memory → Raw pointers in depth
+// GOAL
+//   Practise raw pointer arithmetic (`add`, `sub`, `offset_from`), reading through `*const T`, and
+//   `ptr::swap`, keeping every pointer inside its allocation.
 //
-// Implement these with raw pointers (no indexing, no slice methods in the loops), each `unsafe`
-// block with a `// SAFETY:` comment saying why the pointers are in bounds.
+//   Implement these with raw pointers (no indexing, no slice methods in the loops), each `unsafe`
+//   block with a `// SAFETY:` comment saying why the pointers are in bounds.
 //
-// TODO (1): `sum_strided`: add up elements 0, step, 2*step, ... of `values`.
-// TODO (2): `reverse`: swap the first and last elements, then move both pointers inwards.
-// TODO (3): `index_of`: the position of the first element equal to `needle`, found by walking a
-// pointer forward and using `offset_from` to turn it back into an index.
+// DO
+//   1. `sum_strided`: add up elements 0, step, 2*step, ... of `values`.
+//   2. `reverse`: swap the first and last elements, then move both pointers inwards.
+//   3. `index_of`: the position of the first element equal to `needle`, found by walking a pointer
+//      forward and using `offset_from` to turn it back into an index.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//   - Write a `// SAFETY:` comment at each `unsafe` block of yours that says why it's right.
+//     (`rbe` doesn't check this one.)
+//
+// PRINTS, when it's right
+//   ["three", "two", "one"] Some(1)
+//   9
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::ptr;
 

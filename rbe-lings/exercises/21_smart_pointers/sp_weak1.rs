@@ -1,10 +1,20 @@
-// Practises: a tree where parents own their children (`Rc`) and children point back at their
-// parent with `Weak`; `Rc::downgrade`, `Weak::upgrade`, strong and weak counts.
-// Lesson: Smart Pointers & Concurrency → Rc, Weak, and reference cycles
+// GOAL
+//   Practise a tree where parents own their children (`Rc`) and children point back at their
+//   parent with `Weak`; `Rc::downgrade`, `Weak::upgrade`, strong and weak counts.
 //
-// TODO (1): fill in `add_child`: make a new node, point its `parent` at `parent`, and push it
-// onto `parent`'s children.
-// TODO (2): fill in `path_to_root`: the values from `node` up to the root, following `parent`.
+// DO
+//   1. Fill in `add_child`: make a new node, point its `parent` at `parent`, and push it onto
+//      `parent`'s children.
+//   2. Fill in `path_to_root`: the values from `node` up to the root, following `parent`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [3, 2, 1]
+//   mid: strong=2 weak=1
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};

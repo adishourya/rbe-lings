@@ -1,9 +1,24 @@
-// What we spent, from Monday to Sunday, in cents.
+// GOAL
+//   Answer three questions about what was spent in a week. `week` has 7 amounts in cents, from
+//   Monday to Sunday.
 //
-// TODO: finish the functions. All of them take an array of 7 numbers.
-// - `total(week)`: everything together
-// - `most(week)`: the highest amount, and on which day (0 is Monday), as a tuple
-// - `days_over(week, limit)`: on how many days was it more than `limit`?
+// DO
+//   1. Finish `total(week)`: give back the sum of all seven amounts.
+//   2. Finish `most(week)`: give back the highest amount and its position, as a tuple. Monday is
+//      position 0. If two days have the same amount, the first one counts.
+//   3. Write `days_over(week, limit)`: give back, as an i32, on how many days it was more than
+//      `limit`. Exactly `limit` doesn't count.
+//
+// RULES
+//   - Leave `main` as it is.
+//
+// PRINTS, when it's right
+//   [350, 0, 1200, 480, 2350, 999, 0]
+//   total 5379
+//   most, and the day: (2350, 4)
+//   days over 500: 3
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn total(week: [i32; 7]) -> i32 {
     0

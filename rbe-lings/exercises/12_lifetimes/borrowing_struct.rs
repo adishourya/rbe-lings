@@ -1,11 +1,24 @@
-// Reads settings like "volume = 7". Nothing should be copied.
+// GOAL
+//   Read settings like "volume = 7" without copying any text.
 //
-// TODO:
-// - `Setting` holds a key and a value, both parts of the line.
-// - `parse(line)`: None if there's no "=". Spaces around both are cut off. Lines that begin with
-//   "#" are comments, so None as well.
-// - `find(text, key)`: goes through all lines, and gives the value for this key. The result may
-//   outlive the key, but not the text.
+// DO
+//   1. Make a struct `Setting` with the fields `key` and `value`. Both are `&str`, and parts of
+//      the line.
+//   2. Write `parse(line)`: it gives back an `Option` with a `Setting`. It splits the line at the
+//      "=", and removes the spaces around both halves. If there's no "=", or the line begins with
+//      "#", it's None.
+//   3. Write `find(text, key)`: it goes through all lines and gives back the value of the first
+//      setting with this key, as an `Option<&str>`, or None. The result comes from `text`, not
+//      from `key`, so give the lifetimes accordingly.
+//
+// RULES
+//   - Make no new texts: the word `String` may not be in your code.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Some("7") None
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 fn main() {
     let text = "# sound\nvolume = 7\nmuted = no";

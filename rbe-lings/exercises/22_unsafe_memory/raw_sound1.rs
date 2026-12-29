@@ -1,22 +1,31 @@
-// Practises: soundness. A type's `unsafe` blocks rely on an invariant; every SAFE method must
-// keep it, whatever the caller passes. Methods that can't check must become `unsafe fn` with a
-// `# Safety` section.
-// Lesson: Unsafe & Raw Memory → What `unsafe` promises
+// GOAL
+//   Practise soundness. A type's `unsafe` blocks rely on an invariant; every SAFE method must keep
+//   it, whatever the caller passes. Methods that can't check must become `unsafe fn` with a
+//   `# Safety` section.
 //
-// `AsciiBuf` stores up to 16 ASCII bytes inline. Its invariant:
-//     len <= 16, and bytes[..len] are all ASCII.
-// `as_str` relies on it in two `unsafe` blocks (no bounds check, no UTF-8 check). Those blocks
-// are fine. The bugs are in the SAFE methods, which let callers break the invariant. (The
-// `debug_assert!` in `as_str` turns a broken invariant into a panic in debug builds; in release
-// builds these bugs would be undefined behaviour.)
+//   `AsciiBuf` stores up to 16 ASCII bytes inline. Its invariant:
+//       len <= 16, and bytes[..len] are all ASCII.
+//   `as_str` relies on it in two `unsafe` blocks (no bounds check, no UTF-8 check). Those blocks
+//   are fine. The bugs are in the SAFE methods, which let callers break the invariant. (The
+//   `debug_assert!` in `as_str` turns a broken invariant into a panic in debug builds; in release
+//   builds these bugs would be undefined behaviour.)
 //
-// TODO (1): `push` is unsound: it accepts non-ASCII bytes, and panics when full. Make it
-// return `Err(byte)` in both cases instead.
-// TODO (2): `truncate` is unsound: it can grow `len`. Make it only ever shrink (like
-// `Vec::truncate`, a bigger `len` is a no-op).
-// TODO (3): `set_len` can't check that the bytes it exposes are ASCII, so it must not be safe.
-// Make it an `unsafe fn`, document its contract in a `/// # Safety` section, and add the
-// `debug_assert!` that catches the easy half of misuse.
+// DO
+//   1. `push` is unsound: it accepts non-ASCII bytes, and panics when full. Make it return
+//      `Err(byte)` in both cases instead.
+//   2. `truncate` is unsound: it can grow `len`. Make it only ever shrink (like `Vec::truncate`, a
+//      bigger `len` is a no-op).
+//   3. `set_len` can't check that the bytes it exposes are ASCII, so it must not be safe. Make it
+//      an `unsafe fn`, document its contract in a `/// # Safety` section, and add the
+//      `debug_assert!` that catches the easy half of misuse.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   "hello" Err(233)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct AsciiBuf {
     bytes: [u8; 16],

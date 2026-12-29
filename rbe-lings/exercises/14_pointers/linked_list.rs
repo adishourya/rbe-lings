@@ -1,5 +1,22 @@
-// A linked list: each node has a value and, maybe, a next node. It's a good exercise for `Box` and
-// `Option`. (In a real program you'd take a `Vec`. It's faster for nearly everything.)
+// GOAL
+//   Build a linked list: each node has a value and, maybe, a next node. It's good practice for
+//   `Box` and `Option`. (In a real program you'd take a `Vec`. It's faster for nearly everything.)
+//
+// DO
+//   1. Finish `push(value)`: make a new node with this value in front. The old first node, which
+//      is already in `old`, comes after it.
+//   2. Finish `pop()`: take the first node out of the list and give back its value in Some. The
+//      node after it becomes the first. If the list is empty, give back None.
+//   3. Finish `sum()`: go from node to node with `while let Some(node) = here`, and add up the
+//      values.
+//
+// RULES
+//   - Leave the structs, `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   3 Some(2) Some(1) None
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 struct Node {
     value: i32,

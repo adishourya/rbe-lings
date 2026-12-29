@@ -1,15 +1,26 @@
-// Practises: `dyn Any`, `TypeId` and checked downcasts (`downcast_ref`, `downcast_mut`,
-// `Box<dyn Any>::downcast`), and getting from your own trait object to `&dyn Any`.
-// Lesson: 23 · Advanced Traits & Types → Trait objects in depth
+// GOAL
+//   Practise `dyn Any`, `TypeId` and checked downcasts (`downcast_ref`, `downcast_mut`,
+//   `Box<dyn Any>::downcast`), and getting from your own trait object to `&dyn Any`.
 //
-// Part 1: `TypeMap` stores at most one value of each type, keyed by its `TypeId`: the
-// "extensions" map that web frameworks and game engines use to let plugins attach state.
-// TODO (1): write `insert`, `get`, `get_mut` and `remove`. `insert` and `remove` return the
-//           previous value, if any, as a `T` (not as a `Box<dyn Any>`).
+//   Part 1: `TypeMap` stores at most one value of each type, keyed by its `TypeId`: the
+//   "extensions" map that web frameworks and game engines use to let plugins attach state.
 //
-// Part 2: plugins live behind `Box<dyn Plugin>`. A caller who knows a plugin is the `Counter`
-// wants to reach its `hits` field.
-// TODO (2): finish `as_any` for `Counter`, and write `find_counter`.
+//   Part 2: plugins live behind `Box<dyn Plugin>`. A caller who knows a plugin is the `Counter`
+//   wants to reach its `hits` field.
+//
+// DO
+//   1. Write `insert`, `get`, `get_mut` and `remove`. `insert` and `remove` return the previous
+//      value, if any, as a `T` (not as a `Box<dyn Any>`).
+//   2. Finish `as_any` for `Counter`, and write `find_counter`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Some("config") Some(42)
+//   ["echo", "counter"], counter hits: Some(3)
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::any::{Any, TypeId};
 use std::collections::HashMap;

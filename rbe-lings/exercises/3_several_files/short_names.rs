@@ -1,6 +1,18 @@
-// TODO: this doesn't compile, because the names used in `main` are too short. Don't change `main`.
-// Add three `use` lines instead: one for `money`, one for `max` and `min` (both in std::cmp), and
-// one for PI (in std::f64::consts).
+// GOAL
+//   Use short names with the help of `use`.
+//
+// DO
+//   1. Add a `use` line for `print_amount`, which is in the module `money` below.
+//   2. Add a `use` line for `max` and `min`, which are both in `std::cmp`.
+//   3. Add a `use` line for `PI`, which is in `std::f64::consts`.
+//
+// RULES
+//   - Leave `main` and the module `money` as they are.
+//
+// PRINTS, when it's right
+//   Highest: 12.00
+//   Lowest: 0.80
+//   Circle: 78.54
 
 mod money {
     pub fn print_amount(cents: i32) {

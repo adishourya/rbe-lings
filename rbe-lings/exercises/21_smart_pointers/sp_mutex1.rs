@@ -1,12 +1,23 @@
-// Practises: `Mutex` guards and their scope, recovering from a poisoned mutex with
-// `PoisonError::into_inner`, and `RwLock` for many readers / one writer.
-// Lesson: Smart Pointers & Concurrency → Mutex, RwLock and Condvar
+// GOAL
+//   Practise `Mutex` guards and their scope, recovering from a poisoned mutex with
+//   `PoisonError::into_inner`, and `RwLock` for many readers / one writer.
 //
-// TODO (1): fill in `count_words`: several threads each count the words of some texts into ONE
-// shared `HashMap` behind an `Arc<Mutex<..>>`.
-// TODO (2): fill in `push_lossy`: append to the log even if a previous holder of the lock
-// panicked (the log is valid after every push, so poisoning doesn't matter here).
-// TODO (3): fill in `Registry::register` and `Registry::contains` with the `RwLock`.
+// DO
+//   1. Fill in `count_words`: several threads each count the words of some texts into ONE shared
+//      `HashMap` behind an `Arc<Mutex<..>>`.
+//   2. Fill in `push_lossy`: append to the log even if a previous holder of the lock panicked (the
+//      log is valid after every push, so poisoning doesn't matter here).
+//   3. Fill in `Registry::register` and `Registry::contains` with the `RwLock`.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   [("a", 2), ("b", 2), ("c", 1)]
+//   ["started"]
+//   true false true
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, RwLock};

@@ -417,8 +417,10 @@ impl Course {
                 problems.push(format!("{key} appears {n} times in course.toml"));
             }
         }
+        // The pages of the book are an appendix: either all of them are in the course, or none.
+        let has_book = seen.keys().any(|k| k.starts_with("read:"));
         for (path, _) in summary_pages(&self.book)? {
-            if !seen.contains_key(&format!("read:{path}")) {
+            if has_book && !seen.contains_key(&format!("read:{path}")) {
                 problems.push(format!("book page {path} is not in course.toml"));
             }
         }

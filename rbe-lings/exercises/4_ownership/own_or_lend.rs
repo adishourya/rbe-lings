@@ -1,6 +1,26 @@
-// TODO: make all three functions compile, and give back the right thing. Choose `String` where
-// something new is made, and `&str` where it's a part of what came in. Don't make a String if you
-// don't need one.
+// GOAL
+//   Decide when a function has to give back a new `String`, and when a `&str` is enough. None of
+//   the three compiles yet.
+//
+// DO
+//   1. Repair `price_tag(name, cents)`: give back a text like "Tea: 3.50". This one makes
+//      something new.
+//   2. Repair `currency_amount(text)`: give back the part after "EUR ". currency_amount("EUR 12")
+//      is "12".
+//   3. Repair `name_or_unknown(name)`: give back `name`, or "unknown" if it's empty.
+//
+// RULES
+//   - Only `price_tag` may make a new text, with the `format!` that's there. Don't use
+//     `String::from` or `to_string` anywhere.
+//   - Change what a function gives back to `String` only where it has to be. Leave `main` as it
+//     is.
+//
+// PRINTS, when it's right
+//   Tea: 3.50
+//   12
+//   Ann unknown
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn price_tag(name: &str, cents: i32) -> &str {
     let tag = format!("{name}: {}.{:02}", cents / 100, cents % 100);

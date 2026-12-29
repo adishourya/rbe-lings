@@ -1,11 +1,24 @@
-// Is a part really a view into the text, or a copy of it? The addresses know.
+// GOAL
+//   Find out from addresses whether a part is a view into a text, or a copy.
 //
-// `address(text)` is given: where the first letter is, as a number you can calculate with.
+// DO
+//   1. Finish `starts_at(whole, part)`: give back how many bytes after the start of `whole` the
+//      `part` begins. You may take it that `part` is a view into `whole`.
+//   2. Finish `is_inside(whole, part)`: give back whether all of `part` lies within `whole` in
+//      memory. It must not begin before `whole` begins, and must not end after `whole` ends.
 //
-// TODO:
-// - `starts_at(whole, part)`: how many bytes after the start of `whole` does `part` begin?
-// - `is_inside(whole, part)`: is `part` a view into `whole`? It must not begin before `whole` does, and
-//   must not end after it.
+// RULES
+//   - Use `address(text)`, which is given: the address of the first letter, as a number you can
+//     calculate with.
+//   - Compare addresses, not letters. The words `true` and `false` may not be in your code.
+//   - Leave `main` and `address` as they are.
+//
+// PRINTS, when it's right
+//   12 starts at 5
+//   The view is inside: true
+//   The copy is inside: false
+//
+// `rbe` also calls your functions with other values than `main` does.
 
 fn address(text: &str) -> usize {
     text.as_ptr().addr()

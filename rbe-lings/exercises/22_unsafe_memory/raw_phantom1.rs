@@ -1,14 +1,24 @@
-// Practises: `PhantomData` for type and lifetime parameters that no field uses (error E0392):
-// typed ids with `PhantomData<fn() -> T>`, and a raw-pointer iterator tied to its slice with
-// `PhantomData<&'a T>`.
-// Lesson: Unsafe & Raw Memory → Variance, PhantomData and drop check
+// GOAL
+//   Practise `PhantomData` for type and lifetime parameters that no field uses (error E0392):
+//   typed ids with `PhantomData<fn() -> T>`, and a raw-pointer iterator tied to its slice with
+//   `PhantomData<&'a T>`.
 //
-// TODO (1): `Id<T>` doesn't compile: "type parameter `T` is never used". Add a `PhantomData`
-// field. Pick the variant that doesn't claim to own a `T` (an id doesn't own a user).
-// TODO (2): `#[derive(Clone, Copy, PartialEq)]` would require `T: Clone` etc., and `User` is
-// none of those. Implement `Clone`, `Copy` and `PartialEq` for `Id<T>` by hand, with no bounds.
-// TODO (3): `Every<'a, T>` doesn't compile: "lifetime parameter `'a` is never used". Add the
-// `PhantomData` that says "this borrows a `[T]` for `'a`".
+// DO
+//   1. `Id<T>` doesn't compile: "type parameter `T` is never used". Add a `PhantomData` field.
+//      Pick the variant that doesn't claim to own a `T` (an id doesn't own a user).
+//   2. `#[derive(Clone, Copy, PartialEq)]` would require `T: Clone` etc., and `User` is none of
+//      those. Implement `Clone`, `Copy` and `PartialEq` for `Id<T>` by hand, with no bounds.
+//   3. `Every<'a, T>` doesn't compile: "lifetime parameter `'a` is never used". Add the
+//      `PhantomData` that says "this borrows a `[T]` for `'a`".
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Ann Ann
+//   [1, 3, 5]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::marker::PhantomData;
 

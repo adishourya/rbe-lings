@@ -1,12 +1,26 @@
+// GOAL
+//   Let several threads change the same thing, one at a time.
+//
+// DO
+//   1. Write `count_words(texts)`: it takes a `Vec<String>` and gives back a
+//      `HashMap<String, i32>` with how often each word is in all texts together. Start one thread
+//      for each text, and let all of them add to one shared map.
+//   2. Write `sell(stock, buyers)`: it takes two i32. Each buyer is a thread that wants one
+//      ticket, and there are `stock` tickets. Give back how many buyers got one, as an i32. That
+//      must never be more than `stock`.
+//
+// RULES
+//   - Share the map and the tickets with a `Mutex`.
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   Some(3) 3
+//
+// `rbe` also runs the tests at the bottom of this file.
+
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::thread;
-
-// TODO:
-// - `count_words(texts)`: how often each word is there in all texts together. One thread for each
-//   text, and all of them add to one shared map.
-// - `sell(stock, buyers)`: each buyer is a thread and wants one ticket. Gives back how many got
-//   one. It must never be more than there are.
 
 fn main() {
     let counts = count_words(vec![String::from("tea cake"), String::from("tea tea")]);

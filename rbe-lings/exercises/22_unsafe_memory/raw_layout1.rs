@@ -1,13 +1,23 @@
-// Practises: size, alignment and padding: predicting `size_of`/`align_of`, rounding up to an
-// alignment, and computing a `#[repr(C)]` struct layout by hand.
-// Lesson: Unsafe & Raw Memory → Allocating by hand: `std::alloc` and `Layout`
+// GOAL
+//   Practise size, alignment and padding: predicting `size_of`/`align_of`, rounding up to an
+//   alignment, and computing a `#[repr(C)]` struct layout by hand.
 //
-// TODO (1): predict the (size, align) pairs in the test `predict` (replace the (0, 0)s).
-// Assume a 64-bit target.
-// TODO (2): fill in `align_up`.
-// TODO (3): fill in `repr_c_layout`: lay the fields out in order, each at the next offset that
-// is a multiple of its alignment; the struct's alignment is the largest field alignment, and its
-// size is rounded up to a multiple of that. Return the overall `Layout` and each field's offset.
+// DO
+//   1. Predict the (size, align) pairs in the test `predict` (replace the (0, 0)s). Assume a
+//      64-bit target.
+//   2. Fill in `align_up`.
+//   3. Fill in `repr_c_layout`: lay the fields out in order, each at the next offset that is a
+//      multiple of its alignment; the struct's alignment is the largest field alignment, and its
+//      size is rounded up to a multiple of that. Return the overall `Layout` and each field's
+//      offset.
+//
+// RULES
+//   - Leave `main` as it is. In the tests, change only what the steps say.
+//
+// PRINTS, when it's right
+//   Layout { size: 8, align: 4 (1 << 2) } [0, 4]
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 use std::alloc::Layout;
 

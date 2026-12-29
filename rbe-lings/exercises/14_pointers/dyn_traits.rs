@@ -1,12 +1,25 @@
-// Rules that a password must meet. New rules should be easy to add.
+// GOAL
+//   Check a password against a list of rules, so that new kinds of rules are easy to add.
 //
-// TODO:
-// - the trait `Rule`, with `check(&self, password: &str) -> bool` and `message(&self) -> String`
-// - `MinLength(usize)`: "needs at least 8 characters"
-// - `Contains { what: String, wanted: fn(char) -> bool }`: at least one letter for which `wanted`
-//   says true. "needs a digit", if `what` is "a digit". (`fn(char) -> bool` is the type of a plain
-//   function.)
-// - `problems(rules, password)`: the messages of all rules that aren't met
+// DO
+//   1. Make a trait `Rule` with two methods: `check(&self, password: &str) -> bool`, true if the
+//      password is fine, and `message(&self) -> String`, which says what's missing.
+//   2. Make a struct `MinLength(usize)` and implement `Rule` for it: the password has at least
+//      that many characters. The message is like "needs at least 8 characters".
+//   3. Make a struct `Contains { what: String, wanted: fn(char) -> bool }` and implement `Rule`
+//      for it: `wanted` says true for at least one character. The message is "needs " and `what`,
+//      like "needs a digit". (`fn(char) -> bool` is the type of a plain function.)
+//   4. Write `problems(rules, password)`: it takes a `&[Box<dyn Rule>]` and a `&str`, and gives
+//      back a `Vec<String>` with the messages of all rules that aren't met, in order.
+//
+// RULES
+//   - Leave `main` and the tests as they are.
+//
+// PRINTS, when it's right
+//   ["needs at least 8 characters", "needs a digit"]
+//   []
+//
+// `rbe` also runs the tests at the bottom of this file.
 
 fn main() {
     let rules: Vec<Box<dyn Rule>> = vec![
